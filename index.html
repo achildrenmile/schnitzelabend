@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Schnitzelverein — Der Clubabend</title>
+  <link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cabinet">
+    <header class="cabinet-header">
+      <div class="brand">
+        <span class="brand-badge">SEIT 1983</span>
+        <span class="brand-title">SCHNITZELVEREIN</span>
+      </div>
+      <div class="header-controls">
+        <button id="btnSound" class="retro-btn" type="button" title="Soundeffekte &amp; Sprach-Blablabla umschalten">TON: AN</button>
+        <button id="btnMusic" class="retro-btn" type="button" title="8-Bit Wirtshaus-Musik umschalten">MUSIK: AN</button>
+        <button id="btnCrt" class="retro-btn" type="button" title="CRT-Scanlines umschalten">CRT: AN</button>
+        <button id="btnMenu" class="retro-btn" type="button" title="Zurück zum Hauptmenü">MENÜ</button>
+      </div>
+    </header>
+
+    <main class="screen-bezel">
+      <div class="screen-inner crt-on" id="screenContainer">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Schnitzelverein Retro-Spiel"></canvas>
+        <div class="crt-overlay" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <div class="mobile-controls" id="mobileControls" aria-label="Touch-Steuerung"></div>
+
+    <footer class="cabinet-footer">
+      <span>Tasten <strong>1–5</strong>: Aktionen</span>
+      <span class="sep">•</span>
+      <span><strong>LEERTASTE / KLICK</strong>: Weiter &amp; Konter</span>
+      <span class="sep">•</span>
+      <span><strong>ENTER</strong>: Start / Eintreten</span>
+      <span class="sep">•</span>
+      <span class="edition">73 DE SCHNITZELFUNKVEREIN</span>
+      <span class="sep">•</span>
+      <a id="imp-link" href="#impressum">Impressum &amp; Datenschutz</a>
+    </footer>
+    <div class="site-note">Private Seite, keine Verbindung zu einem Verein. Verein und Figuren sind frei erfunden.</div>
+  </div>
+
+  <div id="imp" role="dialog" aria-modal="true" aria-labelledby="imp-title">
+    <div>
+      <h2 id="imp-title">Offenlegung gem. § 25 MedienG</h2>
+      <p>Medieninhaber: Michael Linder, Nötsch im Gailtal<br>Private, nicht kommerzielle Spaßseite. Keine Verbindung zu einem Verein. Verein und Figuren sind frei erfunden.</p>
+      <h2>Datenschutz</h2>
+      <p>Diese Seite setzt keine Cookies und verwendet kein Tracking.</p>
+      <p>Die Stimmen der Figuren sind mit KI erzeugt (ElevenLabs).</p>
+      <p>Hosting: Cloudflare, Inc. (Auftragsverarbeiter, zertifiziert nach dem EU-US Data Privacy Framework). Beim Aufruf verarbeitet Cloudflare technisch notwendig deine IP-Adresse, um die Seite auszuliefern.</p>
+      <button type="button" id="imp-close">Schließen</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var imp = document.getElementById('imp');
+      function open(o) { imp.classList.toggle('open', o); }
+      document.getElementById('imp-link').addEventListener('click', function (e) { e.preventDefault(); open(true); });
+      document.getElementById('imp-close').addEventListener('click', function () { open(false); });
+      imp.addEventListener('click', function (e) { if (e.target === imp) open(false); });
+      document.addEventListener('keydown', function (e) { if (imp.classList.contains('open')) { e.stopImmediatePropagation(); if (e.key === 'Escape') open(false); } }, true);
+      if (location.hash === '#impressum') open(true);
+    })();
+  </script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/sprites.js" defer></script>
+  <script src="js/voices.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+[
+  {
+    "pool": "manfredSchnitzel",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Mmmh, knusprig! Das Wichtigste am Amateurfunk ist die Panier!",
+    "spoken": "[satisfied] Mmmh, knusprig! Des Wichtigste am Amateurfunk is die Panier!",
+    "file": "v-manfred-schnitzel-01.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Zitrone drüber und Ruhe im Karton! Das ist echter Verein!",
+    "spoken": "[satisfied] Zitrone drüber und Ruhe im Karton! Des is echter Verein!",
+    "file": "v-manfred-schnitzel-02.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Wozu ein Berg, wenn’s hier Wiener Schnitzel mit Erdäpfelsalat gibt?",
+    "spoken": "[satisfied] Wozu a Berg, wenn’s hier Wiener Schnitzel mit Erdäpfelsalat gibt?",
+    "file": "v-manfred-schnitzel-03.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Kein QSO der Welt schlägt ein g’scheites Schweinsschnitzel!",
+    "spoken": "[satisfied] Kein Ku-Es-O der Welt schlägt a g’scheites Schweinsschnitzel!",
+    "file": "v-manfred-schnitzel-04.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 4,
+    "speaker": "manfred",
+    "text": "Schau her, so goldbraun muss eine Endstufe glühen — nicht deine Antenne!",
+    "spoken": "[satisfied] Schau her, so goldbraun muss a Endstufe glühen, ned deine Antenne!",
+    "file": "v-manfred-schnitzel-05.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 5,
+    "speaker": "manfred",
+    "text": "Mit leerem Magen funkt man nicht! Und mit vollem Magen erst recht nicht!",
+    "spoken": "[satisfied] Mit leerem Magen funkt man ned! Und mit vollem Magen erst recht ned!",
+    "file": "v-manfred-schnitzel-06.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 6,
+    "speaker": "manfred",
+    "text": "Preiselbeeren dazu, herrlich! Das ist unser wahres Vereinsziel!",
+    "spoken": "[satisfied] Preiselbeeren dazu, herrlich! Des is unser wahres Vereinsziel!",
+    "file": "v-manfred-schnitzel-07.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 7,
+    "speaker": "manfred",
+    "text": "Der Wirt hat heute extra große Teller — da hat kein Funkgerät mehr Platz!",
+    "spoken": "[satisfied] Der Wirt hat heute extra große Teller, da hat kein Funkgerät mehr Platz!",
+    "file": "v-manfred-schnitzel-08.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 8,
+    "speaker": "manfred",
+    "text": "Panier statt Propagation! Das war schon immer mein Motto!",
+    "spoken": "[satisfied] Panier statt Propagation! Des war schon immer mein Motto!",
+    "file": "v-manfred-schnitzel-09.mp3"
+  },
+  {
+    "pool": "manfredSchnitzel",
+    "index": 9,
+    "speaker": "manfred",
+    "text": "Erst wenn das Schnitzel verdaut ist, reden wir vielleicht... nein, auch dann nicht!",
+    "spoken": "[satisfied] Erst wenn des Schnitzel verdaut is, reden wir vielleicht... nein, a dann ned!",
+    "file": "v-manfred-schnitzel-10.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Prost! Noch a Seidel — erst dann kommt der richtige Weitblick!",
+    "spoken": "[cheerful] Prost! Noch a Seidel, erst dann kommt der richtige Weitblick!",
+    "file": "v-manfred-beer-01.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Hopfen und Malz, da läuft das 80m-Band gleich viel geschmeidiger!",
+    "spoken": "[cheerful] Hopfen und Malz, da läuft des Achtzig-Meter-Band gleich viel geschmeidiger!",
+    "file": "v-manfred-beer-02.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Ah, das zischt! Jetzt erklär ich euch mal, wie die Welt wirklich läuft!",
+    "spoken": "[cheerful] Ah, des zischt! Jetzt erklär ich euch mal, wie die Welt wirklich läuft!",
+    "file": "v-manfred-beer-03.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Die Schaumkrone steht besser als jeder Gittermast!",
+    "spoken": "[cheerful] Die Schaumkrone steht besser als jeder Gittermast!",
+    "file": "v-manfred-beer-04.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 4,
+    "speaker": "manfred",
+    "text": "Nach dem dritten Krügel hab ich auch schon DX nach Australien gehört!",
+    "spoken": "[cheerful] Nach dem dritten Krügel hab ich a schon Di-Ex nach Australien gehört!",
+    "file": "v-manfred-beer-05.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 5,
+    "speaker": "manfred",
+    "text": "Kellner! Noch eins für den Vorstand und eins gegen die Jugend!",
+    "spoken": "[cheerful] Kellner! Noch eins für den Vorstand und eins gegen die Jugend!",
+    "file": "v-manfred-beer-06.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 6,
+    "speaker": "manfred",
+    "text": "Bier ist der beste Tiefpassfilter gegen neumodische Ideen!",
+    "spoken": "[cheerful] Bier is der beste Tiefpassfilter gegen neumodische Ideen!",
+    "file": "v-manfred-beer-07.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 7,
+    "speaker": "manfred",
+    "text": "Wer kein Stammtisch-Bier trinkt, versteht auch die Satzung nicht!",
+    "spoken": "[cheerful] Wer kein Stammtisch-Bier trinkt, versteht a die Satzung ned!",
+    "file": "v-manfred-beer-08.mp3"
+  },
+  {
+    "pool": "manfredBeer",
+    "index": 8,
+    "speaker": "manfred",
+    "text": "Zischhh! Das nennt man flüssige Betriebsart!",
+    "spoken": "[cheerful] Zischhh! Des nennt man flüssige Betriebsart!",
+    "file": "v-manfred-beer-09.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Ihr seid doch nur Amateurfunker, keine richtigen FUNKAMATEURE!",
+    "spoken": "[mocking] Ihr seid doch nur Amateurfunker, keine richtigen FUNKAMATEURE!",
+    "file": "v-manfred-amateurfunker-01.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Hört mir auf! Ein echter Funkamateur hat 40 Jahre nur gemorst!",
+    "spoken": "[mocking] Hört mir auf! Ein echter Funkamateur hat vierzig Jahre nur gemorst!",
+    "file": "v-manfred-amateurfunker-02.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Du mit deinem Spielzeugfunkgerät — Amateurfunker, sag ich ja!",
+    "spoken": "[mocking] Du mit deinem Spielzeugfunkgerät, Amateurfunker, sag ich ja!",
+    "file": "v-manfred-amateurfunker-03.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Mach erst mal ein richtiges QSO, bevor du am Stammtisch mitredest!",
+    "spoken": "[mocking] Mach erst mal a richtiges Ku-Es-O, bevor du am Stammtisch mitredest!",
+    "file": "v-manfred-amateurfunker-04.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 4,
+    "speaker": "manfred",
+    "text": "SOTA?! Aufn Berg laufen?! Bleib sitzen, du Amateurfunker!",
+    "spoken": "[mocking] Sota?! Aufn Berg laufen?! Bleib sitzen, du Amateurfunker!",
+    "file": "v-manfred-amateurfunker-05.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 5,
+    "speaker": "manfred",
+    "text": "Mit so einem Plastik-Handfunkgerät bist du höchstens ein Walkie-Talkie-Fan!",
+    "spoken": "[mocking] Mit so einem Plastik-Handfunkgerät bist du höchstens a Walkie-Talkie-Fan!",
+    "file": "v-manfred-amateurfunker-06.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 6,
+    "speaker": "manfred",
+    "text": "Amateurfunker! Ihr wisst ja nicht mal mehr, wie man eine Röhre abstimmt!",
+    "spoken": "[mocking] Amateurfunker! Ihr wisst ja ned mal mehr, wie man a Röhre abstimmt!",
+    "file": "v-manfred-amateurfunker-07.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 7,
+    "speaker": "manfred",
+    "text": "Heutzutage kriegt doch jeder Amateurfunker die Lizenz im Überraschungsei!",
+    "spoken": "[mocking] Heutzutage kriegt doch jeder Amateurfunker die Lizenz im Überraschungsei!",
+    "file": "v-manfred-amateurfunker-08.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 8,
+    "speaker": "manfred",
+    "text": "Kein eigenes Lötgerät gebaut, aber groß reden — typisch Amateurfunker!",
+    "spoken": "[mocking] Kein eigenes Lötgerät gebaut, aber groß reden, typisch Amateurfunker!",
+    "file": "v-manfred-amateurfunker-09.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 9,
+    "speaker": "manfred",
+    "text": "Das heißt FUNKAMATEUR, nicht „ich drück mal aufs Knöpfchen“-Amateurfunker!",
+    "spoken": "[mocking] Des heißt FUNKAMATEUR, ned „ich drück mal aufs Knöpfchen“-Amateurfunker!",
+    "file": "v-manfred-amateurfunker-10.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 10,
+    "speaker": "manfred",
+    "text": "Früher musste man 12 Wörter pro Minute morsen! Ihr schafft nicht mal 12 Minuten still sitzen!",
+    "spoken": "[mocking] Früher musste man zwölf Wörter pro Minute morsen! Ihr schafft ned mal zwölf Minuten still sitzen!",
+    "file": "v-manfred-amateurfunker-11.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 11,
+    "speaker": "manfred",
+    "text": "Wenn du so weitermachst, streichen wir dir das Schnitzel-Abo, Amateurfunker!",
+    "spoken": "[mocking] Wenn du so weitermachst, streichen wir dir des Schnitzel-Abo, Amateurfunker!",
+    "file": "v-manfred-amateurfunker-12.mp3"
+  },
+  {
+    "pool": "manfredAmateurfunker",
+    "index": 12,
+    "speaker": "manfred",
+    "text": "Mit deinem Handy-App-Quatsch bist du kein Funkamateur, sondern ein Tourist!",
+    "spoken": "[mocking] Mit deinem Handy-App-Quatsch bist du kein Funkamateur, sondern a Tourist!",
+    "file": "v-manfred-amateurfunker-13.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Die da oben machen eh alles kaputt! Iss lieber dein Schnitzel!",
+    "spoken": "[grumpy] Die da oben machen eh alles kaputt! Iss lieber dein Schnitzel!",
+    "file": "v-manfred-politics-01.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Früher war alles besser! Kein FT8, kein Internet, und wir haben gar nix gemacht!",
+    "spoken": "[grumpy] Früher war alles besser! Kein F-T-acht, kein Internet, und wir haben gar nix gemacht!",
+    "file": "v-manfred-politics-02.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Typisch die Jugend von heute — will immer was tun! Wo kommen wir da hin?",
+    "spoken": "[grumpy] Typisch die Jugend von heute, will immer was tun! Wo kommen wir da hin?",
+    "file": "v-manfred-politics-03.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Wieder so ein neumodischer Blödsinn aus Brüssel! Wir bleiben sitzen!",
+    "spoken": "[grumpy] Wieder so a neumodischer Blödsinn aus Brüssel! Wir bleiben sitzen!",
+    "file": "v-manfred-politics-04.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 4,
+    "speaker": "manfred",
+    "text": "Ich sag’s euch im Vertrauen: früher war selbst der Frequenzbereich ordentlicher!",
+    "spoken": "[grumpy] Ich sag’s euch im Vertrauen: früher war selbst der Frequenzbereich ordentlicher!",
+    "file": "v-manfred-politics-05.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 5,
+    "speaker": "manfred",
+    "text": "Alles nur Geldmacherei und Show! Am Stammtisch herrscht noch Ordnung!",
+    "spoken": "[grumpy] Alles nur Geldmacherei und Show! Am Stammtisch herrscht noch Ordnung!",
+    "file": "v-manfred-politics-06.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 6,
+    "speaker": "manfred",
+    "text": "Wenn sich was ändert, wird’s nur schlechter — also rühren wir keinen Finger!",
+    "spoken": "[grumpy] Wenn sich was ändert, wird’s nur schlechter, also rühren wir keinen Finger!",
+    "file": "v-manfred-politics-07.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 7,
+    "speaker": "manfred",
+    "text": "Wozu ein Verein? Damit man am Donnerstag in Ruhe über alles schimpfen kann!",
+    "spoken": "[grumpy] Wozu a Verein? Damit man am Donnerstag in Ruhe über alles schimpfen kann!",
+    "file": "v-manfred-politics-08.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 8,
+    "speaker": "manfred",
+    "text": "Die sollen uns in Ruh lassen mit ihrer Aktivität — wir zahlen eh unseren Beitrag!",
+    "spoken": "[grumpy] Die sollen uns in Ruh lassen mit ihrer Aktivität, wir zahlen eh unseren Beitrag!",
+    "file": "v-manfred-politics-09.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 9,
+    "speaker": "manfred",
+    "text": "Damals 1983 hat auch keiner einen Field Day gebraucht, und alle waren glücklich!",
+    "spoken": "[grumpy] Damals neunzehnhundertdreiundachtzig hat a keiner an Field Day gebraucht, und alle waren glücklich!",
+    "file": "v-manfred-politics-10.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 10,
+    "speaker": "manfred",
+    "text": "Immer diese Hektik! Genau wegen Leuten wie dir geht das Abendland unter!",
+    "spoken": "[grumpy] Immer diese Hektik! Genau wegen Leuten wie dir geht des Abendland unter!",
+    "file": "v-manfred-politics-11.mp3"
+  },
+  {
+    "pool": "manfredPolitics",
+    "index": 11,
+    "speaker": "manfred",
+    "text": "Ich bin grundsätzlich dagegen! Worum geht’s überhaupt? Egal, dagegen!",
+    "spoken": "[grumpy] Ich bin grundsätzlich dagegen! Worum geht’s überhaupt? Egal, dagegen!",
+    "file": "v-manfred-politics-12.mp3"
+  },
+  {
+    "pool": "manfredIntro",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Also gut, Herbert. Schauen wir, dass hier heute bloß nix passiert!",
+    "spoken": "[gruff] Also gut, Herbert. Schauen wir, dass hier heute bloß nix passiert!",
+    "file": "v-manfred-intro-01.mp3"
+  },
+  {
+    "pool": "manfredIntro",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Ah, wieder Clubabend! Schnitzel her — und wehe einer will funken!",
+    "spoken": "[gruff] Ah, wieder Clubabend! Schnitzel her, und wehe einer will funken!",
+    "file": "v-manfred-intro-02.mp3"
+  },
+  {
+    "pool": "manfredIntro",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Servus beinand! Heute wird gegessen, getrunken und nix beschlossen!",
+    "spoken": "[gruff] Servus beinand! Heute wird gegessen, getrunken und nix beschlossen!",
+    "file": "v-manfred-intro-03.mp3"
+  },
+  {
+    "pool": "manfredIntro",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Auf geht’s, Herbert — halt den Aktenkoffer griffbereit, die Jugend kommt!",
+    "spoken": "[gruff] Auf geht’s, Herbert, halt den Aktenkoffer griffbereit, die Jugend kommt!",
+    "file": "v-manfred-intro-04.mp3"
+  },
+  {
+    "pool": "manfredLowMotivation",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Ha! Jetzt schaut er schon ganz traurig in sein Spezi!",
+    "spoken": "[smug] Ha! Jetzt schaut er schon ganz traurig in sein Spezi!",
+    "file": "v-manfred-low-motivation-01.mp3"
+  },
+  {
+    "pool": "manfredLowMotivation",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Siehst du? Schnitzel bestellen ist halt doch vernünftiger!",
+    "spoken": "[smug] Siehst du? Schnitzel bestellen is halt doch vernünftiger!",
+    "file": "v-manfred-low-motivation-02.mp3"
+  },
+  {
+    "pool": "manfredLowMotivation",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Noch ein Spruch und der packt sein Handfunkgerät freiwillig ein!",
+    "spoken": "[smug] Noch a Spruch und der packt sein Handfunkgerät freiwillig ein!",
+    "file": "v-manfred-low-motivation-03.mp3"
+  },
+  {
+    "pool": "manfredLowMotivation",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Genau so muss das! Ruhe am Stammtisch wie in alten Zeiten!",
+    "spoken": "[smug] Genau so muss des! Ruhe am Stammtisch wie in alten Zeiten!",
+    "file": "v-manfred-low-motivation-04.mp3"
+  },
+  {
+    "pool": "manfredHighActivity",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Herbert!! Mach was! Der will wirklich auf einen Berg steigen!",
+    "spoken": "[panicked] Herbert!! Mach was! Der will wirklich auf an Berg steigen!",
+    "file": "v-manfred-high-activity-01.mp3"
+  },
+  {
+    "pool": "manfredHighActivity",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Das darf nicht wahr sein! Ein Field Day im Schnitzelverein?!",
+    "spoken": "[panicked] Des darf ned wahr sein! Ein Field Day im Schnitzelverein?!",
+    "file": "v-manfred-high-activity-02.mp3"
+  },
+  {
+    "pool": "manfredHighActivity",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Mir bleibt das Schnitzel im Hals stecken — so viel Betrieb hier!",
+    "spoken": "[panicked] Mir bleibt des Schnitzel im Hals stecken, so viel Betrieb hier!",
+    "file": "v-manfred-high-activity-03.mp3"
+  },
+  {
+    "pool": "manfredHighActivity",
+    "index": 3,
+    "speaker": "manfred",
+    "text": "Skandal! Wo bleibt die gute alte Stammtisch-Lethargie?!",
+    "spoken": "[panicked] Skandal! Wo bleibt die gute alte Stammtisch-Lethargie?!",
+    "file": "v-manfred-high-activity-04.mp3"
+  },
+  {
+    "pool": "manfredParried",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Unerhört! Früher hätt’s so eine Widerrede nicht gegeben!",
+    "spoken": "[indignant] Unerhört! Früher hätt’s so a Widerrede ned gegeben!",
+    "file": "v-manfred-parried-01.mp3"
+  },
+  {
+    "pool": "manfredParried",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Red nicht so gescheit daher, du Amateurfunker!",
+    "spoken": "[indignant] Red ned so gescheit daher, du Amateurfunker!",
+    "file": "v-manfred-parried-02.mp3"
+  },
+  {
+    "pool": "manfredParried",
+    "index": 2,
+    "speaker": "manfred",
+    "text": "Pah! Glück gehabt — beim nächsten Spruch sitzt du wieder still!",
+    "spoken": "[indignant] Pah! Glück gehabt, beim nächsten Spruch sitzt du wieder still!",
+    "file": "v-manfred-parried-03.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 0,
+    "speaker": "herbert",
+    "text": "Moment mal! Ich öffne meinen Aktenkoffer...",
+    "spoken": "[alarmed] Moment mal! Ich öffne meinen Aktenkoffer...",
+    "file": "v-herbert-telegraph-01.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 1,
+    "speaker": "herbert",
+    "text": "STOPP! Paragrafen-Alarm! Da muss ich SOFORT nachsehen!",
+    "spoken": "[alarmed] STOPP! Paragrafen-Alarm! Da muss ich SOFORT nachsehen!",
+    "file": "v-herbert-telegraph-02.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 2,
+    "speaker": "herbert",
+    "text": "Hast du dafür überhaupt eine Genehmigung?! Akten raus!",
+    "spoken": "[alarmed] Hast du dafür überhaupt eine Genehmigung?! Akten raus!",
+    "file": "v-herbert-telegraph-03.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 3,
+    "speaker": "herbert",
+    "text": "Halt! Mein juristisches Bauchgefühl schlägt Alarm!",
+    "spoken": "[alarmed] Halt! Mein juristisches Bauchgefühl schlägt Alarm!",
+    "file": "v-herbert-telegraph-04.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 4,
+    "speaker": "herbert",
+    "text": "Sekunde! Ich blättere gerade im Telekommunikationsgesetz!",
+    "spoken": "[alarmed] Sekunde! Ich blättere gerade im Telekommunikationsgesetz!",
+    "file": "v-herbert-telegraph-05.mp3"
+  },
+  {
+    "pool": "herbertTelegraph",
+    "index": 5,
+    "speaker": "herbert",
+    "text": "Das riecht nach einer Ordnungswidrigkeit! Koffer auf!",
+    "spoken": "[alarmed] Das riecht nach einer Ordnungswidrigkeit! Koffer auf!",
+    "file": "v-herbert-telegraph-06.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 0,
+    "speaker": "herbert",
+    "text": "Akten auf den Tisch! Laut Telekommunikationsgesetz § 74 ist das ILLEGAL!",
+    "spoken": "[outraged] Akten auf den Tisch! Laut Telekommunikationsgesetz Paragraf vierundsiebzig ist das ILLEGAL!",
+    "file": "v-herbert-slam-01.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 1,
+    "speaker": "herbert",
+    "text": "Weißt du, wie GEFÄHRLICH das ist?! Blitzschlag! Hochspannung! Haftung!",
+    "spoken": "[outraged] Weißt du, wie GEFÄHRLICH das ist?! Blitzschlag! Hochspannung! Haftung!",
+    "file": "v-herbert-slam-02.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 2,
+    "speaker": "herbert",
+    "text": "Hast du eine Standortbescheinigung?! Das melde ich der Behörde!",
+    "spoken": "[outraged] Hast du eine Standortbescheinigung?! Das melde ich der Behörde!",
+    "file": "v-herbert-slam-03.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 3,
+    "speaker": "herbert",
+    "text": "Nach Amateurfunkverordnung Absatz 3 ist dein Handfunkgerät ein Risiko!",
+    "spoken": "[outraged] Nach Amateurfunkverordnung Absatz drei ist dein Handfunkgerät ein Risiko!",
+    "file": "v-herbert-slam-04.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 4,
+    "speaker": "herbert",
+    "text": "Schwarz auf weiß im Aktenkoffer — das gibt eine fette Anzeige!",
+    "spoken": "[outraged] Schwarz auf weiß im Aktenkoffer, das gibt eine fette Anzeige!",
+    "file": "v-herbert-slam-05.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 5,
+    "speaker": "herbert",
+    "text": "HF-Strahlung! Schrittspannung! Ohne dreifachen Durchschlag geht gar nix!",
+    "spoken": "[outraged] H-F-Strahlung! Schrittspannung! Ohne dreifachen Durchschlag geht gar nix!",
+    "file": "v-herbert-slam-06.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 6,
+    "speaker": "herbert",
+    "text": "Paragraph 12 Absatz 4: Wer am Berg funkt, gefährdet den Luftverkehr!",
+    "spoken": "[outraged] Paragraf zwölf, Absatz vier: Wer am Berg funkt, gefährdet den Luftverkehr!",
+    "file": "v-herbert-slam-07.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 7,
+    "speaker": "herbert",
+    "text": "Hast du überhaupt eine schriftliche Erlaubnis vom Grundstückseigentümer?!",
+    "spoken": "[outraged] Hast du überhaupt eine schriftliche Erlaubnis vom Grundstückseigentümer?!",
+    "file": "v-herbert-slam-08.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 8,
+    "speaker": "herbert",
+    "text": "Ein Field Day ohne Notfallplan und Feuerlöscher-Prüfplakette? UNVERANTWORTLICH!",
+    "spoken": "[outraged] Ein Field Day ohne Notfallplan und Feuerlöscher-Prüfplakette? UNVERANTWORTLICH!",
+    "file": "v-herbert-slam-09.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 9,
+    "speaker": "herbert",
+    "text": "Laut EMV-Richtlinie störst du damit sämtliche Herzschrittmacher im Tal!",
+    "spoken": "[outraged] Laut E-M-V-Richtlinie störst du damit sämtliche Herzschrittmacher im Tal!",
+    "file": "v-herbert-slam-10.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 10,
+    "speaker": "herbert",
+    "text": "Das ist grobe Fahrlässigkeit! Ich habe hier 400 Seiten Beweismaterial!",
+    "spoken": "[outraged] Das ist grobe Fahrlässigkeit! Ich habe hier vierhundert Seiten Beweismaterial!",
+    "file": "v-herbert-slam-11.mp3"
+  },
+  {
+    "pool": "herbertSlam",
+    "index": 11,
+    "speaker": "herbert",
+    "text": "Ohne Stempel vom Landesverband ist deine Antenne ein Schwarzbau!",
+    "spoken": "[outraged] Ohne Stempel vom Landesverband ist deine Antenne ein Schwarzbau!",
+    "file": "v-herbert-slam-12.mp3"
+  },
+  {
+    "pool": "herbertParried",
+    "index": 0,
+    "speaker": "herbert",
+    "text": "Unmöglich! Ich hab doch extra alle Paragrafen gelb markiert!",
+    "spoken": "[flustered] Unmöglich! Ich hab doch extra alle Paragrafen gelb markiert!",
+    "file": "v-herbert-parried-01.mp3"
+  },
+  {
+    "pool": "herbertParried",
+    "index": 1,
+    "speaker": "herbert",
+    "text": "Was?! Du kennst die aktuelle Verordnung besser als mein Aktenkoffer?!",
+    "spoken": "[flustered] Was?! Du kennst die aktuelle Verordnung besser als mein Aktenkoffer?!",
+    "file": "v-herbert-parried-02.mp3"
+  },
+  {
+    "pool": "herbertParried",
+    "index": 2,
+    "speaker": "herbert",
+    "text": "Das... das prüfe ich im Nachtrag noch einmal ganz genau nach!",
+    "spoken": "[flustered] Das... das prüfe ich im Nachtrag noch einmal ganz genau nach!",
+    "file": "v-herbert-parried-03.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 0,
+    "speaker": "young",
+    "text": "Auf geht’s zur SOTA-Wanderung! Funken vom Gipfel mit 5 Watt!",
+    "spoken": "[excited] Auf geht’s zur Sota-Wanderung! Funken vom Gipfel mit fünf Watt!",
+    "file": "v-young-sota-01.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 1,
+    "speaker": "young",
+    "text": "Sonne, Bergluft, Dipol im Baum — SOTA macht endlich wieder Spaß!",
+    "spoken": "[excited] Sonne, Bergluft, Dipol im Baum, Sota macht endlich wieder Spaß!",
+    "file": "v-young-sota-02.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 2,
+    "speaker": "young",
+    "text": "Wer kommt mit auf den Hausberg? Wir aktivieren OE/XX-001!",
+    "spoken": "[excited] Wer kommt mit auf den Hausberg? Wir aktivieren O-E, X-X, null-null-eins!",
+    "file": "v-young-sota-03.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 3,
+    "speaker": "young",
+    "text": "QRP vom Gipfelkreuz! 4 Kontakte im Log und der Gipfel zählt!",
+    "spoken": "[excited] Ku-Er-Pe vom Gipfelkreuz! Vier Kontakte im Log und der Gipfel zählt!",
+    "file": "v-young-sota-04.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 4,
+    "speaker": "young",
+    "text": "Rucksack gepackt, EFHW ausgerollt — frische Luft statt Wirtshausmief!",
+    "spoken": "[excited] Rucksack gepackt, E-F-H-W ausgerollt, frische Luft statt Wirtshausmief!",
+    "file": "v-young-sota-05.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 5,
+    "speaker": "young",
+    "text": "Vom Gipfel aus hört man halb Europa — ganz ohne Stammtisch-Gejammer!",
+    "spoken": "[excited] Vom Gipfel aus hört man halb Europa, ganz ohne Stammtisch-Gejammer!",
+    "file": "v-young-sota-06.mp3"
+  },
+  {
+    "pool": "youngSota",
+    "index": 6,
+    "speaker": "young",
+    "text": "SOTA-Log ist offen! Schon drei Stationen aus Italien gearbeitet!",
+    "spoken": "[excited] Sota-Log ist offen! Schon drei Stationen aus Italien gearbeitet!",
+    "file": "v-young-sota-07.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 0,
+    "speaker": "young",
+    "text": "Lasst uns endlich wieder einen Field Day im Grünen organisieren!",
+    "spoken": "[excited] Lasst uns endlich wieder einen Field Day im Grünen organisieren!",
+    "file": "v-young-field-day-01.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 1,
+    "speaker": "young",
+    "text": "Stromgenerator, Zelt, Gulasch — ein echter Schnitzelverein-Field-Day!",
+    "spoken": "[excited] Stromgenerator, Zelt, Gulasch, ein echter Schnitzelverein-Field-Day!",
+    "file": "v-young-field-day-02.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 2,
+    "speaker": "young",
+    "text": "Draußen funken statt nur Schnitzel essen! Field Day jetzt!",
+    "spoken": "[excited] Draußen funken statt nur Schnitzel essen! Field Day jetzt!",
+    "file": "v-young-field-day-03.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 3,
+    "speaker": "young",
+    "text": "Portabelmast aufstellen, Koaxkabel ziehen — das schweißt den Verein zusammen!",
+    "spoken": "[excited] Portabelmast aufstellen, Koaxkabel ziehen, das schweißt den Verein zusammen!",
+    "file": "v-young-field-day-04.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 4,
+    "speaker": "young",
+    "text": "Bei Sonnenschein auf der Wiese im Logbuch blättern — so geht Hobby!",
+    "spoken": "[excited] Bei Sonnenschein auf der Wiese im Logbuch blättern, so geht Hobby!",
+    "file": "v-young-field-day-05.mp3"
+  },
+  {
+    "pool": "youngFieldDay",
+    "index": 5,
+    "speaker": "young",
+    "text": "Wir testen Notfunk unter freiem Himmel — sinnvoll und macht Laune!",
+    "spoken": "[excited] Wir testen Notfunk unter freiem Himmel, sinnvoll und macht Laune!",
+    "file": "v-young-field-day-06.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 0,
+    "speaker": "young",
+    "text": "CQ CQ Contest! Wir holen den Schnitzelfunkverein endlich in die Wertung!",
+    "spoken": "[excited] Ce-Ku, Ce-Ku Contest! Wir holen den Schnitzelfunkverein endlich in die Wertung!",
+    "file": "v-young-contest-01.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 1,
+    "speaker": "young",
+    "text": "Multiband-Betrieb, volle Energie — wir rocken den nächsten Contest!",
+    "spoken": "[excited] Multiband-Betrieb, volle Energie, wir rocken den nächsten Contest!",
+    "file": "v-young-contest-02.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 2,
+    "speaker": "young",
+    "text": "Logbuch auf, Headset rauf — die Punkte warten nicht im Gasthaus!",
+    "spoken": "[excited] Logbuch auf, Headset rauf, die Punkte warten nicht im Gasthaus!",
+    "file": "v-young-contest-03.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 3,
+    "speaker": "young",
+    "text": "599 001! Der Pileup läuft, ein Multiplikator nach dem anderen!",
+    "spoken": "[excited] fünf-neun-neun, null-null-eins! Der Pileup läuft, ein Multiplikator nach dem anderen!",
+    "file": "v-young-contest-04.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 4,
+    "speaker": "young",
+    "text": "Der Schnitzelfunkverein mischt wieder vorne mit — das Rufzeichen lebt!",
+    "spoken": "[excited] Der Schnitzelfunkverein mischt wieder vorne mit, das Rufzeichen lebt!",
+    "file": "v-young-contest-05.mp3"
+  },
+  {
+    "pool": "youngContest",
+    "index": 5,
+    "speaker": "young",
+    "text": "20m ist offen wie ein Scheunentor! CQ Contest!",
+    "spoken": "[excited] Zwanzig Meter ist offen wie ein Scheunentor! Ce-Ku Contest!",
+    "file": "v-young-contest-06.mp3"
+  },
+  {
+    "pool": "youngBastel",
+    "index": 0,
+    "speaker": "young",
+    "text": "Wer baut mit mir eine 2m-Yagi? Jugend-Funkkurs am Samstag!",
+    "spoken": "[cheerful] Wer baut mit mir eine Zwei-Meter-Yagi? Jugend-Funkkurs am Samstag!",
+    "file": "v-young-bastel-01.mp3"
+  },
+  {
+    "pool": "youngBastel",
+    "index": 1,
+    "speaker": "young",
+    "text": "Kaffee her! Gemeinsam löten, lernen und motiviert bleiben!",
+    "spoken": "[cheerful] Kaffee her! Gemeinsam löten, lernen und motiviert bleiben!",
+    "file": "v-young-bastel-02.mp3"
+  },
+  {
+    "pool": "youngBastel",
+    "index": 2,
+    "speaker": "young",
+    "text": "Neue Mitglieder, frische Ideen — dafür gibt’s den Funkverein!",
+    "spoken": "[cheerful] Neue Mitglieder, frische Ideen, dafür gibt’s den Funkverein!",
+    "file": "v-young-bastel-03.mp3"
+  },
+  {
+    "pool": "youngBastel",
+    "index": 3,
+    "speaker": "young",
+    "text": "Mit dem NanoVNA messen wir heute alle Antennen gemeinsam ein!",
+    "spoken": "[cheerful] Mit dem Nano-V-N-A messen wir heute alle Antennen gemeinsam ein!",
+    "file": "v-young-bastel-04.mp3"
+  },
+  {
+    "pool": "youngBastel",
+    "index": 4,
+    "speaker": "young",
+    "text": "Lötkolben anheizen! Ein eigener Morse-Keyer für die Jugendgruppe!",
+    "spoken": "[cheerful] Lötkolben anheizen! Ein eigener Morse-Keyer für die Jugendgruppe!",
+    "file": "v-young-bastel-05.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 0,
+    "speaker": "young",
+    "text": "Wir haben die gleiche CEPT-Lizenz — wir sind FUNKAMATEURE!",
+    "spoken": "[confident] Wir haben die gleiche C-E-P-T-Lizenz, wir sind FUNKAMATEURE!",
+    "file": "v-young-parry-manfred-01.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 1,
+    "speaker": "young",
+    "text": "Und nach dem SOTA-Gipfel schmeckt das Schnitzel erst recht!",
+    "spoken": "[confident] Und nach dem Sota-Gipfel schmeckt das Schnitzel erst recht!",
+    "file": "v-young-parry-manfred-02.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 2,
+    "speaker": "young",
+    "text": "Reden darfst du, Manfred — aber unser Verein lebt von Aktivität!",
+    "spoken": "[confident] Reden darfst du, Manfred, aber unser Verein lebt von Aktivität!",
+    "file": "v-young-parry-manfred-03.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 3,
+    "speaker": "young",
+    "text": "Keine Sorge, wir nehmen auch eine Jause mit auf den Berg!",
+    "spoken": "[confident] Keine Sorge, wir nehmen auch eine Jause mit auf den Berg!",
+    "file": "v-young-parry-manfred-04.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 4,
+    "speaker": "young",
+    "text": "Zwischen Tradition und Funkbetrieb passt beides — pack mit an!",
+    "spoken": "[confident] Zwischen Tradition und Funkbetrieb passt beides, pack mit an!",
+    "file": "v-young-parry-manfred-05.mp3"
+  },
+  {
+    "pool": "youngParryManfred",
+    "index": 5,
+    "speaker": "young",
+    "text": "Wir wollen ja nicht das Schnitzel abschaffen, nur endlich wieder funken!",
+    "spoken": "[confident] Wir wollen ja nicht das Schnitzel abschaffen, nur endlich wieder funken!",
+    "file": "v-young-parry-manfred-06.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 0,
+    "speaker": "young",
+    "text": "Alles legal! Ich hab TKG & Blitzschutznorm ausgedruckt dabei!",
+    "spoken": "[confident] Alles legal! Ich hab Te-Ka-Ge und Blitzschutznorm ausgedruckt dabei!",
+    "file": "v-young-parry-herbert-01.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 1,
+    "speaker": "young",
+    "text": "Unter 10 Watt ERP — voll im Gesetz! Netter Versuch, Herbert!",
+    "spoken": "[confident] Unter zehn Watt E-R-P, voll im Gesetz! Netter Versuch, Herbert!",
+    "file": "v-young-parry-herbert-02.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 2,
+    "speaker": "young",
+    "text": "Die Behörde grüßt zurück: Betrieb ist 100% vorschriftsgemäß!",
+    "spoken": "[confident] Die Behörde grüßt zurück: Betrieb ist hundert Prozent vorschriftsgemäß!",
+    "file": "v-young-parry-herbert-03.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 3,
+    "speaker": "young",
+    "text": "Genehmigung vom Grundeigentümer liegt vor — sogar unterschrieben!",
+    "spoken": "[confident] Genehmigung vom Grundeigentümer liegt vor, sogar unterschrieben!",
+    "file": "v-young-parry-herbert-04.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 4,
+    "speaker": "young",
+    "text": "Sicherheit wird bei uns großgeschrieben, Herbert — aber Angst lähmt nur!",
+    "spoken": "[confident] Sicherheit wird bei uns großgeschrieben, Herbert, aber Angst lähmt nur!",
+    "file": "v-young-parry-herbert-05.mp3"
+  },
+  {
+    "pool": "youngParryHerbert",
+    "index": 5,
+    "speaker": "young",
+    "text": "Paragraph gelesen, verstanden und eingehalten! Weiter geht’s!",
+    "spoken": "[confident] Paragraf gelesen, verstanden und eingehalten! Weiter geht’s!",
+    "file": "v-young-parry-herbert-06.mp3"
+  },
+  {
+    "pool": "youngIntro",
+    "index": 0,
+    "speaker": "young",
+    "text": "Heute bringe ich endlich echten Funkbetrieb in den Schnitzelverein!",
+    "spoken": "[determined] Heute bringe ich endlich echten Funkbetrieb in den Schnitzelverein!",
+    "file": "v-young-intro-01.mp3"
+  },
+  {
+    "pool": "youngIntro",
+    "index": 1,
+    "speaker": "young",
+    "text": "Tief durchatmen... Schnitzel ignorieren, SOTA & Field Day durchziehen!",
+    "spoken": "[determined] Tief durchatmen... Schnitzel ignorieren, Sota und Field Day durchziehen!",
+    "file": "v-young-intro-02.mp3"
+  },
+  {
+    "pool": "youngIntro",
+    "index": 2,
+    "speaker": "young",
+    "text": "Handfunke eingepackt, Argumente parat — auf in den Clubabend!",
+    "spoken": "[determined] Handfunke eingepackt, Argumente parat, auf in den Clubabend!",
+    "file": "v-young-intro-03.mp3"
+  },
+  {
+    "pool": "youngIntro",
+    "index": 3,
+    "speaker": "young",
+    "text": "Mal schauen, ob ich heute am Stammtisch was bewegen kann!",
+    "spoken": "[determined] Mal schauen, ob ich heute am Stammtisch was bewegen kann!",
+    "file": "v-young-intro-04.mp3"
+  },
+  {
+    "pool": "youngLowMotivation",
+    "index": 0,
+    "speaker": "young",
+    "text": "Puh... dieser Stammtisch zerrt echt an meinen Nerven...",
+    "spoken": "[sighs] Puh... dieser Stammtisch zerrt echt an meinen Nerven...",
+    "file": "v-young-low-motivation-01.mp3"
+  },
+  {
+    "pool": "youngLowMotivation",
+    "index": 1,
+    "speaker": "young",
+    "text": "Nicht aufgeben! Gleich nach dem Clubabend fahr ich auf den Berg!",
+    "spoken": "[sighs] Nicht aufgeben! Gleich nach dem Clubabend fahr ich auf den Berg!",
+    "file": "v-young-low-motivation-02.mp3"
+  },
+  {
+    "pool": "youngLowMotivation",
+    "index": 2,
+    "speaker": "young",
+    "text": "Tief durchatmen — ich mach das für den Spaß am Funken!",
+    "spoken": "[sighs] Tief durchatmen, ich mach das für den Spaß am Funken!",
+    "file": "v-young-low-motivation-03.mp3"
+  },
+  {
+    "pool": "youngHighActivity",
+    "index": 0,
+    "speaker": "young",
+    "text": "Jawohl! Der Verein erwacht endlich zum Leben!",
+    "spoken": "[cheering] Jawohl! Der Verein erwacht endlich zum Leben!",
+    "file": "v-young-high-activity-01.mp3"
+  },
+  {
+    "pool": "youngHighActivity",
+    "index": 1,
+    "speaker": "young",
+    "text": "Noch ein bisschen Einsatz und der Schnitzelverein funkt wieder richtig!",
+    "spoken": "[cheering] Noch ein bisschen Einsatz und der Schnitzelverein funkt wieder richtig!",
+    "file": "v-young-high-activity-02.mp3"
+  },
+  {
+    "pool": "youngHighActivity",
+    "index": 2,
+    "speaker": "young",
+    "text": "SOTA, Field Day, Contest — so fühlt sich ein lebendiger Club an!",
+    "spoken": "[cheering] Sota, Field Day, Contest, so fühlt sich ein lebendiger Club an!",
+    "file": "v-young-high-activity-03.mp3"
+  },
+  {
+    "pool": "youngStunned",
+    "index": 0,
+    "speaker": "young",
+    "text": "Äh... Paragraf 74? Wo war noch mal mein Lizenzschein?!",
+    "spoken": "[confused] Äh... Paragraf vierundsiebzig? Wo war noch mal mein Lizenzschein?!",
+    "file": "v-young-stunned-01.mp3"
+  },
+  {
+    "pool": "youngStunned",
+    "index": 1,
+    "speaker": "young",
+    "text": "Uff, diese Aktenwand hat mich komplett aus dem Konzept gebracht!",
+    "spoken": "[confused] Uff, diese Aktenwand hat mich komplett aus dem Konzept gebracht!",
+    "file": "v-young-stunned-02.mp3"
+  },
+  {
+    "pool": "youngStunned",
+    "index": 2,
+    "speaker": "young",
+    "text": "Hilfe, so viele gelbe Klebezettel in einem einzigen Koffer!",
+    "spoken": "[confused] Hilfe, so viele gelbe Klebezettel in einem einzigen Koffer!",
+    "file": "v-young-stunned-03.mp3"
+  },
+  {
+    "pool": "manfredWindup",
+    "index": 0,
+    "speaker": "manfred",
+    "text": "Also pass auf, ich sag dir mal was...",
+    "spoken": "[grumpy] Also pass auf, ich sag dir mal was...",
+    "file": "v-manfred-windup-01.mp3"
+  },
+  {
+    "pool": "manfredWindup",
+    "index": 1,
+    "speaker": "manfred",
+    "text": "Ihr seid doch nur...",
+    "spoken": "[grumpy] Ihr seid doch nur...",
+    "file": "v-manfred-windup-02.mp3"
+  }
+]
