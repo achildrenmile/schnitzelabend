@@ -4,7 +4,7 @@ A small retro browser game (satire) about an amateur radio club evening at the i
 the old guard at the regulars' table wants schnitzel, beer and peace and quiet,
 the young ham wants SOTA, Field Day and contests.
 
-Play it: https://schnitzelabend.afc-spittal.at
+Play it: https://afc-spittal.at (also https://schnitzelabend.afc-spittal.at)
 
 The game is in German. The club and all characters are made up.
 
