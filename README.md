@@ -40,6 +40,7 @@ and open http://localhost:8000. (Opening `index.html` as a file works too, excep
 | `js/audio.js` | Sound effects, music, voice playback (Web Audio) |
 | `js/voices.js` | Generated: line text → voice file |
 | `v-*.mp3` | One recorded voice line per text |
+| `og.jpg` | Link preview image (1200×630) |
 | `fonts/` | Press Start 2P, served locally |
 | `tools/` | Scripts for the voices and the single-file build |
 

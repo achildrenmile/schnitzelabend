@@ -31,5 +31,5 @@ if (/src="js\/|href="style\.css"|fonts\.g/.test(html)) throw new Error('external
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
 let n = 0;
-for (const f of fs.readdirSync(root)) if (/^v-.*\.mp3$/.test(f)) { fs.copyFileSync(path.join(root, f), path.join(out, f)); n++; }
+for (const f of fs.readdirSync(root)) if (/^v-.*\.mp3$|^og\.jpg$/.test(f)) { fs.copyFileSync(path.join(root, f), path.join(out, f)); n++; }
 console.log(`index.html (${Math.round(html.length / 1024)} KB) + ${n} voice files -> ${out}`);
