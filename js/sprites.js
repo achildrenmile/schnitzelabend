@@ -171,13 +171,20 @@
     r(ctx, -1, 35 + bounce, 2, 2, '#dce3ee');
     r(ctx, -1, 42 + bounce, 2, 2, '#dce3ee');
 
-    // Left arm (short polo sleeve + bare arm + wagging finger when ranting!)
+    // Left arm (short polo sleeve + bare arm + open hand flailing excitedly when ranting)
     if (talking || telegraph) {
       const wag = Math.sin(t * 22) * 5;
+      const shake = Math.round(Math.sin(t * 31) * 2);
       r(ctx, 32, 22 + bounce, 14, 18, '#223354');
-      r(ctx, 33, 4 + bounce + wag, 13, 34, '#e8b396');
-      r(ctx, 34, -4 + bounce + wag, 12, 14, '#f0bda0');
-      r(ctx, 38, -16 + bounce + wag, 5, 14, '#f0bda0'); // pointing finger!
+      r(ctx, 33 + shake, 4 + bounce + wag, 13, 34, '#e8b396');
+      // open palm with four spread fingers and a thumb sticking out
+      r(ctx, 33 + shake, -4 + bounce + wag, 14, 12, '#f0bda0');
+      r(ctx, 33 + shake, -12 + bounce + wag, 3, 9, '#f0bda0');
+      r(ctx, 37 + shake, -14 + bounce + wag, 3, 11, '#f0bda0');
+      r(ctx, 41 + shake, -13 + bounce + wag, 3, 10, '#f0bda0');
+      r(ctx, 45 + shake, -10 + bounce + wag, 3, 7, '#f0bda0');
+      r(ctx, 47 + shake, 0 + bounce + wag, 5, 4, '#f0bda0');
+      r(ctx, 36 + shake, -3 + bounce + wag, 8, 1, '#d9a184'); // palm crease
     } else {
       r(ctx, 32, 26 + bounce, 14, 20, '#223354');
       r(ctx, 33, 46 + bounce, 12, 24, '#e8b396');
