@@ -631,7 +631,7 @@
     ctx.font = `12px ${FONT}`;
     ctx.fillText('WÄHLE DEINE SEITE:', w / 2, 162);
 
-    // Card 1: Old Ham (Erfahrener Funkamateur)
+    // Card 1: Old Ham (Erfahrene Funkamateure)
     const c1 = rects.oldCard;
     const h1 = hoveredCard === 'old';
     outlinedBox(ctx, c1.x, c1.y, c1.w, c1.h, h1 ? '#4a2b1c' : '#2f1c14', h1 ? '#ffe066' : '#a87644', h1 ? '#fff' : '#d4a36a');
@@ -639,12 +639,13 @@
     drawHerbert(ctx, c1.x + 255, c1.y + 115, { talking: 0, telegraph: h1 ? 1 : 0, slam: 0, flash: 0 }, t, 0.85);
     ctx.fillStyle = '#f6c453';
     ctx.font = `12px ${FONT}`;
-    ctx.fillText('ERFAHRENER', c1.x + c1.w / 2, c1.y + 220);
-    ctx.fillText('FUNKAMATEUR', c1.x + c1.w / 2, c1.y + 240);
+    ctx.fillText('ERFAHRENE', c1.x + c1.w / 2, c1.y + 220);
+    ctx.fillText('FUNKAMATEURE', c1.x + c1.w / 2, c1.y + 240);
     ctx.fillStyle = '#e8d8bf';
     ctx.font = `8.5px ${FONT}`;
-    ctx.fillText('Schnitzel, Bier, Grant &', c1.x + c1.w / 2, c1.y + 266);
-    ctx.fillText('Herberts TKG-Aktenkoffer!', c1.x + c1.w / 2, c1.y + 281);
+    ctx.fillText('Schnitzel, Bier, Grant &', c1.x + c1.w / 2, c1.y + 259);
+    ctx.fillText('Herberts TKG-Aktenkoffer.', c1.x + c1.w / 2, c1.y + 272);
+    ctx.fillText('Nie ganz allein!', c1.x + c1.w / 2, c1.y + 285);
     outlinedBox(ctx, c1.x + 56, c1.y + 294, c1.w - 112, 30, h1 ? '#c84b31' : '#8a3322', '#ffe066');
     ctx.fillStyle = '#fff';
     ctx.font = `10px ${FONT}`;

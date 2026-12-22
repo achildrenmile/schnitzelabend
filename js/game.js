@@ -134,7 +134,7 @@
       let buttons = [];
       if (this.screenState === 'TITLE') {
         buttons = [
-          { label: 'ERFAHRENER FUNKAMATEUR', sub: 'Manfred & Herbert', full: false, action: () => this.selectMode('old') },
+          { label: 'ERFAHRENE FUNKAMATEURE', sub: 'Manfred & Herbert', full: false, action: () => this.selectMode('old') },
           { label: 'JUNGER FUNKAMATEUR', sub: 'SOTA & Field Day', full: false, action: () => this.selectMode('young') }
         ];
       } else if (this.screenState === 'GASTHAUS_INTRO') {
