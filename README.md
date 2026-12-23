@@ -4,7 +4,7 @@ A small retro browser game (satire) about an amateur radio club evening at the i
 the old guard at the regulars' table wants schnitzel, beer and peace and quiet,
 the young ham wants SOTA, Field Day and contests.
 
-Play it: https://afc-spittal.at (also https://schnitzelabend.afc-spittal.at)
+Play it: https://afc-spittal.at/schnitzelabend
 
 The game is in German. The club and all characters are made up.
 
@@ -40,7 +40,7 @@ and open http://localhost:8000. (Opening `index.html` as a file works too, excep
 | `js/audio.js` | Sound effects, music, voice playback (Web Audio) |
 | `js/voices.js` | Generated: line text → voice file |
 | `v-*.mp3` | One recorded voice line per text |
-| `og.jpg` | Link preview image (1200×630) |
+| `schnitzelabend-og.jpg` | Link preview image (1200×630) |
 | `fonts/` | Press Start 2P, served locally |
 | `tools/` | Scripts for the voices and the single-file build |
 
