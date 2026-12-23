@@ -614,17 +614,17 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = '#7de894';
     ctx.font = `12px ${FONT}`;
-    ctx.fillText('SEIT 1983  •  AMATEURFUNK-SATIRE', w / 2, 48);
+    ctx.fillText('SEIT 1983  •  STAMMTISCH-SATIRE', w / 2, 48);
 
     ctx.fillStyle = '#4f2406';
     ctx.font = `30px ${FONT}`;
-    ctx.fillText('SCHNITZELVEREIN', w / 2 + 4, 88 + 4);
+    ctx.fillText('DER CLUBABEND', w / 2 + 4, 88 + 4);
     ctx.fillStyle = '#f6c453';
-    ctx.fillText('SCHNITZELVEREIN', w / 2, 88);
+    ctx.fillText('DER CLUBABEND', w / 2, 88);
 
     ctx.fillStyle = '#fff4d9';
     ctx.font = `11px ${FONT}`;
-    ctx.fillText('—  DER CLUBABEND IM GASTHAUS  —', w / 2, 114);
+    ctx.fillText('—  BEIM WIRT IM GASTHAUS  —', w / 2, 114);
 
     // Instruction label
     ctx.fillStyle = '#ffd166';
@@ -880,7 +880,7 @@
     ctx.fillText('SEIT 1983', 480, 112);
     ctx.fillStyle = '#fff4d9';
     ctx.font = `8.5px ${FONT}`;
-    ctx.fillText('SCHNITZELVEREIN', 480, 132);
+    ctx.fillText('STAMMTISCH', 480, 132);
 
     // Corkboard with QSL cards (right)
     outlinedBox(ctx, 790, 90, 132, 92, '#a37142', '#4a2b16');

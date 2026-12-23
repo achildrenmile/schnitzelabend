@@ -1,4 +1,4 @@
-# Schnitzelverein – Der Clubabend
+# Der Clubabend
 
 A small retro browser game (satire) about an amateur radio club evening at the inn:
 the old guard at the regulars' table wants schnitzel, beer and peace and quiet,
