@@ -37,7 +37,7 @@ Then open for example http://localhost:8000/zufahrt.html. The links on the start
 
 ## Deploying
 
-`./build.sh <outdir>`, then upload each set flat to its Cloudflare worker (see the header of `build.sh`).
+`./deploy.sh` builds and uploads both Cloudflare workers (one-time login: see its header; `--dry-run` only checks). By hand: `./build.sh <outdir>`, then upload each set flat to its worker.
 
 Preview images (1200×630): the start page and the single-file games draw their own when opened with `?og`. After replacing one, raise `?v=` in the `og:image` URL.
 
