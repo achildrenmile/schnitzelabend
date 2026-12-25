@@ -13,6 +13,7 @@ Play them: https://afc-spittal.at
 | Die Lästerrunde | `/laesterrunde` | `site/laesterrunde.html` |
 | Der Sessel | `/sessel` | `site/sessel.html` |
 | Der Gartenzaun | `/gartenzaun` | `site/gartenzaun.html` |
+| Manfred ist nicht da | `/manfred` | `site/manfred.html` |
 | Die große Schnitzeljagd | `/schnitzeljagd` | [`schnitzeljagd/`](schnitzeljagd/) |
 
 `site/index.html` is the start page with the game list, imprint and privacy note.

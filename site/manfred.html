@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manfred ist nicht da</title>
+  <meta name="description" content="Retro-Spiel: Manfred ist auf Diät und isst heimlich Schnitzel. Halten heißt essen, Loslassen heißt verstecken.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/manfred">
+  <meta property="og:title" content="Manfred ist nicht da">
+  <meta property="og:description" content="Er ist auf Diät. Das Schnitzel ist nur Zufall. Halten heißt essen, Loslassen heißt verstecken.">
+  <meta property="og:image" content="https://afc-spittal.at/manfred-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Manfred ist nicht da, ein Pixelmann mit Geweih hängt als Hirsch an der Wirtshauswand und hat ein Schnitzel im Mund">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+    #pad { display: none; width: 100%; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #pad button { font: inherit; font-size: 15px; line-height: 1.8; color: #fff; background: #a82a2a; border: 5px solid #f6c453; min-height: 150px; flex: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #pad button.on { background: #f6c453; color: #3a1f08; }
+    @media (pointer: coarse) and (orientation: portrait) { #pad { display: flex; } }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    body.og .bar, body.og #pad { display: none; }
+    body.og { padding: 0; overflow: hidden; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; flex: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Manfred ist nicht da, Retro-Spiel"></canvas>
+  <div id="pad"><button type="button" id="go">START</button></div>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // ---------- sound ----------
+  let ac = null, soundOn = true;
+  try { soundOn = localStorage.getItem('manfred-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); sndBtn.blur(); try { localStorage.setItem('manfred-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+  }
+  function tone(f, d, type, vol, slide) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  function noise(d, vol, f) {
+    if (!soundOn || !ac) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), q = b.getChannelData(0); for (let i = 0; i < n; i++) q[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); l.type = 'lowpass'; l.frequency.value = f; g.gain.value = vol; s.buffer = b; s.connect(l); l.connect(g); g.connect(ac.destination); s.start();
+  }
+  const seq = (notes, gap, d, vol) => notes.forEach((f, i) => setTimeout(() => tone(f, d, 'square', vol), i * gap));
+  const sfx = {
+    start: () => seq([392, 523], 90, 0.1, 0.04), win: () => seq([523, 659, 784, 1047], 100, 0.14, 0.045), fail: () => seq([330, 262, 196], 150, 0.18, 0.05), talk: () => tone(rnd(130, 190), 0.05, 'triangle', 0.05),
+    munch: (n) => noise(0.05, 0.05 + n * 0.12, 1800 + n * 2600), crack: () => { noise(0.3, 0.5, 5200); noise(0.12, 0.4, 2000); }, growl: () => { tone(85, 0.6, 'sawtooth', 0.09, 48); setTimeout(() => tone(70, 0.4, 'sawtooth', 0.08, 105), 260); },
+    call: () => seq([660, 880], 130, 0.14, 0.05), torch: () => seq([1200, 1200], 90, 0.03, 0.04), steps: () => [0, 190, 380].forEach((d) => setTimeout(() => noise(0.09, 0.35, 420), d)), door: () => { tone(170, 0.18, 'sawtooth', 0.03, 260); noise(0.08, 0.2, 700); }, wuff: () => { tone(420, 0.09, 'square', 0.05, 200); setTimeout(() => tone(460, 0.09, 'square', 0.05, 210), 130); },
+  };
+
+  // ---------- data ----------
+  // Hold to eat, let go to hide. Seekers: warn = notice before they come in, stay = how long they look around (seconds)
+  const WHO = {
+    gerti: { warn: 0.95, stay: 1.6, call: 'Manfred?', say: ['Der ist doch auf Diät.', 'Brav is er, mein Manfred.', 'Hier riecht es nach Schnitzel!'] },
+    herbert: { warn: 1.6, stay: 2.3, call: '', say: ['Da war doch was.', 'Manfred, bitte kommen!', 'Kein Signal vom Manfred.'] },
+    wirtin: { warn: 1.25, stay: 2.7, call: 'TAPP TAPP', say: ['Wer zahlt mir das Schnitzel?', 'Zahlen, bitte! Hallo?', 'Der Teller ist auch weg!'] },
+  };
+  const ROUNDS = [
+    { name: 'Unterm Tisch', hide: 'table', at: 480, tip: 'Die Schuhe schauen ein bissl heraus.', look: 'Seit wann hat der Tisch Schuhe an?', who: ['gerti', 'herbert'], gap: [2.6, 3.8], warn: 1.35, eat: 9 },
+    { name: 'Hinterm Kachelofen', hide: 'stove', at: 742, tip: 'Dort ist es warm. Sehr warm.', look: 'Der Ofen schwitzt heut aber.', who: ['gerti', 'herbert', 'wirtin'], gap: [2.2, 3.6], warn: 1.2, eat: 9.5, dog: 1 },
+    { name: 'In der Garderobe', hide: 'coats', at: 742, tip: 'Zwischen Loden und Regenmantel.', look: 'Der Mantel da hat eine Glatze.', who: ['gerti', 'herbert', 'wirtin'], gap: [2, 3.4], warn: 1.08, eat: 10, dog: 1, fake: 0.3 },
+    { name: 'Im Gastgarten', hide: 'snow', at: 742, tip: 'Es ist kalt. Dafür hat es geschneit.', look: 'Der Schneemann isst ja!', who: ['gerti', 'herbert', 'wirtin'], gap: [1.8, 3.2], warn: 0.98, eat: 10.5, dog: 2, fake: 0.3 },
+    { name: 'An der Wand', hide: 'deer', at: 742, tip: 'Der Platz vom Hirsch ist grad frei.', look: 'Der Hirsch hat den Mund voll.', who: ['gerti', 'herbert', 'wirtin'], gap: [1.6, 3], warn: 0.9, eat: 11, dog: 2, fake: 0.35 },
+  ];
+  const CRUNCH = 2.5, GROWL = 4.9, DOGBITE = 0.05;           // seconds until the crust cracks / the stomach growls; share Waldi gets
+
+  // ---------- state ----------
+  let best = 0; try { best = parseInt(localStorage.getItem('manfred-best') || '0', 10) || 0; } catch (e) {}
+  const S = { scene: 'title', t: 0, sceneT: 0, i: 0, score: 0, hold: false, h: 0, left: 1, noise: 0, growl: 0, v: null, wait: 3, time: 0, pops: [], bits: [], tries: 0, close: 0, dog: null, dogs: 0, fed: 0, talk: 0, n: 0 };
+  const go = document.getElementById('go');
+  const setScene = (s) => { S.scene = s; S.sceneT = 0; };
+  const rd = () => ROUNDS[S.i];
+  function newGame() { S.i = 0; S.score = 0; S.tries = 0; S.newBest = false; S.talk = 0; brief(); }
+  function brief() { Object.assign(S, { h: 0, left: 1, noise: 0, growl: 0, v: null, wait: 2.6, time: 0, pops: [], bits: [], close: 0, dog: null, dogs: rd().dog || 0, fed: 0, pts: 0, n: 0, last: '', why: '' }); setScene('brief'); }
+  const pop = (s, x, y, c, z) => S.pops.push({ t: 0, s, x, y, c, z: z || 24 });
+  function visit(fast) {
+    const R = rd(), l = R.who.filter((w) => w !== S.last || Math.random() < 0.3), w = l[Math.floor(Math.random() * l.length)] || R.who[0], k = WHO[w];
+    S.last = w; S.n++; S.v = { w, phase: 'warn', t: 0, warn: k.warn * R.warn * (fast ? 0.8 : 1), stay: k.stay, fake: !fast && w === 'herbert' && Math.random() < (R.fake || 0), say: S.n % 2 ? R.look : k.say[Math.floor(Math.random() * k.say.length)] };
+    if (w === 'gerti') sfx.call(); else if (w === 'herbert') sfx.torch(); else sfx.steps();
+  }
+  function caught(why) { S.why = why; S.tries++; S.hold = false; sfx.fail(); setScene('fail'); }
+  function done() {
+    S.hold = false; S.tb = Math.max(0, Math.round(60 - Math.max(0, S.time - 14) * 2)); S.food = Math.round(100 * (1 - S.fed)); S.pts = S.food + S.tb + S.close * 10; S.score += S.pts; sfx.win(); setScene('ok');
+  }
+  const TALK = [['m', 'Einen kleinen Salat, bitte.'], ['g', 'Brav, Manfred! So eisern!'], ['m', 'Man muss halt verzichten können.'], ['g', 'Und was klebt da an deiner Wange?'], ['m', 'Das? ... Vollkorn.']];
+  function end() { if (S.score > best) { best = S.score; S.newBest = true; try { localStorage.setItem('manfred-best', String(best)); } catch (e) {} } sfx.win(); setScene('end'); }
+
+  function down() {
+    unlock();
+    if (S.scene === 'play') { S.hold = true; return; }
+    if (S.sceneT < 0.5) return;
+    if (S.scene === 'title') { sfx.start(); newGame(); }
+    else if (S.scene === 'brief') { sfx.start(); S.hold = true; setScene('play'); }
+    else if (S.scene === 'ok') { if (S.i < ROUNDS.length - 1) { S.i++; brief(); } else setScene('talk'); }
+    else if (S.scene === 'fail') brief();
+    else if (S.scene === 'talk') { S.sceneT = 0; if (++S.talk >= TALK.length) { S.talk = 0; end(); } else sfx.talk(); }
+    else if (S.scene === 'end') setScene('title');
+  }
+  const up = () => { S.hold = false; };
+  const KEYS = [' ', 'ArrowUp', 'ArrowDown', 'Enter'];
+  addEventListener('keydown', (e) => { if (!KEYS.includes(e.key) || (e.target.closest && e.target.closest('.bar'))) return; e.preventDefault(); if (!e.repeat) down(); });
+  addEventListener('keyup', (e) => { if (KEYS.includes(e.key)) up(); });
+  for (const el of [cv, go]) { el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} down(); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, up); el.addEventListener('contextmenu', (e) => e.preventDefault()); }
+  addEventListener('blur', up); document.addEventListener('visibilitychange', () => { if (document.hidden) up(); });
+
+  function update(dt) {
+    S.t += dt; S.sceneT += dt;
+    for (const p of S.pops) p.t += dt; S.pops = S.pops.filter((p) => p.t < 1);
+    for (const b of S.bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 700 * dt; } S.bits = S.bits.filter((b) => b.y < 430);
+    if (S.scene !== 'play') return;
+    S.time += dt; const was = S.h;
+    S.h = clamp(S.h + (S.hold ? -dt / 0.16 : dt / 0.24), 0, 1);
+    if (was <= 0.75 && S.h > 0.75) S.hidAt = S.time;
+    const eating = S.hold && S.h < 0.05, hidden = S.h > 0.75, v = S.v;
+    if (eating) {
+      S.left -= dt / rd().eat; S.noise += dt / CRUNCH; S.growl = Math.max(0, S.growl - dt / 1.1);
+      if (S.dog && S.dog.t > 0.4) { S.dog.ate = (S.dog.ate || 0) + dt / rd().eat; S.fed += dt / rd().eat; if (S.dog.ate >= DOGBITE) { S.dog = null; S.dogs--; pop('WUFF! DANKE!', 330, 330, '#ffe066', 20); sfx.wuff(); } }
+      S.munch = (S.munch || 0) + dt; if (S.munch > 0.17) { S.munch = 0; sfx.munch(S.noise); for (let i = 0; i < 2; i++) S.bits.push({ x: 480 + rnd(-14, 14), y: 262, vx: rnd(-90, 90), vy: rnd(-140, -30) }); }
+      if (S.noise >= 1) { S.noise = 0.45; pop('KRACH!', 480, 130, '#ff7a5a', 40); sfx.crack(); if (!v) visit(true); else if (v.phase === 'warn') { v.fake = false; v.t = Math.max(v.t, v.warn - 0.5); } }
+      if (S.left <= 0) { S.left = 0; done(); return; }
+    } else {
+      S.noise = Math.max(0, S.noise - dt / 1.1); if (hidden) S.growl += dt / GROWL * (S.dog ? 1.25 : 1);
+      if (S.growl >= 1) { sfx.growl(); if (v && v.phase === 'in') { caught('growl'); return; } S.growl = 0.55; pop('KNURRR!', rd().at, 120, '#ff7a5a', 34); if (!v) visit(true); }
+    }
+    if (S.dog) S.dog.t += dt; else if (S.dogs > 0 && !v && S.left < (S.dogs > 1 ? 0.75 : 0.45)) { S.dog = { t: 0 }; sfx.wuff(); }
+    if (!v) { S.wait -= dt; if (S.wait <= 0) visit(false); return; }
+    v.t += dt;
+    if (v.phase === 'warn' && v.t >= v.warn) {
+      if (v.fake) { S.v = null; S.wait = rnd(0.7, 1.4); pop('Weg ist er!', 200, 150, '#e8d8bf', 20); return; }
+      v.phase = 'in'; v.t = 0; sfx.door(); if (hidden && S.time - S.hidAt < 0.4) { S.close++; pop('KNAPP! +10', rd().at, 110, '#6fe08a', 26); }
+    }
+    if (v.phase === 'in') { if (!hidden && v.t > 0.08) { caught(v.w); return; } if (v.t >= v.stay) { v.phase = 'out'; v.t = 0; sfx.door(); } }
+    if (v.phase === 'out' && v.t >= 0.45) { S.v = null; S.wait = rnd(...rd().gap); }
+  }
+
+  // ---------- drawing ----------
+  const FL = 428;                                            // floor line; the panel with the meters starts at 446
+  const at = (x, y, sx, sy, f) => { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(sx, sy); f(); ctx.restore(); };
+  const SK = '#eeb795', DK = '#dd9c7c';
+  function ell(x, y, a, b, c) { ctx.fillStyle = c; for (let j = -b; j < b; j += 5) { const w = Math.round(a * Math.sqrt(Math.max(0, 1 - Math.pow((j + 2.5) / b, 2))) / 5) * 5; ctx.fillRect(Math.round(x - w), Math.round(y + j), w * 2, 5); } }
+  function schnitzel(x, y, k, f, plate) {                    // f: what is left of it, eaten from the right
+    if (plate) { ell(x, y + 7 * k, 98 * k, 17 * k, '#b9c2cc'); ell(x, y + 3 * k, 94 * k, 14 * k, '#f4f6fa'); }
+    if (f <= 0.01) return; ctx.save(); ctx.beginPath(); ctx.rect(x - 100 * k, y - 60 * k, 200 * k * (0.04 + f * 0.96), 100 * k); ctx.clip();
+    ell(x, y - 5 * k, 90 * k, 17 * k, '#9a5a1a'); ell(x, y - 9 * k, 88 * k, 16 * k, '#d8922e'); ell(x - 12 * k, y - 13 * k, 58 * k, 8 * k, '#eab050');
+    for (let i = 0; i < 15; i++) r(x + ((i * 47) % 150 - 75) * k, y + ((i * 13) % 18 - 18) * k, 6 * k, 4 * k, i & 1 ? '#b87020' : '#f4c870'); ctx.restore();
+  }
+  // heads: chin at the origin, face towards +x
+  function headM(o) {
+    const red = o.red ? '#e88a70' : SK; r(-22, -54, 44, 54, red); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); r(-18, -62, 36, 9, red); r(-9, -59, 18, 7, '#f8d8c4');
+    r(-28, -54, 9, 27, '#f2f2f2'); r(19, -54, 9, 27, '#f2f2f2'); const b = o.scared ? 4 : 0; r(-16, -38 - b, 12, 3, '#b8b8b8'); r(5, -38 - b, 12, 3, '#b8b8b8');
+    if (o.scared) { r(-15, -35, 11, 11, '#fff'); r(6, -35, 11, 11, '#fff'); const e = o.look || 0; r(-12 + e, -32, 5, 6, '#2a1c10'); r(9 + e, -32, 5, 6, '#2a1c10'); } else if (o.happy) { r(-14, -32, 9, 3, '#2a1c10'); r(7, -32, 9, 3, '#2a1c10'); } else { r(-12, -32, 5, 5, '#2a1c10'); r(8, -32, 5, 5, '#2a1c10'); }
+    r(-3, -30, 7, 10, DK); r(-20, -23, 11, 6, '#e08478'); r(10, -23, 11, 6, '#e08478');
+    if (o.full) { const m = o.full > 1 ? 4 : 0; r(-27, -22, 12, 14 + m, SK); r(16, -22, 12, 14 + m, SK); r(-25, -18, 8, 7, '#e08478'); r(18, -18, 8, 7, '#e08478'); r(-9, -14, 19, 5 + m, '#7a2020'); r(-14, -10, 4, 4, '#eab050'); r(12, -8, 4, 4, '#d8922e'); }
+    else { r(-9, -14, 19, o.talk ? 9 : 4, '#7a2020'); r(-11, -16, 3, 4, '#7a2020'); r(10, -16, 3, 4, '#7a2020'); }
+    if (o.crumb) { r(12, -20, 6, 5, '#d8922e'); r(17, -15, 4, 4, '#eab050'); r(8, -7, 5, 4, '#b87020'); }
+    if (o.red) { const k = (S.t * 60) % 30; r(-24, -50 + k, 4, 8, '#9ad0ff'); r(20, -44 + (k + 12) % 30, 4, 8, '#9ad0ff'); }
+  }
+  function headH(o) {
+    r(-22, -54, 44, 54, SK); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); r(-18, -62, 36, 9, '#a8a498'); r(-12, -65, 24, 4, '#8c887c'); r(-10, -51, 20, 6, '#f8d8c4'); r(-26, -52, 6, 24, '#b8b8b4'); r(20, -52, 6, 24, '#b8b8b4');
+    r(-17, -41, 13, 3, '#8c887c'); r(5, -41, 13, 3, '#8c887c'); r(-20, -37, 18, 13, '#39424f'); r(3, -37, 18, 13, '#39424f'); r(-3, -32, 7, 3, '#39424f'); r(-17, -34, 12, 7, '#fff'); r(6, -34, 12, 7, '#fff'); r(-10, -33, 5, 5, '#3a6ab0'); r(12, -33, 5, 5, '#3a6ab0'); r(-3, -24, 7, 6, DK); r(-7, -13, 15, o.talk ? 9 : 3, '#8a4a44');
+  }
+  function headF(o, hair, shade) {                           // Gerti and the innkeeper
+    r(-22, -52, 44, 52, '#f2c2a2'); r(-26, -60, 52, 14, hair); r(-29, -52, 9, 32, hair); r(20, -52, 9, 32, hair); r(-20, -47, 40, 5, shade);
+    if (o.bun) { r(-13, -76, 26, 17, hair); r(-9, -73, 18, 4, shade); } else for (let i = 0; i < 5; i++) { r(-29 + i * 12, -66 + (i & 1) * 4, 11, 12, hair); }
+    const a = o.angry; r(-16, a ? -38 : -40, 11, 3, shade); r(6, a ? -38 : -40, 11, 3, shade); if (a) { r(-9, -36, 5, 3, shade); r(5, -36, 5, 3, shade); } r(-13, -34, 6, 6, '#2a1c10'); r(8, -34, 6, 6, '#2a1c10'); r(-3, -26, 7, 7, '#dda080'); r(-20, -22, 10, 5, '#f09a94'); r(11, -22, 10, 5, '#f09a94');
+    if (o.full) { r(-26, -20, 11, 13, '#f2c2a2'); r(16, -20, 11, 13, '#f2c2a2'); } r(-8, -14, 17, o.talk ? 9 : 4, '#b03048'); r(-31, -24, 4, 6, '#f6c453'); r(28, -24, 4, 6, '#f6c453');
+  }
+  function legs(pants) { r(-20, -40, 17, 36, pants); r(4, -40, 17, 36, pants); r(-22, -7, 22, 8, '#2a1c14'); r(3, -7, 24, 8, '#2a1c14'); }
+  function polo() { r(-28, -98, 56, 60, '#1c2c50'); r(-28, -90, 56, 8, '#dfe4f0'); r(-28, -74, 56, 7, '#c8607c'); r(-28, -58, 56, 8, '#dfe4f0'); r(-22, -98, 6, 60, 'rgba(150,170,210,.4)'); r(14, -98, 6, 60, 'rgba(200,96,124,.45)'); r(-9, -98, 18, 7, SK); }
+  function body(w) {                                         // feet at the origin, about 160 high
+    if (w === 'manfred') { legs('#4a5a7a'); polo(); }
+    if (w === 'herbert') { legs('#5a4a3a'); r(-27, -98, 54, 60, '#e4eaf0'); for (let i = 0; i < 5; i++) { r(-25 + i * 11, -98, 6, 60, 'rgba(44,72,120,.75)'); r(-27, -94 + i * 12, 54, 5, 'rgba(60,92,96,.6)'); } r(-2, -98, 4, 60, '#f4f6fa'); r(-11, -100, 22, 7, '#eef2f8'); r(-39, -96, 13, 32, '#c8d8ee'); r(-38, -64, 11, 14, SK); }
+    if (w === 'gerti') { r(-13, -20, 9, 14, '#f2c2a2'); r(5, -20, 9, 14, '#f2c2a2'); r(-17, -7, 16, 8, '#7a2038'); r(3, -7, 18, 8, '#7a2038'); r(-26, -98, 52, 40, '#b8406a'); for (let i = 0; i < 5; i++) r(-28 - i * 2, -60 + i * 9, 56 + i * 4, 10, i & 1 ? '#a83860' : '#b8406a'); for (let i = 0; i < 10; i++) r(-24 + (i * 23) % 48, -92 + (i * 17) % 70, 5, 5, '#ffd0dc'); r(-10, -98, 20, 7, '#f2c2a2'); }
+    if (w === 'wirtin') { r(-13, -20, 9, 14, '#fff'); r(5, -20, 9, 14, '#fff'); r(-17, -7, 16, 8, '#222'); r(3, -7, 18, 8, '#222'); r(-26, -98, 52, 42, '#2a5a3a'); r(-34, -58, 68, 40, '#8a2a2a'); r(-20, -56, 40, 36, '#f4f0e4'); r(-24, -98, 9, 26, '#fff'); r(15, -98, 9, 26, '#fff'); r(-12, -98, 24, 9, '#fff'); r(-6, -86, 12, 26, '#c8a040'); }
+  }
+  function seeker(w, x, d, o) {
+    at(x, FL, 1.25 * d, 1.25, () => {
+      body(w); const arm = w === 'herbert' ? '#c8d8ee' : w === 'gerti' ? '#b8406a' : '#fff', hand = w === 'herbert' ? SK : '#f2c2a2';
+      if (w !== 'herbert') { r(-38, -96, 12, 24, arm); r(-37, -72, 10, 24, hand); }
+      r(24, -94, 24, 13, arm); r(46, -93, 13, 11, hand);
+      if (w === 'herbert') { r(56, -96, 22, 13, '#3a3f48'); r(76, -99, 8, 19, '#f6c453'); } if (w === 'wirtin') { r(52, -122, 28, 36, '#fffdf4'); for (let i = 0; i < 4; i++) r(56, -117 + i * 7, i === 3 ? 12 : 20, 3, '#8a8a8a'); } if (w === 'gerti') { r(56, -112, 6, 46, '#c89858'); r(52, -128, 14, 20, '#d8a868'); }
+      at(0, -98, 1, 1, () => w === 'herbert' ? headH(o) : w === 'gerti' ? headF(o, '#c8763a', '#8a4a20') : headF({ ...o, bun: 1 }, '#6a4a34', '#3e2a1c'));
+    });
+  }
+  function dogW(x, y, k, wag) {
+    at(x, y, k, k, () => { r(-22, -16, 40, 13, '#8a4f24'); r(-20, -4, 6, 6, '#5a3014'); r(8, -4, 6, 6, '#5a3014'); r(10, -34, 20, 19, '#8a4f24'); r(8, -32, 6, 18, '#5a3014'); r(28, -26, 9, 8, '#c98a50'); r(35, -27, 5, 4, '#111'); r(21, -29, 4, 5, '#111'); r(26, -17, 5, 5 + (Math.floor(S.t * 5) & 1) * 3, '#e07080'); const w = Math.sin(S.t * wag) * 8; r(-28, -25 + w / 3, 7, 11, '#8a4f24'); r(-31 + w, -35, 6, 12, '#5a3014'); });
+  }
+  function room(i) {
+    const out = i === 3;
+    if (out) {
+      r(0, 0, W, FL, '#141d3a'); r(0, 160, W, 120, '#1c284a'); for (let k = 0; k < 40; k++) r((k * 137) % W, 44 + (k * 53) % 170, 3, 3, '#9ab0e0'); for (let x = 0; x < W; x += 8) { const h = 90 + Math.sin(x * 0.011) * 54 + Math.sin(x * 0.05) * 9; r(x, 330 - h, 8, h, '#0e162c'); r(x, 330 - h, 8, 8, '#c8d4ee'); }
+      r(0, 322, W, 124, '#d8e2f4'); for (let k = 0; k < 50; k++) r((k * 97) % W, 330 + (k * 31) % 90, 14, 4, '#b8c8e4'); r(0, 34, 236, 300, '#a8885a'); r(0, 34, 250, 26, '#5a3420'); r(0, 58, 256, 12, '#f0f4fc'); for (const x of [600, 900]) { r(x, 214, 9, 130, '#4a3020'); for (let k = 0; k < 6; k++) r(x - 44 + k * 7, 292 - k * 24, 97 - k * 14, 26, k & 1 ? '#1c4a34' : '#24583e'); r(x - 14, 148, 34, 7, '#f0f4fc'); }
+    } else {
+      r(0, 0, W, FL, '#5a3a24'); for (let x = 0; x < W; x += 48) { r(x, 34, 3, 300, '#48301c'); r(x + 3, 34, 2, 300, '#6a4830'); } r(0, 296, W, 8, '#3e2816'); r(0, 304, W, 124, '#4a2e1a'); for (let x = 12; x < W; x += 80) r(x, 314, 62, 88, '#553620'); r(0, 402, W, 26, '#3a2414');
+      r(0, FL - 4, W, 24, '#8a6038'); for (let x = 0; x < W; x += 60) r(x, FL - 4, 3, 24, '#6a4626');
+      r(330, 84, 96, 104, '#2e1c10'); r(338, 92, 80, 88, '#101a38'); for (let k = 0; k < 7; k++) r(344 + (k * 29) % 70, 98 + (k * 17) % 70, 3, 3, '#c8d8ff'); r(376, 92, 4, 88, '#2e1c10'); r(338, 134, 80, 4, '#2e1c10'); r(322, 78, 22, 118, '#a83a3a'); r(412, 78, 22, 118, '#a83a3a');
+      r(478, 34, 4, 60, '#2a1a0e'); for (let k = 0; k < 5; k++) r(462 - k * 7, 92 + k * 6, 36 + k * 14, 7, '#c88a2a'); const g = ctx.createRadialGradient(480, 130, 10, 480, 200, 250); g.addColorStop(0, 'rgba(255,214,120,.34)'); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = g; ctx.fillRect(220, 90, 520, 340);
+      if (i !== 4) { r(548, 96, 76, 58, '#c89a3a'); r(554, 102, 64, 46, '#e8dcc0'); txt('SCHNITZEL', 586, 122, 7, '#6a2a1a'); txt('TAG', 586, 137, 9, '#6a2a1a'); }
+    }
+    r(52, 126, 126, 302, '#2e1c10');                         // the door everybody comes through
+  }
+  function door(open, warn, w) {
+    if (!open) { const sh = warn ? Math.round(Math.sin(S.t * 50) * 2) : 0; r(60 + sh, 134, 110, 294, '#8a5a30'); r(70 + sh, 146, 90, 118, '#74481f'); r(70 + sh, 282, 90, 130, '#74481f'); r(152 + sh, 272, 11, 15, '#f6c453'); }
+    else { r(60, 134, 110, 294, '#f0c878'); r(60, 134, 20, 294, '#6a4420'); }
+    if (warn) {
+      if (w === 'herbert') { ctx.fillStyle = 'rgba(255,240,160,.' + (3 + (Math.floor(S.t * 12) & 1) * 2) + ')'; ctx.beginPath(); ctx.moveTo(60, 400); ctx.lineTo(320, 380); ctx.lineTo(320, 440); ctx.lineTo(60, 428); ctx.fill(); r(60, 418, 110, 10, '#fff3b0'); }
+      r(94, 76, 42, 46, Math.floor(S.t * 10) & 1 ? '#ff5a3a' : '#a82a1a'); txt('!', 117, 116, 32, '#fff');
+    }
+  }
+  function table(cloth) {
+    if (cloth) { r(330, 322, 300, 12, '#fff'); for (let i = 0; i < 15; i++) for (let j = 0; j < 4; j++) r(330 + i * 20, 334 + j * 18, 20, 18, (i + j) & 1 ? '#f4f0e8' : '#c83a3a'); for (let i = 0; i < 15; i++) r(330 + i * 20, 406, 20, 5 + (i & 1) * 4, '#f4f0e8'); r(330, 322, 300, 4, '#f8c8c8'); }
+    else { r(340, 322, 280, 15, '#a87440'); r(340, 337, 280, 6, '#7a5028'); r(360, 343, 16, 85, '#8a5a30'); r(584, 343, 16, 85, '#8a5a30'); }
+    r(582, 284, 26, 38, 'rgba(246,190,70,.9)'); r(582, 278, 26, 10, '#fff8e8'); r(608, 292, 8, 20, '#e8d8a0');       // beer
+  }
+  // the hiding place itself; k: 0 empty, 1 Manfred is in it
+  function spot(h, k) {
+    const x = 742, inn = k > 0.6, wob = inn ? Math.sin(S.t * 24) * (S.growl > 0.7 ? 2.5 : 0) : 0, peek = Math.sin(S.t * 1.7) * 3;
+    if (h === 'stove') {
+      if (inn) { at(x + 86, 262 + wob, 1.15, 1.15, () => headM({ scared: 1, look: peek - 2, red: 1 })); }
+      r(x - 76, 150, 146, 262, '#2f7a5a'); for (let a = 0; a < 5; a++) for (let b = 0; b < 8; b++) { r(x - 73 + a * 29, 154 + b * 32, 26, 28, (a + b) & 1 ? '#3a9068' : '#358460'); r(x - 73 + a * 29, 154 + b * 32, 26, 4, '#6ac098'); } r(x - 86, 138, 166, 16, '#225a42'); r(x - 86, 408, 166, 20, '#225a42');
+      r(x - 34, 316, 62, 62, '#1a1a1e'); for (let i = 0; i < 6; i++) { const f = 14 + 16 * Math.abs(Math.sin(S.t * 6 + i)); r(x - 28 + i * 9, 372 - f, 8, f, i & 1 ? '#ff9a2a' : '#ffd84a'); } if (inn) { schnitzel(x - 2, 128, 0.72, S.left, true); r(x + 60, 238, 24, 13, SK); r(x + 58, 252, 14, 8, DK); }
+    }
+    if (h === 'coats') {
+      r(x - 110, 140, 224, 14, '#7a5028'); for (let i = 0; i < 6; i++) r(x - 98 + i * 39, 152, 7, 14, '#f6c453');
+      const coat = (a, w, l, c, d) => { r(a - w / 2, 166, w, l, c); r(a - w / 2 - 9, 180, 11, l * 0.62, d); r(a + w / 2 - 2, 180, 11, l * 0.62, d); r(a - 2, 172, 4, l - 8, d); };
+      coat(x - 76, 46, 190, '#3a5a3a', '#2a4430'); coat(x + 80, 44, 180, '#d8b030', '#b08a1a');
+      if (inn) { r(x - 26, 404, 22, 20, '#4a5a7a'); r(x + 6, 404, 22, 20, '#4a5a7a'); r(x - 30, 418, 28, 12, '#2a1c14'); r(x + 4, 418, 30, 12, '#2a1c14'); coat(x + wob, 74, 238, '#6a4a34', '#523626'); r(x - 27 + wob, 158, 54, 12, '#8a6a4a'); at(x + wob, 178, 1.1, 1.1, () => { headM({ scared: 1, look: peek }); }); r(x - 34 + wob, 170, 68, 18, '#523626'); schnitzel(x + 46, 306, 0.42, S.left); r(x + 18, 306, 48, 30, '#523626'); }
+      else coat(x, 40, 170, '#6a4a34', '#523626');
+    }
+    if (h === 'snow') {
+      const b = inn ? 1 : 0; if (b) { r(x - 30, 424, 26, 10, '#2a1c14'); r(x + 6, 424, 28, 10, '#2a1c14'); }
+      ell(x + wob, 372, 74, 56, '#b8c8e4'); ell(x + wob, 368, 70, 54, '#f4f8ff'); if (b) { r(x - 30 + wob, 352, 60, 6, '#c8607c'); r(x - 34 + wob, 368, 68, 6, '#1c2c50'); } r(x - 4, 340, 9, 9, '#222'); r(x - 4, 388, 9, 9, '#222');
+      if (b) { ell(x + wob, 270, 46, 45, '#f4f8ff'); at(x + wob, 306, 1.1, 1.1, () => { headM({ scared: 1, look: peek }); r(-2, -28, 26, 7, '#f08a2a'); r(20, -26, 9, 4, '#d06a1a'); }); r(x - 44, 306, 88, 14, '#c83a3a'); r(x + 26, 312, 16, 46, '#a82a2a'); }
+      else { ell(x, 278, 44, 42, '#f4f8ff'); r(x - 17, 262, 8, 8, '#222'); r(x + 10, 262, 8, 8, '#222'); r(x - 2, 274, 28, 7, '#f08a2a'); r(x - 44, 306, 88, 14, '#c83a3a'); }
+      r(x - 32 + wob, 192, 64, 46, '#5a6068'); r(x - 40 + wob, 234, 80, 8, '#454a52'); r(x - 112, 326, 48, 7, '#5a3a20'); r(x - 116, 306, 7, 24, '#5a3a20'); r(x + 64, 326, 48, 7, '#5a3a20'); if (b) schnitzel(x + 116, 322, 0.5, S.left); else r(x + 108, 306, 7, 24, '#5a3a20');
+    }
+    if (h === 'deer') {
+      const y = 262; r(x - 56, 142, 112, 128, '#4a2c16'); r(x - 48, 134, 96, 144, '#6a4222'); r(x - 40, 142, 80, 128, '#7a5028');
+      r(x - 104, 338, 208, 90, '#5a3820'); r(x - 112, 328, 224, 12, '#7a5030'); for (const a of [-50, 50]) { r(x + a - 42, 350, 84, 66, '#6a4428'); r(x + a - 4, 378, 9, 9, '#f6c453'); }
+      if (inn) { deer(x + wob, y, 1.3, { scared: 1, look: peek }); schnitzel(x + wob, y - 10, 0.62, S.left); } else { r(x - 26, 196, 52, 26, '#e8dcc0'); txt('BIN GLEICH', x, 207, 5, '#4a2c16'); txt('ZURÜCK', x, 217, 5, '#4a2c16'); }
+    }
+  }
+  function deer(x, y, k, o) {                                // Manfred as a trophy
+    at(x, y, k, k, () => { for (const d of [-1, 1]) at(0, 0, d, 1, () => { r(12, -84, 8, 26, '#d8c090'); r(18, -98, 8, 24, '#d8c090'); r(26, -112, 8, 24, '#e8d4a8'); r(24, -92, 22, 7, '#d8c090'); r(42, -108, 7, 22, '#e8d4a8'); r(34, -124, 7, 18, '#e8d4a8'); r(16, -110, 7, 16, '#e8d4a8'); r(28, -44, 24, 11, '#8a5a30'); r(32, -41, 14, 5, '#d8a080'); }); headM(o); });
+  }
+  function manfred(h) {                                      // at the table, or on the way into the hiding place
+    const e = clamp(h / 0.6, 0, 1), R = rd(), eating = S.scene === 'play' && S.hold && h < 0.05, x = 480 + (R.at - 480) * e, y = FL - 14 - Math.sin(e * 3.14) * 50 + (R.hide === 'table' ? e * 100 : 0);
+    if (h > 0.6) return; const c = eating && Math.floor(S.t * 9) & 1;
+    at(x, y, 1.3, 1.3, () => { body('manfred'); if (!eating) { r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); } r(27, -96, 14, 22, '#1c2c50'); at(0, -98 + (c ? 2 : 0), 1, 1, () => headM(eating ? { full: c ? 2 : 1, happy: S.noise < 0.7, scared: S.noise >= 0.7 } : h > 0.02 ? { scared: 1, full: 1 } : {})); if (eating) { const a = c ? 0 : 14; r(-41, -96, 14, 16, '#1c2c50'); r(-40, -84 + a, 28, 12, SK); r(-14, -100 + a, 5, 28, '#d8dde4'); r(-18, -108 + a, 14, 10, '#d8922e'); } });
+  }
+  function light(v) {                                        // Herbert's torch, sweeping the room
+    const a = Math.sin(v.t * 2.6) * 70; ctx.fillStyle = 'rgba(0,0,10,.2)'; ctx.fillRect(0, 34, W, 412); ctx.fillStyle = 'rgba(255,244,170,.26)'; ctx.beginPath(); ctx.moveTo(300, 308); ctx.lineTo(W, 150 + a); ctx.lineTo(W, 380 + a); ctx.closePath(); ctx.fill();
+  }
+  function world() {
+    const R = rd(), v = S.v, isin = v && v.phase !== 'warn', tbl = R.hide === 'table', inn = S.h > 0.6;
+    room(S.i); if (!tbl) spot(R.hide, S.h); manfred(S.h);
+    table(true); if (tbl && inn) { r(392, 412, 40, 14, '#4a5a7a'); r(376, 414, 30, 15, '#2a1c14'); r(552, 412, 34, 14, '#4a5a7a'); r(578, 414, 30, 15, '#2a1c14'); if (Math.sin(S.t * 1.3) > 0.2) { r(452, 372, 56, 22, '#1a100a'); r(460, 376, 15, 13, '#fff'); r(486, 376, 15, 13, '#fff'); const p = Math.sin(S.t * 3) * 3; r(465 + p, 380, 6, 7, '#2a1c10'); r(491 + p, 380, 6, 7, '#2a1c10'); } }
+    if (!inn) schnitzel(470, 312, 1, S.left, true);
+    for (const b of S.bits) r(b.x, b.y, 5, 5, '#eab050');
+    door(isin, v && v.phase === 'warn', v && v.w);
+    if (S.dog) dogW(300 + (inn ? 60 : 0) - Math.max(0, 0.4 - S.dog.t) * 200, FL + 10, 1.5, 22);
+    if (isin) { const k = v.phase === 'in' ? clamp(v.t / 0.16, 0, 1) : 1 - clamp(v.t / 0.4, 0, 1); seeker(v.w, 116 + k * 84, v.phase === 'out' ? -1 : 1, { talk: Math.floor(S.t * 9) & 1, angry: S.scene === 'fail' }); if (v.w === 'herbert' && v.phase === 'in') light(v); }
+    if (S.i === 3) for (let i = 0; i < 46; i++) r((i * 83 + Math.sin(S.t + i) * 14 + W) % W, 34 + (i * 59 + S.t * 46) % 400, 4, 4, 'rgba(255,255,255,.8)');
+    if (v && v.phase === 'warn' && WHO[v.w].call) bubble(WHO[v.w].call, 250, 62, 20, 16, 180);
+    if (v && v.phase === 'in' && S.scene === 'play') bubble(v.say, 330, 52, 18, 18, 210);
+    for (const p of S.pops) { ctx.globalAlpha = 1 - p.t * p.t; txt(p.s, clamp(p.x, 150, 810) + 3, p.y - p.t * 20 + 3, p.z, '#1a0e06'); txt(p.s, clamp(p.x, 150, 810), p.y - p.t * 20, p.z, p.c); ctx.globalAlpha = 1; }
+  }
+  function wrap(s, n) { const o = ['']; for (const w of s.split(' ')) { const l = o.length - 1; if (o[l] && (o[l] + ' ' + w).length > n) o.push(w); else o[l] += (o[l] ? ' ' : '') + w; } return o; }
+  function bubble(s, cx, y, size, n, tail) {
+    const L = wrap(s, n), w = Math.max(...L.map((l) => l.length)) * size + 32, h = L.length * (size + 9) + 20, x = clamp(cx - w / 2, 12, W - w - 12);
+    r(x - 4, y - 4, w + 8, h + 8, '#2a1c10'); r(x, y, w, h, '#fffdf4'); r(tail - 9, y + h, 18, 12, '#fffdf4'); r(tail - 4, y + h + 12, 8, 8, '#fffdf4');
+    L.forEach((l, i) => txt(l, x + w / 2, y + 16 + size + i * (size + 9) - 4, size, '#2a1c10'));
+  }
+  function panel() {
+    r(0, 446, W, 94, '#1a100a'); r(0, 446, W, 4, '#a8742f');
+    const bar = (x, w, name, f, c, hot) => { txt(name, x, 478, 16, hot && Math.floor(S.t * 8) & 1 ? '#ff7a5a' : '#e8d8bf', 'left'); r(x - 4, 488, w + 8, 34, '#a8742f'); r(x, 492, w, 26, '#0d0805'); r(x, 492, w * clamp(f, 0, 1), 26, c); };
+    const h = (f) => f > 0.75 ? '#ff5a3a' : f > 0.45 ? '#ffb040' : '#6fe08a';
+    bar(24, 330, 'SCHNITZEL ' + Math.ceil(S.left * 100) + '%', S.left, '#d8922e'); bar(396, 250, 'PANIER KRACHT', S.noise, h(S.noise), S.noise > 0.7); bar(688, 248, 'MAGEN KNURRT', S.growl, h(S.growl), S.growl > 0.7);
+  }
+  function hud() { r(0, 0, W, 34, 'rgba(16,10,6,.92)'); txt('VERSTECK ' + (S.i + 1) + '/5', 14, 25, 16, '#f6c453', 'left'); txt(rd().name, W / 2 + 10, 25, 16, '#e8d8bf'); txt(S.score + ' P', W - 14, 25, 16, '#6fe08a', 'right'); }
+  function card(lines, y) {
+    const h = lines.reduce((a, l) => a + l[1] + 15, 26); y = y || (H - h) / 2; r(96, y - 4, W - 192, h + 8, '#a8742f'); r(100, y, W - 200, h, 'rgba(20,13,8,.96)'); let q = y + 16;
+    for (const [s, z, c] of lines) { q += z; txt(s, W / 2, q, z, c || '#e8d8bf'); q += 15; }
+  }
+  const GO = ['▶ WEITER: LEERTASTE ODER TIPPEN', 15, '#6fe08a'];
+  function title() {
+    S.i = 4; S.h = 1; S.growl = 0; const L = S.left; S.left = 1; room(4);
+    door(true); const x = OG ? 640 : 690; r(x - 88, 196, 176, 190, '#4a2c16'); r(x - 78, 186, 156, 210, '#6a4222'); r(x - 66, 198, 132, 186, '#7a5028');
+    deer(x, 366, 1.75, { scared: 1, look: OG ? -4 : Math.sin(S.t * 1.7) * 4 }); schnitzel(x, 354, 0.92, 1);
+    if (OG) { r(0, 446, W, 94, '#6a4626'); for (let i = 0; i < W; i += 60) r(i, 446, 3, 94, '#543618'); }
+    seeker('gerti', 200, 1, { talk: 1, angry: 1 }); seeker('herbert', OG ? 400 : 360, 1, {}); at(OG ? 870 : 880, 0, -1, 1, () => dogW(0, FL + 10, 1.6, 20));
+    ctx.fillStyle = 'rgba(255,244,170,.16)'; ctx.beginPath(); ctx.moveTo(OG ? 505 : 465, 305); ctx.lineTo(W, 150); ctx.lineTo(W, 420); ctx.fill();
+    S.left = L; S.i = 0; S.h = 0;
+    r(0, 0, W, 116, 'rgba(16,10,6,.9)'); const ty = OG ? 72 : 62; txt('MANFRED IST NICHT DA', W / 2 + 4, ty + 4, 43, '#7a4a12'); txt('MANFRED IST NICHT DA', W / 2, ty, 43, '#f6c453'); txt('Er ist auf Diät. Das Schnitzel ist nur Zufall.', W / 2, ty + 34, 17, '#fff');
+    if (OG) return;
+    r(0, 440, W, 100, 'rgba(16,10,6,.95)'); txt('HALTEN = ESSEN    LOSLASSEN = VERSTECKEN', W / 2, 474, 19, '#ffe066'); if (best) txt('REKORD ' + best, W / 2, 499, 13, '#b9a78c'); if (Math.floor(S.t * 2) & 1) txt('▶ LEERTASTE ODER TIPPEN', W / 2, 527, 18, '#6fe08a');
+  }
+  function draw() {
+    ctx.imageSmoothingEnabled = false; sync();
+    if (S.scene === 'title') { title(); return; }
+    if (S.scene === 'talk' || S.scene === 'end') {
+      const q = TALK[S.talk], on = S.scene === 'talk' && S.sceneT < 1.3 && Math.floor(S.t * 9) & 1, m = q[0] === 'm'; room(0); r(0, 446, W, 94, '#6a4626'); door(false);
+      at(480, FL - 14, 1.3, 1.3, () => { body('manfred'); r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#1c2c50'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ talk: m && on, crumb: 1, scared: S.talk > 2 })); }); table(true);
+      ell(470, 314, 44, 9, '#f4f6fa'); for (let i = 0; i < 7; i++) r(440 + i * 9, 300 + (i & 1) * 4, 11, 9, i % 3 ? '#5ab04a' : '#d84a3a'); seeker('gerti', 740, -1, { talk: !m && on, angry: S.talk === 3 });
+      if (S.scene === 'talk') { bubble(q[1], m ? 400 : 700, 56, 21, 18, m ? 480 : 740); r(0, H - 60, W, 60, 'rgba(16,10,6,.92)'); txt(GO[0], W / 2, H - 23, 16, GO[2]); return; }
+      const p = S.score; card([[S.newBest ? 'NEUER REKORD!' : 'ALLES AUFGEGESSEN!', 28, '#6fe08a'], [p + ' Punkte', 22, '#f6c453'], ['Erwischt: ' + S.tries + ' Mal', 17], ['', 2], ['Titel: ' + (p > 760 ? 'Hirsch des Jahres' : p > 640 ? 'Meister im Tischtuch' : p > 500 ? 'Heimlicher Genießer' : 'Schneemann mit Schuhen'), 19, '#ffe066'], ['Laut Manfred gab es nur Salat.', 16, '#b9a78c'], ['', 2], ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 15, '#6fe08a']]); return;
+    }
+    if (S.scene === 'fail') {
+      room(S.i); if (rd().hide !== 'table') spot(rd().hide, 0); door(false); at(300, FL, 1.25, 1.25, () => { body('manfred'); r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#1c2c50'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ scared: 1, look: 4, crumb: 1 })); });
+      at(490, FL - 14, 1.3, 1.3, () => { body('gerti'); at(0, -98, 1, 1, () => headF({ full: 1, talk: Math.floor(S.t * 7) & 1 }, '#c8763a', '#8a4a20')); }); table(true); schnitzel(470, 312, 1, Math.max(0.05, S.left - S.sceneT * 0.12), true); hud();
+      bubble(S.sceneT < 1.4 ? 'MANFRED!' : 'I hab nur g\'schaut, ob\'s no warm is.', S.sceneT < 1.4 ? 560 : 330, 48, 20, 19, S.sceneT < 1.4 ? 500 : 300);
+      card([[S.why === 'growl' ? 'DER MAGEN HAT DICH VERRATEN!' : 'ERWISCHT!', 24, '#ff7a5a'], [S.why === 'growl' ? 'Nicht zu früh verstecken, sonst knurrt er.' : 'Gerti isst das Schnitzel jetzt selber.', 16], ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 16, '#6fe08a']], 400); return;
+    }
+    world(); hud(); panel();
+    if (S.scene === 'brief') card([['VERSTECK ' + (S.i + 1) + ': ' + rd().name, 22, '#f6c453'], [rd().tip, 17], ['HALTEN = ESSEN', 20, '#fff'], ['LOSLASSEN = VERSTECKEN', 20, '#fff'], [['Rotes Rufzeichen an der Tür: loslassen!', 'Zu lang essen: kracht. Zu lang warten: knurrt.', 'Waldi bettelt. Der erste Bissen ist seiner.', 'Herbert dreht manchmal vor der Tür um.', 'Letztes Versteck. Schau wie ein Hirsch!'][S.i], 16, '#ffe066'], ['▶ LEERTASTE ODER TIPPEN UND HALTEN', 16, '#6fe08a']], 130);
+    if (S.scene === 'ok') card([['AUFGEGESSEN!', 26, '#6fe08a'], ['Schnitzel ' + S.food + '  Tempo ' + S.tb + '  Knapp ' + S.close * 10, 17], ['+' + S.pts + ' Punkte', 22, '#f6c453'], GO], 150);
+  }
+  let lab = '';
+  function sync() { const l = S.scene === 'title' ? 'START' : S.scene === 'play' || S.scene === 'brief' ? 'HALTEN = ESSEN' : S.scene === 'fail' ? 'NOCHMAL' : 'WEITER'; if (l !== lab) { lab = l; go.textContent = l; } go.classList.toggle('on', S.scene === 'play' && S.hold); }
+
+  window.__manfred = { S, ROUNDS, WHO, down, up, update, draw, newGame, brief, setScene, visit };
+  let last = performance.now();
+  function frame(now) { const dt = clamp((now - last) / 1000, 0, 0.05); last = now; if (!window.__manfred.manual) { update(dt); draw(); } requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
