@@ -3,7 +3,7 @@
 *Es geht immer nur ums Schnitzel.* Small retro browser games in German, satire around schnitzel, beer and amateur radio.
 No tracking, no cookies, no dependencies. All clubs and characters are made up.
 
-Play them: https://afc-spittal.at
+Play them: https://schnitzelarcade.pages.dev (the old address afc-spittal.at redirects there)
 
 | Game | Path | Source |
 |---|---|---|
@@ -30,14 +30,51 @@ Every game has its own folder with an `index.html` and its preview image. Beside
 
 ```sh
 ./build.sh /tmp/schnitzelarcade     # needs Node.js
-python3 -m http.server 8000 -d /tmp/schnitzelarcade/main
+python3 -m http.server 8000 -d /tmp/schnitzelarcade
 ```
 
 Then open for example http://localhost:8000/zufahrt.html. The links on the start page have no `.html`, as Cloudflare serves them.
 
-## Deploying
+## Contributing and rolling out
 
-`./deploy.sh` builds and uploads both Cloudflare workers (one-time login: see its header; `--dry-run` only checks). By hand: `./build.sh <outdir>`, then upload each set flat to its worker.
+Everything merged to `main` goes live by itself.
+
+Only an idea, no code? [Open an issue](https://github.com/achildrenmile/schnitzelarcade/issues/new), German is fine.
+
+1. Fork the repo and change something on a branch.
+2. Run the tests (below) and play your change, also on a phone.
+3. Open a pull request to `main`. GitHub runs the same tests; they have to be green.
+4. Michael reviews and merges.
+5. GitHub Actions ([`site.yml`](.github/workflows/site.yml)) builds and tests again, uploads the site to Cloudflare Pages and compares every live file with the build. A few minutes later the change is on https://schnitzelarcade.pages.dev.
+
+**Did it work?** See the [Actions tab](https://github.com/achildrenmile/schnitzelarcade/actions). A red `check` means nothing was uploaded. A red `deploy` means the upload or the comparison with the live site failed; read its log.
+
+**Undo a rollout:** press *Revert* on the merged pull request and merge the new one. The old state goes live the same way.
+
+**A new game needs**
+
+- its own folder with an `index.html`: title, `og:` tags, favicon, a link to `/#impressum`, nothing loaded from other servers
+- `<game>/<game>-og.jpg`, 1200×630
+- its name in `games` in `build.sh` and a tile in `start/index.html`
+- made-up characters only: no real people, clubs or call signs
+
+## Tests
+
+```sh
+./build.sh /tmp/out
+node tools/check.mjs /tmp/out                    # files, titles, og tags, favicon, imprint link, tiles, no foreign servers
+npm install --no-save playwright-core            # once; needs Chrome or Chromium
+node tools/smoke.mjs /tmp/out                    # opens and starts every game on a PC and a phone screen
+node tools/check.mjs /tmp/out --live             # is the live site exactly this build?
+```
+
+The tests do not judge balance, jokes or sound. Play the game for that.
+
+## Deploying by hand
+
+Only if GitHub Actions is not available: `./deploy.sh` builds, checks and uploads (one-time login: see its header). It uploads what is in your folder, so be on an up-to-date `main`.
+
+The Cloudflare token (`CLOUDFLARE_API_TOKEN`, permission *Account > Cloudflare Pages > Edit*) and `CLOUDFLARE_ACCOUNT_ID` are secrets of the GitHub environment `production`, which only `main` may use. Pull requests never see them.
 
 Preview images (1200×630): the start page and the single-file games draw their own when opened with `?og`. After replacing one, raise `?v=` in the `og:image` URL.
 
