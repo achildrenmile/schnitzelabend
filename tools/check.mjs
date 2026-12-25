@@ -42,6 +42,7 @@ if (mode === '--live') {
     ok(names.has(page + '-og.jpg'), `${d}/: preview image ${page}-og.jpg is missing`);
     ok(start.includes(`href="/${page}"`), `${d}/: no tile in start/index.html`);
   }
+  ok(/Medieninhaber: [^<{]+</.test(start), 'start page: no owner in the imprint');
   for (const f of all.filter((f) => f.endsWith('.html'))) {
     const s = fs.readFileSync(path.join(out, f), 'utf8'), u = urlOf(f), at = `${f} (${u})`;
     ok(/<title>[^<]+<\/title>/.test(s), `${at}: no title`);
@@ -50,7 +51,8 @@ if (mode === '--live') {
     ok(s.includes(`property="og:url" content="${SITE}${u}"`), `${at}: og:url must be ${SITE}${u}`);
     const img = s.match(/property="og:image" content="https:\/\/schnitzelarcade\.pages\.dev\/([^"?]+)/);
     ok(img && names.has(img[1]), `${at}: og:image does not exist`);
-    ok(/impressum/i.test(s), `${at}: no link to the imprint`);
+    ok(f === 'index.html' || s.includes('href="/#impressum"'), `${at}: no link to the imprint (/#impressum)`);
+    ok(!s.includes('{{'), `${at}: placeholder left`);
     const ext = [...s.matchAll(/<(?:script|img|iframe|audio|video|source)[^>]*\ssrc="(?:https?:)?\/\/[^"]*"|<link[^>]*rel="(?:stylesheet|preload|preconnect)"[^>]*href="(?:https?:)?\/\/[^"]*"|url\(["']?(?:https?:)?\/\/[^)]*\)|@import[^;]*\/\/[^;]*/g)];
     for (const m of ext) errors.push(`${at}: loads something from another server: ${m[0].slice(0, 120)}`);
   }

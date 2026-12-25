@@ -51,36 +51,10 @@
       <span><strong>ENTER</strong>: Start / Eintreten</span>
       <span class="sep">•</span>
       <span class="edition">73 VOM STAMMTISCH</span>
-      <span class="sep">•</span>
-      <a id="imp-link" href="#impressum">Impressum &amp; Datenschutz</a>
     </footer>
-    <div class="site-note">Private Seite, keine Verbindung zu einem Verein. Verein und Figuren sind frei erfunden.</div>
+    <div class="site-note">Private Seite, keine Verbindung zu einem Verein. Verein und Figuren sind frei erfunden. · <a id="imp-link" href="/#impressum">Impressum &amp; Datenschutz</a></div>
   </div>
 
-  <div id="imp" role="dialog" aria-modal="true" aria-labelledby="imp-title">
-    <div>
-      <h2 id="imp-title">Offenlegung gem. § 25 MedienG</h2>
-      <p>Medieninhaber: Michael Linder, Nötsch im Gailtal<br>Private, nicht kommerzielle Spaßseite. Keine Verbindung zu einem Verein. Verein und Figuren sind frei erfunden.</p>
-      <h2>Datenschutz</h2>
-      <p>Diese Seite setzt keine Cookies und verwendet kein Tracking.</p>
-      <p>Die Stimmen der Figuren sind mit KI erzeugt (ElevenLabs).</p>
-      <p>Quellcode (MIT-Lizenz): <a href="https://github.com/achildrenmile/schnitzelarcade" target="_blank" rel="noopener">github.com/achildrenmile/schnitzelarcade</a></p>
-      <p>Hosting: Cloudflare, Inc. (Auftragsverarbeiter, zertifiziert nach dem EU-US Data Privacy Framework). Beim Aufruf verarbeitet Cloudflare technisch notwendig deine IP-Adresse, um die Seite auszuliefern.</p>
-      <button type="button" id="imp-close">Schließen</button>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var imp = document.getElementById('imp');
-      function open(o) { imp.classList.toggle('open', o); }
-      document.getElementById('imp-link').addEventListener('click', function (e) { e.preventDefault(); open(true); });
-      document.getElementById('imp-close').addEventListener('click', function () { open(false); });
-      imp.addEventListener('click', function (e) { if (e.target === imp) open(false); });
-      document.addEventListener('keydown', function (e) { if (imp.classList.contains('open')) { e.stopImmediatePropagation(); if (e.key === 'Escape') open(false); } }, true);
-      if (location.hash === '#impressum') open(true);
-    })();
-  </script>
   <script src="js/audio.js" defer></script>
   <script src="js/content.js" defer></script>
   <script src="js/sprites.js" defer></script>
