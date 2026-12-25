@@ -33,12 +33,6 @@
   #imp-link { position: fixed; right: 10px; bottom: 8px; color: #cfd8e3; font-size: 13px; background: rgba(20,30,45,.7); padding: 4px 8px; border-radius: 4px; text-decoration: none; }
   #imp-link:hover { color: #fff; }
   #note { position: fixed; left: 10px; bottom: 8px; color: #cfd8e3; font-size: 13px; background: rgba(20,30,45,.7); padding: 4px 8px; border-radius: 4px; }
-  #imp { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); align-items: center; justify-content: center; }
-  #imp.open { display: flex; }
-  #imp > div { background: #1b2a3a; color: #e8eef5; border: 3px solid #f6c869; max-width: 520px; margin: 16px; padding: 20px 24px; font-size: 15px; line-height: 1.5; }
-  #imp h2 { margin: 0 0 8px; font-size: 18px; color: #f6c869; }
-  #imp h2 + p { margin-top: 0; }
-  #imp button { margin-top: 8px; background: #f6c869; color: #1b2a3a; border: 0; padding: 8px 16px; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -46,17 +40,7 @@
 <button id="rot" type="button">📱 Handy quer halten – oder hier tippen zum Drehen</button>
 <button id="fs" type="button">⛶ Vollbild</button>
 <div id="note">Private Seite, keine Verbindung zu einem Verein.</div>
-<a id="imp-link" href="#impressum">Impressum &amp; Datenschutz</a>
-<div id="imp" role="dialog" aria-modal="true" aria-labelledby="imp-title">
-  <div>
-    <h2 id="imp-title">Offenlegung gem. § 25 MedienG</h2>
-    <p>Medieninhaber: Michael Linder, Nötsch im Gailtal<br>Private, nicht kommerzielle Spaßseite. Keine Verbindung zu einem Verein.</p>
-    <h2>Datenschutz</h2>
-    <p>Diese Seite setzt keine Cookies und verwendet kein Tracking. Dein Punkterekord wird nur lokal in deinem Browser gespeichert und nie übertragen.</p>
-    <p>Hosting: Cloudflare, Inc. (Auftragsverarbeiter, zertifiziert nach dem EU-US Data Privacy Framework). Beim Aufruf verarbeitet Cloudflare technisch notwendig deine IP-Adresse, um die Seite auszuliefern.</p>
-    <button type="button" id="imp-close">Schließen</button>
-  </div>
-</div>
+<a id="imp-link" href="/#impressum">Impressum &amp; Datenschutz</a>
 <script>
 "use strict";
 // ---------- Setup ----------
@@ -141,7 +125,6 @@ function shareResult() {
   if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, () => { shareMsg = "Kopieren ging nicht"; shareMsgT = 2; });
 }
 addEventListener("keydown", e => {
-  if (imp.classList.contains("open")) { if (e.code === "Escape") impOpen(false); return; }
   if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { e.preventDefault(); if (!keys[e.code]) pressJump(); }
   if (e.code === "KeyP" && state === "play") paused = !paused;
   if (e.code === "KeyM") muted = !muted;
@@ -156,7 +139,7 @@ addEventListener("keydown", e => {
 });
 addEventListener("keyup", e => { keys[e.code] = false; });
 function pointer(ev) {
-  if (ev.target.closest && ev.target.closest("a, button, #imp")) return;
+  if (ev.target.closest && ev.target.closest("a, button")) return;
   ev.preventDefault(); audio();
   if (ev.touches) touchHeld = true; else mouseHeld = true;
   const r = cv.getBoundingClientRect();
@@ -1096,14 +1079,6 @@ function drawOver() {
   const pulse = 0.6 + Math.sin(t * 5) * 0.4;
   txt("Springen für eine neue Runde", W / 2, 440, 20, `rgba(255,224,138,${pulse})`);
 }
-
-// ---------- Imprint overlay ----------
-const imp = document.getElementById("imp");
-function impOpen(open) { imp.classList.toggle("open", open); if (open && state === "play") paused = true; }
-document.getElementById("imp-link").addEventListener("click", e => { e.preventDefault(); impOpen(true); });
-document.getElementById("imp-close").addEventListener("click", () => impOpen(false));
-imp.addEventListener("click", e => { if (e.target === imp) impOpen(false); });
-if (location.hash === "#impressum") impOpen(true);
 
 // ---------- Loop ----------
 reset();

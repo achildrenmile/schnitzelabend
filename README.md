@@ -70,9 +70,15 @@ node tools/check.mjs /tmp/out --live             # is the live site exactly this
 
 The tests do not judge balance, jokes or sound. Play the game for that.
 
+## Imprint
+
+There is one imprint, on the start page; all games link to `/#impressum`. Its owner is not in the code: `build.sh` puts `IMPRINT_OWNER` ("name, place") in place of `{{IMPRINT_OWNER}}`. For the live site it is a variable of the GitHub environment `production`. Pull requests and local builds show "nicht konfiguriert"; a deploy without it stops.
+
+Hosting your own copy? Set your own `IMPRINT_OWNER` and check the privacy text in `start/index.html`.
+
 ## Deploying by hand
 
-Only if GitHub Actions is not available: `./deploy.sh` builds, checks and uploads (one-time login: see its header). It uploads what is in your folder, so be on an up-to-date `main`.
+Only if GitHub Actions is not available: `IMPRINT_OWNER="name, place" ./deploy.sh` builds, checks and uploads (one-time login: see its header). It uploads what is in your folder, so be on an up-to-date `main`.
 
 The Cloudflare token (`CLOUDFLARE_API_TOKEN`, permission *Account > Cloudflare Pages > Edit*) and `CLOUDFLARE_ACCOUNT_ID` are secrets of the GitHub environment `production`, which only `main` may use. Pull requests never see them.
 
