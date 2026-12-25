@@ -1,4 +1,4 @@
-# Schnitzelspiele
+# Schnitzelarcade
 
 *Es geht immer nur ums Schnitzel.* Small retro browser games in German, satire around schnitzel, beer and amateur radio.
 No tracking, no cookies, no dependencies. All clubs and characters are made up.
@@ -20,8 +20,8 @@ Play them: https://afc-spittal.at
 ## Running locally
 
 ```sh
-./build.sh /tmp/schnitzelspiele     # needs Node.js
-python3 -m http.server 8000 -d /tmp/schnitzelspiele/main
+./build.sh /tmp/schnitzelarcade     # needs Node.js
+python3 -m http.server 8000 -d /tmp/schnitzelarcade/main
 ```
 
 Then open for example http://localhost:8000/zufahrt.html. The links on the start page have no `.html`, as Cloudflare serves them.
