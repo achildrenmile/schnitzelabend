@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://afc-spittal.at/manfred">
   <meta property="og:title" content="Manfred ist nicht da">
   <meta property="og:description" content="Er ist auf Diät. Das Schnitzel ist nur Zufall. Halten heißt essen, Loslassen heißt verstecken.">
-  <meta property="og:image" content="https://afc-spittal.at/manfred-og.jpg">
+  <meta property="og:image" content="https://afc-spittal.at/manfred-og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Titelbild: Manfred ist nicht da, ein Pixelmann mit Geweih hängt als Hirsch an der Wirtshauswand und hat ein Schnitzel im Mund">
@@ -94,7 +94,7 @@
   const ROUNDS = [
     { name: 'Unterm Tisch', hide: 'table', at: 480, tip: 'Die Schuhe schauen ein bissl heraus.', look: 'Seit wann hat der Tisch Schuhe an?', who: ['gerti', 'herbert'], gap: [2.6, 3.8], warn: 1.35, eat: 9 },
     { name: 'Hinterm Kachelofen', hide: 'stove', at: 742, tip: 'Dort ist es warm. Sehr warm.', look: 'Der Ofen schwitzt heut aber.', who: ['gerti', 'herbert', 'wirtin'], gap: [2.2, 3.6], warn: 1.2, eat: 9.5, dog: 1 },
-    { name: 'In der Garderobe', hide: 'coats', at: 742, tip: 'Zwischen Loden und Regenmantel.', look: 'Der Mantel da hat eine Glatze.', who: ['gerti', 'herbert', 'wirtin'], gap: [2, 3.4], warn: 1.08, eat: 10, dog: 1, fake: 0.3 },
+    { name: 'In der Garderobe', hide: 'coats', at: 742, tip: 'Zwischen Loden und Regenmantel.', look: 'Der Mantel da hat eine Kappe.', who: ['gerti', 'herbert', 'wirtin'], gap: [2, 3.4], warn: 1.08, eat: 10, dog: 1, fake: 0.3 },
     { name: 'Im Gastgarten', hide: 'snow', at: 742, tip: 'Es ist kalt. Dafür hat es geschneit.', look: 'Der Schneemann isst ja!', who: ['gerti', 'herbert', 'wirtin'], gap: [1.8, 3.2], warn: 0.98, eat: 10.5, dog: 2, fake: 0.3 },
     { name: 'An der Wand', hide: 'deer', at: 742, tip: 'Der Platz vom Hirsch ist grad frei.', look: 'Der Hirsch hat den Mund voll.', who: ['gerti', 'herbert', 'wirtin'], gap: [1.6, 3], warn: 0.9, eat: 11, dog: 2, fake: 0.35 },
   ];
@@ -182,18 +182,18 @@
   }
   // heads: chin at the origin, face towards +x
   function headM(o) {
-    const red = o.red ? '#e88a70' : SK; r(-22, -54, 44, 54, red); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); r(-18, -62, 36, 9, red); r(-9, -59, 18, 7, '#f8d8c4');
-    r(-28, -54, 9, 27, '#f2f2f2'); r(19, -54, 9, 27, '#f2f2f2'); const b = o.scared ? 4 : 0; r(-16, -38 - b, 12, 3, '#b8b8b8'); r(5, -38 - b, 12, 3, '#b8b8b8');
+    const red = o.red ? '#e88a70' : SK; r(-22, -54, 44, 54, red); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); 
+    r(-28, -54, 9, 30, '#f2f2f2'); r(19, -54, 9, 30, '#f2f2f2'); r(-27, -64, 54, 19, '#2f6fbf'); r(-20, -70, 40, 7, '#4a8ad8'); r(-9, -62, 18, 12, '#f4ecd8'); r(-6, -58, 12, 4, '#d8922e'); r(-24, -47, 60, 6, '#1f4f8f'); r(-25, -24, 8, 14, '#f2f2f2'); r(17, -24, 8, 14, '#f2f2f2'); r(-22, -18, 44, 16, '#f2f2f2'); r(-16, -4, 32, 7, '#cfd4da'); const b = o.scared ? 4 : 0; r(-16, -40 - b, 12, 5, '#cfd4da'); r(5, -40 - b, 12, 5, '#cfd4da');
     if (o.scared) { r(-15, -35, 11, 11, '#fff'); r(6, -35, 11, 11, '#fff'); const e = o.look || 0; r(-12 + e, -32, 5, 6, '#2a1c10'); r(9 + e, -32, 5, 6, '#2a1c10'); } else if (o.happy) { r(-14, -32, 9, 3, '#2a1c10'); r(7, -32, 9, 3, '#2a1c10'); } else { r(-12, -32, 5, 5, '#2a1c10'); r(8, -32, 5, 5, '#2a1c10'); }
-    r(-3, -30, 7, 10, DK); r(-20, -23, 11, 6, '#e08478'); r(10, -23, 11, 6, '#e08478');
+    r(-14, -25, 8, 2, DK); r(7, -25, 8, 2, DK); r(-3, -30, 7, 10, DK); r(-20, -23, 11, 6, '#e08478'); r(10, -23, 11, 6, '#e08478');
     if (o.full) { const m = o.full > 1 ? 4 : 0; r(-27, -22, 12, 14 + m, SK); r(16, -22, 12, 14 + m, SK); r(-25, -18, 8, 7, '#e08478'); r(18, -18, 8, 7, '#e08478'); r(-9, -14, 19, 5 + m, '#7a2020'); r(-14, -10, 4, 4, '#eab050'); r(12, -8, 4, 4, '#d8922e'); }
     else { r(-9, -14, 19, o.talk ? 9 : 4, '#7a2020'); r(-11, -16, 3, 4, '#7a2020'); r(10, -16, 3, 4, '#7a2020'); }
     if (o.crumb) { r(12, -20, 6, 5, '#d8922e'); r(17, -15, 4, 4, '#eab050'); r(8, -7, 5, 4, '#b87020'); }
     if (o.red) { const k = (S.t * 60) % 30; r(-24, -50 + k, 4, 8, '#9ad0ff'); r(20, -44 + (k + 12) % 30, 4, 8, '#9ad0ff'); }
   }
   function headH(o) {
-    r(-22, -54, 44, 54, SK); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); r(-18, -62, 36, 9, '#a8a498'); r(-12, -65, 24, 4, '#8c887c'); r(-10, -51, 20, 6, '#f8d8c4'); r(-26, -52, 6, 24, '#b8b8b4'); r(20, -52, 6, 24, '#b8b8b4');
-    r(-17, -41, 13, 3, '#8c887c'); r(5, -41, 13, 3, '#8c887c'); r(-20, -37, 18, 13, '#39424f'); r(3, -37, 18, 13, '#39424f'); r(-3, -32, 7, 3, '#39424f'); r(-17, -34, 12, 7, '#fff'); r(6, -34, 12, 7, '#fff'); r(-10, -33, 5, 5, '#3a6ab0'); r(12, -33, 5, 5, '#3a6ab0'); r(-3, -24, 7, 6, DK); r(-7, -13, 15, o.talk ? 9 : 3, '#8a4a44');
+    r(-22, -54, 44, 54, SK); r(-28, -32, 7, 14, DK); r(21, -32, 7, 14, DK); r(-26, -50, 6, 24, '#2a2420'); r(20, -50, 6, 24, '#2a2420'); r(-26, -65, 52, 17, '#5a6b3a'); r(-20, -70, 38, 7, '#6d8048'); r(-26, -50, 62, 5, '#445229');
+    r(-19, -42, 15, 4, '#2a2420'); r(4, -42, 15, 4, '#2a2420'); r(-16, -36, 11, 7, '#fff'); r(6, -36, 11, 7, '#fff'); r(-10, -35, 5, 6, '#4a2c16'); r(12, -35, 5, 6, '#4a2c16'); r(-3, -28, 7, 9, DK); r(-7, -13, 15, o.talk ? 9 : 3, '#8a4a44'); r(-15, -19, 31, 6, '#2a2420'); r(-18, -16, 6, 6, '#2a2420'); r(13, -16, 6, 6, '#2a2420');
   }
   function headF(o, hair, shade) {                           // Gerti and the innkeeper
     r(-22, -52, 44, 52, '#f2c2a2'); r(-26, -60, 52, 14, hair); r(-29, -52, 9, 32, hair); r(20, -52, 9, 32, hair); r(-20, -47, 40, 5, shade);
@@ -202,16 +202,16 @@
     if (o.full) { r(-26, -20, 11, 13, '#f2c2a2'); r(16, -20, 11, 13, '#f2c2a2'); } r(-8, -14, 17, o.talk ? 9 : 4, '#b03048'); r(-31, -24, 4, 6, '#f6c453'); r(28, -24, 4, 6, '#f6c453');
   }
   function legs(pants) { r(-20, -40, 17, 36, pants); r(4, -40, 17, 36, pants); r(-22, -7, 22, 8, '#2a1c14'); r(3, -7, 24, 8, '#2a1c14'); }
-  function polo() { r(-28, -98, 56, 60, '#1c2c50'); r(-28, -90, 56, 8, '#dfe4f0'); r(-28, -74, 56, 7, '#c8607c'); r(-28, -58, 56, 8, '#dfe4f0'); r(-22, -98, 6, 60, 'rgba(150,170,210,.4)'); r(14, -98, 6, 60, 'rgba(200,96,124,.45)'); r(-9, -98, 18, 7, SK); }
+  function pullover() { r(-28, -98, 56, 60, '#d9a02c'); for (let i = 0; i < 5; i++) r(-28, -90 + i * 9, 56, 2, '#c08a1e'); r(-28, -46, 56, 8, '#b07a18'); r(-20, -98, 7, 54, '#6a3a1e'); r(13, -98, 7, 54, '#6a3a1e'); r(-11, -99, 22, 6, '#f4ecd8'); }
   function body(w) {                                         // feet at the origin, about 160 high
-    if (w === 'manfred') { legs('#4a5a7a'); polo(); }
-    if (w === 'herbert') { legs('#5a4a3a'); r(-27, -98, 54, 60, '#e4eaf0'); for (let i = 0; i < 5; i++) { r(-25 + i * 11, -98, 6, 60, 'rgba(44,72,120,.75)'); r(-27, -94 + i * 12, 54, 5, 'rgba(60,92,96,.6)'); } r(-2, -98, 4, 60, '#f4f6fa'); r(-11, -100, 22, 7, '#eef2f8'); r(-39, -96, 13, 32, '#c8d8ee'); r(-38, -64, 11, 14, SK); }
+    if (w === 'manfred') { legs('#4a5a7a'); pullover(); }
+    if (w === 'herbert') { legs('#5a4a3a'); r(-27, -98, 54, 60, '#7a2a3a'); r(-27, -46, 54, 8, '#5e1e2c'); r(-9, -98, 18, 34, '#f4ecd8'); r(-3, -96, 7, 28, '#2a8f9a'); r(-1, -64, 2, 26, '#5e1e2c'); r(-7, -58, 4, 4, '#f6c453'); r(-7, -50, 4, 4, '#f6c453'); r(-39, -96, 13, 32, '#7a2a3a'); r(-38, -64, 11, 14, SK); }
     if (w === 'gerti') { r(-13, -20, 9, 14, '#f2c2a2'); r(5, -20, 9, 14, '#f2c2a2'); r(-17, -7, 16, 8, '#7a2038'); r(3, -7, 18, 8, '#7a2038'); r(-26, -98, 52, 40, '#b8406a'); for (let i = 0; i < 5; i++) r(-28 - i * 2, -60 + i * 9, 56 + i * 4, 10, i & 1 ? '#a83860' : '#b8406a'); for (let i = 0; i < 10; i++) r(-24 + (i * 23) % 48, -92 + (i * 17) % 70, 5, 5, '#ffd0dc'); r(-10, -98, 20, 7, '#f2c2a2'); }
     if (w === 'wirtin') { r(-13, -20, 9, 14, '#fff'); r(5, -20, 9, 14, '#fff'); r(-17, -7, 16, 8, '#222'); r(3, -7, 18, 8, '#222'); r(-26, -98, 52, 42, '#2a5a3a'); r(-34, -58, 68, 40, '#8a2a2a'); r(-20, -56, 40, 36, '#f4f0e4'); r(-24, -98, 9, 26, '#fff'); r(15, -98, 9, 26, '#fff'); r(-12, -98, 24, 9, '#fff'); r(-6, -86, 12, 26, '#c8a040'); }
   }
   function seeker(w, x, d, o) {
     at(x, FL, 1.25 * d, 1.25, () => {
-      body(w); const arm = w === 'herbert' ? '#c8d8ee' : w === 'gerti' ? '#b8406a' : '#fff', hand = w === 'herbert' ? SK : '#f2c2a2';
+      body(w); const arm = w === 'herbert' ? '#7a2a3a' : w === 'gerti' ? '#b8406a' : '#fff', hand = w === 'herbert' ? SK : '#f2c2a2';
       if (w !== 'herbert') { r(-38, -96, 12, 24, arm); r(-37, -72, 10, 24, hand); }
       r(24, -94, 24, 13, arm); r(46, -93, 13, 11, hand);
       if (w === 'herbert') { r(56, -96, 22, 13, '#3a3f48'); r(76, -99, 8, 19, '#f6c453'); } if (w === 'wirtin') { r(52, -122, 28, 36, '#fffdf4'); for (let i = 0; i < 4; i++) r(56, -117 + i * 7, i === 3 ? 12 : 20, 3, '#8a8a8a'); } if (w === 'gerti') { r(56, -112, 6, 46, '#c89858'); r(52, -128, 14, 20, '#d8a868'); }
@@ -265,7 +265,7 @@
     }
     if (h === 'snow') {
       const b = inn ? 1 : 0; if (b) { r(x - 30, 424, 26, 10, '#2a1c14'); r(x + 6, 424, 28, 10, '#2a1c14'); }
-      ell(x + wob, 372, 74, 56, '#b8c8e4'); ell(x + wob, 368, 70, 54, '#f4f8ff'); if (b) { r(x - 30 + wob, 352, 60, 6, '#c8607c'); r(x - 34 + wob, 368, 68, 6, '#1c2c50'); } r(x - 4, 340, 9, 9, '#222'); r(x - 4, 388, 9, 9, '#222');
+      ell(x + wob, 372, 74, 56, '#b8c8e4'); ell(x + wob, 368, 70, 54, '#f4f8ff'); if (b) { r(x - 30 + wob, 352, 60, 6, '#d9a02c'); r(x - 34 + wob, 368, 68, 6, '#6a3a1e'); } r(x - 4, 340, 9, 9, '#222'); r(x - 4, 388, 9, 9, '#222');
       if (b) { ell(x + wob, 270, 46, 45, '#f4f8ff'); at(x + wob, 306, 1.1, 1.1, () => { headM({ scared: 1, look: peek }); r(-2, -28, 26, 7, '#f08a2a'); r(20, -26, 9, 4, '#d06a1a'); }); r(x - 44, 306, 88, 14, '#c83a3a'); r(x + 26, 312, 16, 46, '#a82a2a'); }
       else { ell(x, 278, 44, 42, '#f4f8ff'); r(x - 17, 262, 8, 8, '#222'); r(x + 10, 262, 8, 8, '#222'); r(x - 2, 274, 28, 7, '#f08a2a'); r(x - 44, 306, 88, 14, '#c83a3a'); }
       r(x - 32 + wob, 192, 64, 46, '#5a6068'); r(x - 40 + wob, 234, 80, 8, '#454a52'); r(x - 112, 326, 48, 7, '#5a3a20'); r(x - 116, 306, 7, 24, '#5a3a20'); r(x + 64, 326, 48, 7, '#5a3a20'); if (b) schnitzel(x + 116, 322, 0.5, S.left); else r(x + 108, 306, 7, 24, '#5a3a20');
@@ -282,7 +282,7 @@
   function manfred(h) {                                      // at the table, or on the way into the hiding place
     const e = clamp(h / 0.6, 0, 1), R = rd(), eating = S.scene === 'play' && S.hold && h < 0.05, x = 480 + (R.at - 480) * e, y = FL - 14 - Math.sin(e * 3.14) * 50 + (R.hide === 'table' ? e * 100 : 0);
     if (h > 0.6) return; const c = eating && Math.floor(S.t * 9) & 1;
-    at(x, y, 1.3, 1.3, () => { body('manfred'); if (!eating) { r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); } r(27, -96, 14, 22, '#1c2c50'); at(0, -98 + (c ? 2 : 0), 1, 1, () => headM(eating ? { full: c ? 2 : 1, happy: S.noise < 0.7, scared: S.noise >= 0.7 } : h > 0.02 ? { scared: 1, full: 1 } : {})); if (eating) { const a = c ? 0 : 14; r(-41, -96, 14, 16, '#1c2c50'); r(-40, -84 + a, 28, 12, SK); r(-14, -100 + a, 5, 28, '#d8dde4'); r(-18, -108 + a, 14, 10, '#d8922e'); } });
+    at(x, y, 1.3, 1.3, () => { body('manfred'); if (!eating) { r(-41, -96, 14, 22, '#d9a02c'); r(-41, -76, 12, 22, SK); } r(27, -96, 14, 22, '#d9a02c'); at(0, -98 + (c ? 2 : 0), 1, 1, () => headM(eating ? { full: c ? 2 : 1, happy: S.noise < 0.7, scared: S.noise >= 0.7 } : h > 0.02 ? { scared: 1, full: 1 } : {})); if (eating) { const a = c ? 0 : 14; r(-41, -96, 14, 16, '#d9a02c'); r(-40, -84 + a, 28, 12, SK); r(-14, -100 + a, 5, 28, '#d8dde4'); r(-18, -108 + a, 14, 10, '#d8922e'); } });
   }
   function light(v) {                                        // Herbert's torch, sweeping the room
     const a = Math.sin(v.t * 2.6) * 70; ctx.fillStyle = 'rgba(0,0,10,.2)'; ctx.fillRect(0, 34, W, 412); ctx.fillStyle = 'rgba(255,244,170,.26)'; ctx.beginPath(); ctx.moveTo(300, 308); ctx.lineTo(W, 150 + a); ctx.lineTo(W, 380 + a); ctx.closePath(); ctx.fill();
@@ -336,13 +336,13 @@
     if (S.scene === 'title') { title(); return; }
     if (S.scene === 'talk' || S.scene === 'end') {
       const q = TALK[S.talk], on = S.scene === 'talk' && S.sceneT < 1.3 && Math.floor(S.t * 9) & 1, m = q[0] === 'm'; room(0); r(0, 446, W, 94, '#6a4626'); door(false);
-      at(480, FL - 14, 1.3, 1.3, () => { body('manfred'); r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#1c2c50'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ talk: m && on, crumb: 1, scared: S.talk > 2 })); }); table(true);
+      at(480, FL - 14, 1.3, 1.3, () => { body('manfred'); r(-41, -96, 14, 22, '#d9a02c'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#d9a02c'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ talk: m && on, crumb: 1, scared: S.talk > 2 })); }); table(true);
       ell(470, 314, 44, 9, '#f4f6fa'); for (let i = 0; i < 7; i++) r(440 + i * 9, 300 + (i & 1) * 4, 11, 9, i % 3 ? '#5ab04a' : '#d84a3a'); seeker('gerti', 740, -1, { talk: !m && on, angry: S.talk === 3 });
       if (S.scene === 'talk') { bubble(q[1], m ? 400 : 700, 56, 21, 18, m ? 480 : 740); r(0, H - 60, W, 60, 'rgba(16,10,6,.92)'); txt(GO[0], W / 2, H - 23, 16, GO[2]); return; }
       const p = S.score; card([[S.newBest ? 'NEUER REKORD!' : 'ALLES AUFGEGESSEN!', 28, '#6fe08a'], [p + ' Punkte', 22, '#f6c453'], ['Erwischt: ' + S.tries + ' Mal', 17], ['', 2], ['Titel: ' + (p > 760 ? 'Hirsch des Jahres' : p > 640 ? 'Meister im Tischtuch' : p > 500 ? 'Heimlicher Genießer' : 'Schneemann mit Schuhen'), 19, '#ffe066'], ['Laut Manfred gab es nur Salat.', 16, '#b9a78c'], ['', 2], ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 15, '#6fe08a']]); return;
     }
     if (S.scene === 'fail') {
-      room(S.i); if (rd().hide !== 'table') spot(rd().hide, 0); door(false); at(300, FL, 1.25, 1.25, () => { body('manfred'); r(-41, -96, 14, 22, '#1c2c50'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#1c2c50'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ scared: 1, look: 4, crumb: 1 })); });
+      room(S.i); if (rd().hide !== 'table') spot(rd().hide, 0); door(false); at(300, FL, 1.25, 1.25, () => { body('manfred'); r(-41, -96, 14, 22, '#d9a02c'); r(-41, -76, 12, 22, SK); r(27, -96, 14, 22, '#d9a02c'); r(29, -76, 12, 22, SK); at(0, -98, 1, 1, () => headM({ scared: 1, look: 4, crumb: 1 })); });
       at(490, FL - 14, 1.3, 1.3, () => { body('gerti'); at(0, -98, 1, 1, () => headF({ full: 1, talk: Math.floor(S.t * 7) & 1 }, '#c8763a', '#8a4a20')); }); table(true); schnitzel(470, 312, 1, Math.max(0.05, S.left - S.sceneT * 0.12), true); hud();
       bubble(S.sceneT < 1.4 ? 'MANFRED!' : 'I hab nur g\'schaut, ob\'s no warm is.', S.sceneT < 1.4 ? 560 : 330, 48, 20, 19, S.sceneT < 1.4 ? 500 : 300);
       card([[S.why === 'growl' ? 'DER MAGEN HAT DICH VERRATEN!' : 'ERWISCHT!', 24, '#ff7a5a'], [S.why === 'growl' ? 'Nicht zu früh verstecken, sonst knurrt er.' : 'Gerti isst das Schnitzel jetzt selber.', 16], ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 16, '#6fe08a']], 400); return;

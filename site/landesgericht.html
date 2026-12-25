@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Das Landesgericht</title>
+  <meta name="description" content="Retro-Gerichtssatire: Herbert steht wegen Schnitzeldiebstahls vor dem Landesgericht Oberkirchen. Ohne Anwalt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/landesgericht">
+  <meta property="og:title" content="Das Landesgericht">
+  <meta property="og:description" content="Angeklagt: Herbert. Vorwurf: Schnitzeldiebstahl. Fünf Minuten Ausreden, fliegende Akten und kein Anwalt.">
+  <meta property="og:image" content="https://afc-spittal.at/landesgericht-og.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Das Landesgericht, Herbert mit Schirmmütze und Jausenbox steht vor Richter und Staatsanwalt, Akten fliegen">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Original game: Sergio (OE8CXC). Defendant, charge and lines changed for the Schnitzelarcade. -->
+  <style>
+/* Press Start 2P, SIL Open Font License 1.1 (font-OFL.txt), served locally */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(press-start-2p-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(press-start-2p-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg-deep: #120b0f;
+  --bg-wood: #261419;
+  --bezel-border: #6b3b44;
+  --bezel-highlight: #b07a4f;
+  --gold: #f6c453;
+  --amber: #e69538;
+  --cream: #fff4d9;
+  --purple: #843bb5;
+  --crimson: #cf2935;
+  --green: #4fd165;
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 22%, #321822 0%, #160c12 58%, #090507 100%);
+  color: var(--cream);
+  font-family: var(--font-pixel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.cabinet {
+  width: min(97vw, calc((100dvh - 108px) * 16 / 9));
+  max-width: 1560px;
+  min-width: 300px;
+  background: linear-gradient(180deg, #331c20 0%, #1d1014 100%);
+  border: 4px solid var(--bezel-border);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px #10080b,
+    0 0 0 6px #4a262c,
+    0 24px 60px rgba(0, 0, 0, 0.82),
+    inset 0 2px 0 rgba(255, 210, 150, 0.16);
+  padding: 12px 14px 10px;
+}
+
+.cabinet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  background: #6a2c91;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  padding: 5px 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.4px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.brand-title {
+  color: var(--gold);
+  font-size: 13px;
+  text-shadow: 2px 2px 0 #3f131b, 0 0 12px rgba(246, 196, 83, 0.35);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.retro-btn {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 7px 9px;
+  background: #3d2126;
+  color: var(--cream);
+  border: 2px solid var(--bezel-highlight);
+  box-shadow: 0 3px 0 #190c0f;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.retro-btn:hover {
+  background: #572e35;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.retro-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #190c0f;
+}
+
+.retro-btn.is-off {
+  background: #221619;
+  color: #8f7b80;
+  border-color: #5b3b42;
+}
+
+.screen-bezel {
+  background: #10080b;
+  border: 6px solid #482529;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.92),
+    0 2px 0 rgba(255, 215, 160, 0.12);
+}
+
+.screen-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0d080c;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.crt-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 62%,
+      rgba(0, 0, 0, 0.42) 100%
+    );
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.screen-inner.crt-on .crt-overlay {
+  display: block;
+}
+
+.mobile-controls {
+  display: none;
+  margin-top: 10px;
+  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.mobile-btn {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  line-height: 1.4;
+  padding: 11px 8px;
+  background: #2f1b20;
+  color: var(--cream);
+  border: 2px solid var(--bezel-highlight);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #14090c;
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #14090c;
+}
+
+.mobile-btn.is-full {
+  grid-column: 1 / -1;
+  background: #6a2c91;
+  border-color: var(--gold);
+  color: var(--gold);
+  font-size: 9.5px;
+  padding: 13px 10px;
+}
+
+.mobile-btn.is-danger {
+  background: #8f1d27;
+  border-color: #ff99a0;
+  color: #fff;
+}
+
+.mobile-btn.is-highlight {
+  background: #2b8a3e;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.mobile-btn.is-disabled {
+  opacity: 0.46;
+}
+
+.mobile-btn small {
+  display: block;
+  margin-top: 4px;
+  font-size: 7px;
+  color: #ffd166;
+}
+
+.cabinet-footer {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 8.5px;
+  color: #d6bdc2;
+  text-shadow: 1px 1px 0 #14080b;
+}
+
+.cabinet-footer strong {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.cabinet-footer .sep {
+  color: #7c4d55;
+}
+
+.cabinet-footer .edition {
+  color: #d29eff;
+}
+
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  .mobile-controls.is-active {
+    display: grid;
+  }
+  .cabinet {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+  }
+  .cabinet-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 4px;
+    align-items: flex-start;
+  }
+  .cabinet {
+    padding: 8px;
+    border-width: 3px;
+  }
+  .brand-title {
+    font-size: 9.5px;
+  }
+  .brand-badge {
+    font-size: 7.5px;
+    padding: 4px 6px;
+  }
+  .retro-btn {
+    font-size: 7.5px;
+    padding: 5px 7px;
+  }
+}
+
+body { flex-direction: column; }
+.sitebar { max-width: 1100px; margin-top: 12px; font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+.sitebar a { color: #f6c453; }
+body.og { padding: 0; overflow: hidden; display: block; }
+body.og canvas { position: fixed; left: 0; top: 0; width: 100vw; height: auto; z-index: 9; }
+body.og .cabinet-header, body.og .cabinet-footer, body.og .sitebar, body.og .mobile-controls, body.og .crt-overlay { display: none; }
+  </style>
+</head>
+<body>
+  <div class="cabinet">
+    <header class="cabinet-header">
+      <div class="brand">
+        <span class="brand-badge">§ 7 SchnG</span>
+        <span class="brand-title">LANDESGERICHT OBERKIRCHEN</span>
+      </div>
+      <div class="header-controls">
+        <button id="btnSound" class="retro-btn" type="button" title="Soundeffekte &amp; Sprach-Blablabla umschalten">TON: AN</button>
+        <button id="btnMusic" class="retro-btn" type="button" title="8-Bit Gerichtssaal-Musik umschalten">MUSIK: AN</button>
+        <button id="btnCrt" class="retro-btn" type="button" title="CRT-Scanlines umschalten">CRT: AN</button>
+        <button id="btnMenu" class="retro-btn" type="button" title="Zurück zum Hauptmenü">MENÜ</button>
+      </div>
+    </header>
+
+    <main class="screen-bezel">
+      <div class="screen-inner crt-on" id="screenContainer">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Landesgericht Oberkirchen, Retro-Gerichtsspiel"></canvas>
+        <div class="crt-overlay" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <div class="mobile-controls" id="mobileControls" aria-label="Touch-Steuerung"></div>
+
+    <footer class="cabinet-footer">
+      <span><strong>← → / A D</strong>: Ausweichen</span>
+      <span class="sep">•</span>
+      <span><strong>1–5</strong>: Aktionen</span>
+      <span class="sep">•</span>
+      <span><strong>LEERTASTE / KLICK</strong>: Abwehren</span>
+      <span class="sep">•</span>
+      <span><strong>ENTER</strong>: Start / Eintreten</span>
+      <span class="sep">•</span>
+      <span class="edition">ORIGINAL: SERGIO (OE8CXC)</span>
+    </footer>
+  </div>
+  <div class="sitebar"><a href="/">← Alle Spiele</a> · Private Spielesammlung, kein Angebot eines Vereins. Gericht, Gesetz und Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a></div>
+
+  <!-- ===================== AUDIO ENGINE ===================== -->
+  <script>
+(function () {
+  class RetroAudio {
+    constructor() {
+      this.ctx = null;
+      this.masterGain = null;
+      this.musicGain = null;
+      this.sfxGain = null;
+      this.noiseBuffer = null;
+      this.sfxEnabled = true;
+      this.musicEnabled = true;
+      this.musicTimer = null;
+      this.musicStep = 0;
+      this.musicRunning = false;
+    }
+
+    unlock() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.65;
+        this.masterGain.connect(this.ctx.destination);
+
+        this.sfxGain = this.ctx.createGain();
+        this.sfxGain.gain.value = this.sfxEnabled ? 0.88 : 0;
+        this.sfxGain.connect(this.masterGain);
+
+        this.musicGain = this.ctx.createGain();
+        this.musicGain.gain.value = this.musicEnabled ? 0.14 : 0;
+        this.musicGain.connect(this.masterGain);
+
+        this.noiseBuffer = this.createNoiseBuffer(1.2);
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (this.musicEnabled && !this.musicRunning) {
+        this.startMusic();
+      }
+    }
+
+    createNoiseBuffer(seconds) {
+      const rate = this.ctx.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buffer = this.ctx.createBuffer(1, len, rate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    setSfxEnabled(on) {
+      this.sfxEnabled = !!on;
+      if (this.sfxGain && this.ctx) {
+        this.sfxGain.gain.setValueAtTime(this.sfxEnabled ? 0.88 : 0, this.ctx.currentTime);
+      }
+    }
+
+    setMusicEnabled(on) {
+      this.musicEnabled = !!on;
+      if (this.musicGain && this.ctx) {
+        this.musicGain.gain.setValueAtTime(this.musicEnabled ? 0.14 : 0, this.ctx.currentTime);
+      }
+      if (this.musicEnabled && this.ctx && !this.musicRunning) {
+        this.startMusic();
+      } else if (!this.musicEnabled && this.musicRunning) {
+        this.stopMusic();
+      }
+    }
+
+    tone(freq, start, duration, type, volume, endFreq, dest) {
+      if (!this.ctx) return;
+      const out = dest || this.sfxGain;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type || 'square';
+      osc.frequency.setValueAtTime(freq, start);
+      if (endFreq && endFreq > 0) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + Math.min(0.01, duration * 0.2));
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(out);
+      osc.start(start);
+      osc.stop(start + duration + 0.015);
+    }
+
+    noise(start, duration, filterFreq, filterType, q, volume, dest) {
+      if (!this.ctx || !this.noiseBuffer) return;
+      const out = dest || this.sfxGain;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = filterType || 'bandpass';
+      filter.frequency.setValueAtTime(filterFreq || 1200, start);
+      filter.Q.setValueAtTime(q || 1.2, start);
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(out);
+      src.start(start, Math.random() * 0.4, duration + 0.02);
+    }
+
+    playVoiceBlip(speaker, angry) {
+      if (!this.ctx || !this.sfxEnabled || this.ctx.state !== 'running') return;
+      const t = this.ctx.currentTime;
+      if (speaker === 'prosecutor') {
+        // Loud aggressive shouting sawtooth
+        const base = 185 + Math.random() * 95;
+        this.tone(base, t, 0.055, 'sawtooth', 0.14, base * (1.12 + Math.random() * 0.2));
+        this.tone(base * 1.5, t, 0.03, 'square', 0.04, base * 1.25);
+      } else if (speaker === 'judge') {
+        // Deep authoritative purple-robed judge voice
+        const base = 105 + Math.random() * 34;
+        this.tone(base, t, 0.068, 'triangle', 0.2, base * 0.94);
+        this.tone(base * 2, t, 0.04, 'square', 0.045, base * 1.9);
+      } else {
+        // Defendant (mid-pitch, higher & frantic when freaking out!)
+        const base = angry ? 290 + Math.random() * 140 : 225 + Math.random() * 72;
+        this.tone(base, t, angry ? 0.052 : 0.055, angry ? 'sawtooth' : 'triangle', angry ? 0.13 : 0.14, base * (angry ? 1.28 : 1.12));
+        this.tone(base * 2, t, 0.032, 'square', 0.03, base * 1.9);
+      }
+    }
+
+    playSfx(name) {
+      if (!this.ctx || !this.sfxEnabled || this.ctx.state !== 'running') return;
+      const t = this.ctx.currentTime;
+
+      switch (name) {
+        case 'click':
+          this.tone(480, t, 0.045, 'square', 0.08, 700);
+          break;
+
+        case 'door':
+          // Heavy oak courthouse double door + echo knock
+          this.tone(110, t, 0.22, 'sawtooth', 0.1, 68);
+          this.noise(t + 0.04, 0.28, 320, 'lowpass', 0.9, 0.22);
+          this.tone(620, t + 0.18, 0.16, 'triangle', 0.08, 600);
+          break;
+
+        case 'throw':
+          // Fast paper whoosh
+          this.noise(t, 0.12, 1600, 'bandpass', 1.2, 0.18);
+          this.tone(420, t, 0.09, 'triangle', 0.08, 190);
+          break;
+
+        case 'paperHit':
+          // Sharp slap + paper rustle
+          this.noise(t, 0.14, 2100, 'bandpass', 0.9, 0.3);
+          this.tone(240, t, 0.11, 'sawtooth', 0.19, 78);
+          break;
+
+        case 'block':
+          // Clean swipe / swatting paper away
+          this.tone(587.33, t, 0.06, 'square', 0.12, 880);
+          this.tone(880, t + 0.05, 0.09, 'triangle', 0.14, 1174);
+          this.noise(t, 0.08, 3600, 'highpass', 1.0, 0.14);
+          break;
+
+        case 'boxSlam':
+          // Heavy lunchbox slam on wooden table + flying papers!
+          this.tone(145, t, 0.28, 'sine', 0.5, 32);
+          this.tone(92, t, 0.2, 'sawtooth', 0.24, 30);
+          this.noise(t, 0.18, 340, 'lowpass', 0.8, 0.42);
+          this.noise(t + 0.05, 0.3, 3000, 'highpass', 0.7, 0.18);
+          this.tone(196, t + 0.1, 0.32, 'square', 0.08, 185);
+          this.tone(233.08, t + 0.1, 0.32, 'sawtooth', 0.07, 220);
+          break;
+
+        case 'gavel':
+          // Authoritative double wood knock (Ordnungsgeld!)
+          for (const offset of [0, 0.19]) {
+            this.tone(210, t + offset, 0.08, 'triangle', 0.42, 68);
+            this.noise(t + offset, 0.06, 950, 'bandpass', 1.6, 0.35);
+          }
+          // Cash register ding for the fine!
+          this.tone(1318.5, t + 0.36, 0.12, 'square', 0.09, 1318.5);
+          this.tone(1760, t + 0.42, 0.22, 'sine', 0.11, 1740);
+          break;
+
+        case 'gavelBonk':
+          // Giant comic hammer BONK on head + dizzy cartoon warble!
+          this.tone(320, t, 0.14, 'sine', 0.52, 72);
+          this.tone(160, t, 0.24, 'square', 0.32, 42);
+          this.noise(t, 0.15, 700, 'lowpass', 0.9, 0.45);
+          // Springy boing / dizzy stars
+          for (let i = 0; i < 6; i++) {
+            const st = t + 0.16 + i * 0.09;
+            this.tone(i % 2 === 0 ? 520 : 690, st, 0.08, 'triangle', 0.12, i % 2 === 0 ? 660 : 480);
+          }
+          break;
+
+        case 'shout':
+          // Dramatic minor accusation sting
+          this.tone(220, t, 0.11, 'sawtooth', 0.12, 240);
+          this.tone(261.63, t + 0.06, 0.12, 'sawtooth', 0.11, 250);
+          this.tone(311.13, t + 0.12, 0.22, 'square', 0.08, 290);
+          break;
+
+        case 'dismiss':
+          // Descending "Abgelehnt!" buzzer
+          this.tone(311.13, t, 0.13, 'square', 0.14, 293.66);
+          this.tone(233.08, t + 0.12, 0.26, 'sawtooth', 0.15, 146.83);
+          break;
+
+        case 'verdict': {
+          // Dramatic court doom fanfare (D minor)
+          const notes = [293.66, 293.66, 349.23, 277.18, 293.66, 220.0, 146.83];
+          const lens = [0.16, 0.16, 0.22, 0.18, 0.22, 0.28, 0.65];
+          let cur = t;
+          for (let i = 0; i < notes.length; i++) {
+            this.tone(notes[i], cur, lens[i], 'sawtooth', 0.13, notes[i] * (i === notes.length - 1 ? 0.94 : 1));
+            this.tone(notes[i] / 2, cur, lens[i], 'triangle', 0.18);
+            cur += lens[i] + 0.03;
+          }
+          break;
+        }
+      }
+    }
+
+    // Tense 8-bit Austrian courtroom minor-key loop (D minor)
+    startMusic() {
+      if (this.musicRunning) return;
+      this.musicRunning = true;
+      this.musicStep = 0;
+
+      const melody = [
+        293.66, 0, 349.23, 0, 440.0, 415.3, 392.0, 0,
+        349.23, 0, 329.63, 293.66, 277.18, 0, 220.0, 0,
+        293.66, 0, 349.23, 0, 466.16, 0, 440.0, 0,
+        392.0, 349.23, 329.63, 0, 277.18, 0, 293.66, 0
+      ];
+      const bass = [
+        146.83, 0, 146.83, 0, 174.61, 0, 174.61, 0,
+        116.54, 0, 116.54, 0, 110.0, 0, 110.0, 0,
+        146.83, 0, 146.83, 0, 196.0, 0, 196.0, 0,
+        130.81, 0, 110.0, 0, 110.0, 0, 146.83, 0
+      ];
+
+      this.musicTimer = window.setInterval(() => {
+        if (!this.ctx || !this.musicEnabled || this.ctx.state !== 'running') return;
+        const idx = this.musicStep % melody.length;
+        const t = this.ctx.currentTime + 0.02;
+        const m = melody[idx];
+        const b = bass[idx];
+        if (m > 0) {
+          this.tone(m, t, 0.16, 'square', 0.05, m, this.musicGain);
+        }
+        if (b > 0) {
+          this.tone(b, t, 0.19, 'triangle', 0.18, b, this.musicGain);
+        } else if (idx % 2 === 1) {
+          // Subtle ticking courtroom clock!
+          this.noise(t, 0.022, 2600, 'highpass', 1.5, 0.045, this.musicGain);
+        }
+        this.musicStep++;
+      }, 215);
+    }
+
+    stopMusic() {
+      if (this.musicTimer) {
+        clearInterval(this.musicTimer);
+        this.musicTimer = null;
+      }
+      this.musicRunning = false;
+    }
+  }
+
+  window.RetroAudio = new RetroAudio();
+})();
+  </script>
+
+  <!-- ===================== COURT CONTENT ===================== -->
+  <script>
+(function () {
+  const TRIAL_DURATION = 300; // 5 minutes = 300 seconds
+
+  const PHASES = [
+    {
+      num: 1,
+      minTimeLeft: 240,
+      title: 'ANKLAGEVERLESUNG',
+      throwInterval: 10.5,
+      multiChance: 0.05,
+      speedMult: 1.0,
+      accusationInterval: 6.2,
+      judgeInterval: 8.8
+    },
+    {
+      num: 2,
+      minTimeLeft: 180,
+      title: 'BEWEISAUFNAHME',
+      throwInterval: 9.2,
+      multiChance: 0.12,
+      speedMult: 1.1,
+      accusationInterval: 5.8,
+      judgeInterval: 8.0
+    },
+    {
+      num: 3,
+      minTimeLeft: 120,
+      title: 'ZEUGENAUSSAGEN',
+      throwInterval: 8.0,
+      multiChance: 0.18,
+      speedMult: 1.2,
+      accusationInterval: 5.2,
+      judgeInterval: 7.4
+    },
+    {
+      num: 4,
+      minTimeLeft: 60,
+      title: 'AKTEN-SPERRFEUER',
+      throwInterval: 7.0,
+      multiChance: 0.24,
+      speedMult: 1.32,
+      accusationInterval: 4.8,
+      judgeInterval: 6.8
+    },
+    {
+      num: 5,
+      minTimeLeft: 0,
+      title: 'SCHLUSSPLÄDOYER',
+      throwInterval: 6.0,
+      multiChance: 0.30,
+      speedMult: 1.42,
+      accusationInterval: 4.2,
+      judgeInterval: 6.2
+    }
+  ];
+
+  function getPhase(timeLeft) {
+    for (const p of PHASES) {
+      if (timeLeft > p.minTimeLeft) return p;
+    }
+    return PHASES[PHASES.length - 1];
+  }
+
+  const QUOTES = {
+    prosecutorAccusations: [
+      'SCHNITZELDIEBSTAHL! Am helllichten Donnerstag! Vom Teller weg!',
+      'Der Teller war noch WARM, als das Schnitzel verschwand!',
+      'Drei Zeugen haben Sie KAUEN gesehen!',
+      'HOHES GERICHT! Der Angeklagte streitet alles ab. Mit vollem MUND!',
+      '§ 7 Schnitzelgesetz! Fremde Panier ist TABU!',
+      'Ihr Hunger endet dort, wo der Teller vom NACHBARN beginnt!',
+      'Das Opfer musste BEILAGENSALAT essen! In ÖSTERREICH!',
+      'Die Bröselspur führt direkt zu IHREM Platz! Mit Lineal vermessen!',
+      'Sogar die Zitrone haben Sie mitgenommen! SCHÄMEN SIE SICH!',
+      'Fünf Schnitzel an einem Abend! Alle spurlos verschwunden!',
+      'Sie sagten „nur kosten“. Danach war der Teller LEER!',
+      'Keine Reue, kein Anwalt, aber Brösel im Schnurrbart!',
+      'Die Klägerseite legt noch 84 leere Teller vor!',
+      'Schnitzeldiebstahl in einem besonders knusprigen Fall!',
+      'Sie nennen das „ausgeborgt“? Wie wollen Sie es ZURÜCKGEBEN?',
+      'Um 19:42 ging das Licht aus. Um 19:43 fehlte das SCHNITZEL!',
+      'Auch die Preiselbeeren sind weg! ALLE DREI!',
+      'Zeuge Müller sagt eindeutig: „Ich war nur kurz am Klo!“',
+      'Die Gabel trägt Ihre Fingerabdrücke! Und Ihren Lippenabdruck!',
+      'Schauen Sie nicht so unschuldig! Ihre Krawatte ist PANIERT!',
+      'Mit Ihrer Eigenverteidigung panieren Sie sich nur NOCH tiefer hinein!',
+      'Hier steht es schwarz auf weiß, mit Bratfett unterstrichen!',
+      'Das war kein Ausrutscher, das war SYSTEMATISCHES WEGESSEN!',
+      'Ganz Oberkirchen isst seither mit der Hand über dem Teller!',
+      'Ich fordere die volle Härte des Schnitzelgesetzes! Und Nachschlag!',
+      'Ihr „Mahlzeit“ war ein GESTÄNDNIS, Angeklagter!',
+      'Selbst der Dackel vom Wirt hat mehr Anstand!',
+      'Noch eine Ausrede und ich werfe die gesamte Speisekarte nach Ihnen!'
+    ],
+    prosecutorThrows: [
+      'DA! BEWEISMITTEL A!',
+      'KOSTEN SIE DIESE MAPPE!',
+      'AKTE SCHNITZEL FLIEGT!',
+      'NOCH EIN ZETTEL!',
+      'LESEN SIE DAS!',
+      'EINWAND ABGEWIESEN! FANGEN SIE!',
+      'ANLAGE 47! ZACK!',
+      'BEWEIS DURCH WURF!',
+      'HIER: DIE SPEISEKARTE!',
+      'NICHT DUCKEN, ANGEKLAGTER!'
+    ],
+    prosecutorDismiss: [
+      'LÄCHERLICH! Komplett widerlegt! Weiter im Text!',
+      'ABGELEHNT! Das glaubt Ihnen nicht einmal der Stammtisch!',
+      'Reine Schutzbehauptung! Die Brösel sagen das Gegenteil!',
+      'Das ist kulinarischer Unfug! Setzen Sie sich!',
+      'Kein Wort davon ist belegt! Weg ist weg!',
+      'Ihre Ausreden werden von Minute zu Minute fettiger!',
+      'Mit solchen Märchen kommen Sie hier NIEMALS raus!',
+      'Hohes Gericht, der Angeklagte verstrickt sich in Bröseln!'
+    ],
+    prosecutorTitleMock: [
+      'Der Dackel hat ein Alibi! Er war beim Tierarzt!',
+      'Ein Dackel mit MESSER und GABEL? Ich bitte Sie!',
+      'Der Dackel ist VEGETARIER! Das steht im Akt!',
+      'Der Teller stand am Tisch! Der Dackel ist 20 Zentimeter hoch!',
+      'Schon wieder der Dackel! Mutig, aber hoffnungslos!'
+    ],
+    defendantExcuses: [
+      'Das... das war kein Diebstahl! Das war eine VERKOSTUNG!',
+      'Das Schnitzel ist mir direkt in den Mund gefallen!',
+      'Ich habe es nur in Sicherheit gebracht! Vor den anderen!',
+      'Es hat mich angeschaut! Ganz traurig!',
+      'Ich hab geglaubt, das ist die Kostprobe!',
+      'Das war Mundraub! Und der Mund war halt offen!',
+      'Der Teller war eh schon halb leer! Also halb voll!',
+      'Die Brösel im Bart sind... Schuppen!',
+      'Ich wollte nur nachsehen, ob es noch warm ist!'
+    ],
+    defendantTitles: [
+      'HALT! Der DACKEL war es! Ich hab ihn gesehen!',
+      'Fragen Sie den Dackel! Der schaut schon so schuldig!',
+      'Der Dackel hatte ein Motiv! HUNGER!',
+      'Ich war gar nicht dort! Ich war beim... Dackel!',
+      'Der Dackel hat mich hereingelegt! Von langer Pfote geplant!',
+      'Da! Ein Foto! Der Dackel leckt sich das Maul!'
+    ],
+    defendantParagraphs: [
+      'Laut § 999 Absatz 12 der Speisekarte bin ich SOFORT freizusprechen!',
+      'Ich berufe mich auf das... äh... Erdäpfelgesetz § 4!',
+      'Nach dem Allgemeinen Bürgerlichen Kochbuch ist das erlaubt!',
+      'Ich beantrage eine Pause wegen... Sperrstunde!',
+      'Ohne Anwalt sag ich: § 7 gilt nicht nach 18 Uhr!',
+      'Mein Bauchgefühl sagt: Verfahren SOFORT einstellen!'
+    ],
+    defendantFreakout: [
+      'ES REICHT!! *BUMM* DA! SCHAUT DOCH NACH IN DER BOX!!',
+      'ALLE GEGEN MICH!! *KRACH* DAS IST EIN SKANDAL!!',
+      'MEINE NERVEN!! *KNALL* DAS IST NUR MEINE JAUSE!!',
+      'SO EINE FRECHHEIT!! *WUMMS* ICH HATTE HUNGER!!',
+      'OHNE ANWALT GEGEN DIESEN ZIRKUS?! *SCHEPPER* UNERHÖRT!!',
+      'GESTOHLEN?! *KRACH* GERETTET! GERETTET! GERETTET!!'
+    ],
+    defendantHit: [
+      'AU! Nicht auf den Schnurrbart!',
+      'Hey! Dieser Ordner ist dicker als jedes Schnitzel!',
+      'Schon wieder eine Mappe ins Genick!',
+      'Ich sehe nix mehr vor lauter Zetteln!',
+      'Hohes Gericht, er wirft mit Akten!',
+      'Meine schöne Kappe ist zerknittert!'
+    ],
+    defendantIntro: [
+      'Tief durchatmen, Herbert... das schaff ich auch ohne Anwalt!',
+      'Nur ein paar Brösel. In 5 Minuten bin ich frei!',
+      'Hoffentlich schaut keiner in die Jausenbox!'
+    ],
+    judgeOrdnungsgeld: [
+      'RUHE IM SAAL! Jausenbox vom Tisch! Ordnungsgeld: € {FINE}!',
+      'Herbert! Benehmen Sie sich! Das kostet € {FINE}!',
+      'So ein Ausbruch vor Gericht! € {FINE} Ordnungsgeld, sofort!',
+      'Das ist kein Gasthaus! € {FINE} wegen ungebührlichen Schepperns!',
+      'Scheppern Sie noch einmal: schon wieder € {FINE}!',
+      'Der Dackel schützt nicht vor dem Ordnungsgeld: € {FINE}!',
+      'Schluss mit dem Theater! Ich verhänge € {FINE} Ordnungsgeld!'
+    ],
+    judgeDismiss: [
+      'Antrag ABGELEHNT. Fahren Sie fort, Herr Staatsanwalt.',
+      'Das ist unerheblich, Herbert. Das Schnitzel ist weg.',
+      'Hier wird kein Dackel verhandelt, sondern § 7 Schnitzelgesetz!',
+      'Hätten Sie sich doch bloß einen Anwalt genommen. Abgelehnt!',
+      'Das Gericht folgt dieser Ausrede nicht. Ruhe auf der Bank!'
+    ],
+    judgeInterventions: [
+      'Der Herr Staatsanwalt hat völlig recht, Herbert!',
+      'Einspruch abgelehnt, noch bevor Sie überhaupt anfangen!',
+      'Ihr Ton gefällt mir gar nicht. Und hören Sie auf zu kauen!',
+      'Notiert: Der Angeklagte zeigt keinerlei Einsicht!',
+      'Warum ohne Anwalt? Das geht hier gnadenlos schief!',
+      'Schauen Sie nicht so! Ich hab auch noch nichts gegessen!',
+      'Das Gericht hält die Beweislage für knuspriger als das Schnitzel!',
+      'Jedes Ihrer Worte bestätigt die Anklage nur noch mehr!',
+      'Herr Staatsanwalt, bitte legen Sie noch einen Knödel nach!',
+      'Mit Petersilie beeindrucken Sie hier niemanden, Herbert!'
+    ],
+    judgePhaseWarnings: {
+      2: 'Wir treten ein in die BEWEISAUFNAHME. Der leere Teller, bitte!',
+      3: 'Nun die ZEUGENAUSSAGEN. Es sieht düster aus, Herbert!',
+      4: 'ACHTUNG! AKTEN-SPERRFEUER! Die Beweislast erdrückt Sie!',
+      5: 'Letzte Minute: SCHLUSSPLÄDOYER! Das Urteil naht!'
+    },
+    verdictSentences: [
+      '6 Monate Erdäpfelschälen + öffentliche Entschuldigung beim Schnitzel',
+      '8 Monate Abwasch + 200 Meter Abstand zu jedem fremden Teller',
+      '4 Monate nur Beilagensalat im gesamten Bezirk Oberkirchen',
+      '10 Monate Gratis-Schnitzel für alle Zeugen (tellergroß!)'
+    ]
+  };
+
+  const ACTIONS = [
+    { key: '1', id: 'excuse', label: 'Ausrede!', sub: 'Wird abgelehnt', cooldown: 3.2, icon: 'excuse', color: '#3a7ca5' },
+    { key: '2', id: 'titles', label: 'Der Dackel!', sub: 'War er es?', cooldown: 4.5, icon: 'diploma', color: '#c48f1f' },
+    { key: '3', id: 'paragraphs', label: 'Paragrafen!', sub: 'Ohne Anwalt...', cooldown: 4.0, icon: 'book', color: '#7b4ca0' },
+    { key: '4', id: 'block', label: 'Abwehren', sub: 'SPACE (schwer!)', cooldown: 0.95, icon: 'shield', color: '#2d936c' },
+    { key: '5', id: 'freakout', label: 'Ausrasten!', sub: 'Box auf! Strafe!', cooldown: 5.5, icon: 'lunchbox', color: '#c92a2a' }
+  ];
+
+  // Shuffle-bag picker so lines never repeat immediately
+  const bagMap = new WeakMap();
+  function pick(arr) {
+    if (!arr || arr.length === 0) return '';
+    if (arr.length === 1) return arr[0];
+    let bag = bagMap.get(arr);
+    if (!bag || bag.length === 0) {
+      bag = arr.slice();
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = bag[i];
+        bag[i] = bag[j];
+        bag[j] = tmp;
+      }
+      bagMap.set(arr, bag);
+    }
+    return bag.pop();
+  }
+
+  window.COURT_CONTENT = {
+    TRIAL_DURATION,
+    PHASES,
+    getPhase,
+    QUOTES,
+    ACTIONS,
+    pick
+  };
+})();
+  </script>
+
+  <!-- ===================== PIXEL SPRITES & SCENES ===================== -->
+  <script>
+(function () {
+  const FONT = "'Press Start 2P', 'Courier New', monospace";
+
+  function r(ctx, x, y, w, h, color) {
+    if (color) ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function outlinedBox(ctx, x, y, w, h, fill, border, inner) {
+    r(ctx, x, y, w, h, border);
+    r(ctx, x + 3, y + 3, w - 6, h - 6, fill);
+    if (inner) {
+      r(ctx, x + 3, y + 3, w - 6, 2, inner);
+    }
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    for (const word of words) {
+      const test = cur ? cur + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = word;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  // Action bar icons
+  function drawIcon(ctx, id, cx, cy, t) {
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(cy));
+    switch (id) {
+      case 'excuse':
+        // Sweating speech bubble with "..."
+        r(ctx, -14, -10, 28, 17, '#fff8eb');
+        r(ctx, -11, -7, 22, 11, '#264653');
+        r(ctx, -6, 7, 6, 5, '#fff8eb');
+        r(ctx, -8, -3, 3, 3, '#ffd166');
+        r(ctx, -2, -3, 3, 3, '#ffd166');
+        r(ctx, 4, -3, 3, 3, '#ffd166');
+        r(ctx, 11, -13 + Math.sin(t * 7) * 1.5, 4, 6, '#64dfdf');
+        break;
+      case 'diploma':
+        // Rolled diploma with gold seal
+        r(ctx, -14, -6, 28, 12, '#fff5d6');
+        r(ctx, -14, -6, 4, 12, '#d8c38d');
+        r(ctx, 10, -6, 4, 12, '#d8c38d');
+        r(ctx, -3, -8, 6, 16, '#c92a2a');
+        r(ctx, -4, -3, 8, 6, '#f6c453');
+        ctx.fillStyle = '#ffe599';
+        ctx.font = `bold 6px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('WUFF', 0, -10);
+        break;
+      case 'book':
+        // Law book with §
+        r(ctx, -12, -11, 24, 22, '#4a1d6b');
+        r(ctx, -10, -9, 20, 18, '#6a2c91');
+        r(ctx, -10, -9, 4, 18, '#301147');
+        r(ctx, 10, -7, 3, 14, '#fff4d9');
+        ctx.fillStyle = '#f6c453';
+        ctx.font = `bold 11px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('§', 1, 4);
+        break;
+      case 'shield':
+        // Deflect shield / hand
+        r(ctx, -10, -11, 20, 14, '#4fd165');
+        r(ctx, -7, 3, 14, 5, '#4fd165');
+        r(ctx, -4, 8, 8, 4, '#4fd165');
+        r(ctx, -7, -8, 14, 10, '#1e7e34');
+        r(ctx, -2, -7, 4, 8, '#fff');
+        r(ctx, -5, -4, 10, 3, '#fff');
+        break;
+      case 'lunchbox':
+        drawLunchbox(ctx, 0, 2, Math.sin(t * 8) * 0.06, 0.5, true);
+        break;
+    }
+    ctx.restore();
+  }
+
+  // Tin lunchbox with the evidence in it; origin at its middle
+  function drawLunchbox(ctx, x, y, rot, k, open) {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.rotate(rot);
+    ctx.scale(k, k);
+    if (open) {
+      r(ctx, -26, -34, 52, 18, '#8f9aa6');
+      r(ctx, -22, -30, 44, 10, '#6f7a86');
+      r(ctx, -24, -18, 48, 9, '#d8922e');
+      r(ctx, -18, -21, 32, 5, '#eab050');
+    } else {
+      r(ctx, -8, -22, 16, 5, '#5a636d');
+      r(ctx, -28, -18, 56, 8, '#c5ced8');
+    }
+    r(ctx, -28, -11, 56, 26, '#a9b4c0');
+    r(ctx, -28, 10, 56, 5, '#7f8a96');
+    r(ctx, -14, -5, 28, 12, '#f6c453');
+    r(ctx, -9, -2, 18, 5, '#a86a1e');
+    ctx.restore();
+  }
+
+  // Defendant: Herbert (made up), as in the other games: flat cap, moustache, wine-red cardigan. Carries a lunchbox.
+  // Supports: back view (default), facing-camera turn-around, freakout/lunchbox slam, deflecting, bonked/dizzy state
+  function drawDefendant(ctx, x, y, anim, t, scale) {
+    const s = scale || 1;
+    const turned = !!anim.turned;
+    const slamming = anim.slam > 0;
+    const freaking = anim.freakout > 0;
+    const blocking = anim.block > 0;
+    const flash = anim.flash > 0;
+    const bonked = !!anim.bonked;
+    const talking = anim.talking > 0;
+    const redFlush = freaking || (anim.rageRatio > 0.78 && Math.sin(t * 14) > 0);
+    const bounce = freaking ? Math.sin(t * 36) * 3.5 : bonked ? 4 : Math.sin(t * 2.6 + 1.0) * 1.4;
+    const shakeX = freaking ? Math.sin(t * 48) * 5.0 : (flash ? Math.sin(t * 40) * 3 : 0);
+    const skin = flash ? '#ff9999' : (redFlush ? '#f08a74' : '#f2bd98');
+    const shade = '#d99a76';
+    const hair = '#2a2420';
+
+    ctx.save();
+    ctx.translate(Math.round(x + shakeX), Math.round(y));
+    ctx.scale(s, s);
+
+    // Shadow and wine-red cardigan
+    r(ctx, -40, 92, 80, 12, 'rgba(0,0,0,0.38)');
+    r(ctx, -34, 26 + bounce, 68, 68, '#7a2a3a');
+    r(ctx, -34, 84 + bounce, 68, 10, '#5e1e2c');
+    if (turned) {
+      r(ctx, -11, 26 + bounce, 22, 40, '#f4ecd8');
+      r(ctx, -4, 30 + bounce, 8, 8, '#1f6f78');
+      r(ctx, -3, 38 + bounce, 6, 24, '#2a8f9a');
+      r(ctx, -1, 66 + bounce, 2, 28, '#5e1e2c');
+      r(ctx, -6, 70 + bounce, 4, 4, '#f6c453');
+      r(ctx, -6, 80 + bounce, 4, 4, '#f6c453');
+    } else {
+      r(ctx, -14, 24 + bounce, 28, 6, '#f4ecd8');
+      r(ctx, -1, 32 + bounce, 2, 52, '#6a2232');
+    }
+
+    // Arms and lunchbox
+    const arm = (ax, ay, len) => {
+      r(ctx, ax, ay, 15, Math.round(len * 0.5), '#5e1e2c');
+      r(ctx, ax + 2, ay + Math.round(len * 0.5), 11, Math.round(len * 0.5), skin);
+    };
+    if (slamming) {
+      // Lunchbox slammed open on the table
+      arm(-50, 34, 44);
+      arm(35, 34, 44);
+      drawLunchbox(ctx, 0, 84, 0, 1.35, true);
+      const rad = (1 - Math.min(1, anim.slam)) * 48 + 14;
+      ctx.strokeStyle = 'rgba(255, 224, 102, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-40 - rad * 0.5, 64 - rad * 0.15, 80 + rad, 34 + rad * 0.25);
+    } else if (freaking) {
+      // Both arms up, lunchbox overhead
+      const bob = Math.sin(t * 28) * 5;
+      r(ctx, -50, 10 + bob, 15, 26, '#5e1e2c');
+      r(ctx, -48, -22 + bob, 11, 32, skin);
+      r(ctx, 35, 10 + bob, 15, 26, '#5e1e2c');
+      r(ctx, 37, -22 + bob, 11, 32, skin);
+      drawLunchbox(ctx, 0, -86 + bob, Math.sin(t * 20) * 0.1, 1.5, false);
+    } else if (blocking) {
+      // Lunchbox held up as a shield
+      arm(-50, 10 + bounce, 34);
+      arm(35, 10 + bounce, 34);
+      drawLunchbox(ctx, 4, -4 + bounce, 0, 1.6, false);
+      ctx.strokeStyle = '#7de894';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(-46, -36 + bounce, 100, 60);
+    } else {
+      // Resting, lunchbox in the right hand
+      arm(-50, 32 + bounce, 46);
+      arm(35, 32 + bounce, 46);
+      drawLunchbox(ctx, 44, 92 + bounce, 0, 0.75, false);
+      r(ctx, 37, 70 + bounce, 12, 9, skin);
+    }
+
+    // HEAD
+    const nod = talking ? Math.sin(t * 20) * 1.8 : 0;
+    const tilt = bonked ? 0.14 : (freaking ? Math.sin(t * 32) * 0.08 : 0);
+    ctx.save();
+    ctx.translate(0, bounce + nod);
+    ctx.rotate(tilt);
+
+    // Ears, round head
+    r(ctx, -35, -14, 7, 15, shade);
+    r(ctx, 28, -14, 7, 15, shade);
+    r(ctx, -29, -42, 58, 62, skin);
+    r(ctx, -23, -48, 46, 74, skin);
+
+    if (turned) {
+      // Flat cap, black hair and moustache
+      r(ctx, -30, -40, 6, 24, hair);
+      r(ctx, 24, -40, 6, 24, hair);
+      r(ctx, -29, -58, 58, 19, '#5a6b3a');
+      r(ctx, -22, -64, 44, 8, '#6d8048');
+      r(ctx, -35, -41, 70, 6, '#445229');
+      if (bonked) {
+        ctx.fillStyle = '#141a24';
+        ctx.font = `bold 12px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('x', -12, -10);
+        ctx.fillText('x', 13, -10);
+      } else {
+        r(ctx, -18, -24, 12, 11, '#ffffff');
+        r(ctx, 6, -24, 12, 11, '#ffffff');
+        r(ctx, -13, -20, 6, 7, '#3a2412');
+        r(ctx, 9, -20, 6, 7, '#3a2412');
+      }
+      r(ctx, -20, freaking ? -28 : -32, 15, 4, hair);
+      r(ctx, 5, freaking ? -28 : -32, 15, 4, hair);
+      r(ctx, -6, -13, 12, 13, '#e08e72');
+      if (talking || freaking) {
+        const open = Math.abs(Math.sin(t * 26)) * (freaking ? 10 : 7) + 4;
+        r(ctx, -9, 7, 18, open, '#4a171f');
+        r(ctx, -7, 8, 14, 2, '#fff5e6');
+      } else {
+        r(ctx, -7, 9, 14, 4, '#8a3a34');
+      }
+      r(ctx, -20, 0, 40, 8, hair);
+      r(ctx, -25, -4, 8, 8, hair);
+      r(ctx, 17, -4, 8, 8, hair);
+      if (freaking || (anim.rageRatio > 0.55 && !bonked)) {
+        r(ctx, 24, -30 + ((t * 26) % 14), 4, 8, '#64dfdf');
+      }
+    } else {
+      // Back of the head
+      r(ctx, -29, -44, 58, 40, hair);
+      r(ctx, -24, -6, 48, 9, hair);
+      r(ctx, -29, -58, 58, 19, '#5a6b3a');
+      r(ctx, -22, -64, 44, 8, '#6d8048');
+      r(ctx, -30, -41, 60, 5, '#445229');
+      r(ctx, -14, 16, 28, 10, shade);
+      if (anim.rageRatio > 0.65 || freaking) {
+        const puff = (t * 2.2) % 1;
+        ctx.fillStyle = `rgba(255, 110, 110, ${0.85 - puff * 0.6})`;
+        r(ctx, -42 - puff * 10, -34 - puff * 18, 10, 10);
+        r(ctx, 32 + puff * 10, -34 - puff * 18, 10, 10);
+      }
+    }
+
+    // Comic bump + dizzy stars when bonked by the giant hammer
+    if (bonked) {
+      r(ctx, -10, -72, 20, 16, '#ff6b6b');
+      r(ctx, -6, -76, 12, 8, '#ff8787');
+      for (let i = 0; i < 4; i++) {
+        const a = t * 5.2 + i * (Math.PI / 2);
+        r(ctx, Math.cos(a) * 34 - 3, -64 + Math.sin(a) * 8, 7, 7, i % 2 === 0 ? '#ffe44d' : '#fff');
+      }
+    }
+    ctx.restore();
+
+    if (freaking) {
+      const pulse = Math.sin(t * 24) > 0;
+      outlinedBox(ctx, -56, -150, 112, 24, pulse ? '#c92a2a' : '#ff6b6b', '#fff');
+      ctx.fillStyle = '#fff';
+      ctx.font = `8px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('AUSRASTER!', 0, -134);
+    }
+
+    ctx.restore();
+  }
+
+  // Judge (Richter) wearing a PURPLE ROBE (lila Robe) + white jabot + wooden gavel
+  function drawJudge(ctx, x, y, anim, t, scale) {
+    const s = scale || 1;
+    const talking = anim.talking > 0;
+    const gavelAnim = anim.gavel > 0;
+    const angry = anim.angry > 0 || gavelAnim;
+    const giantHammer = !!anim.giantHammer;
+    const bounce = Math.sin(t * 2.1 + 0.5) * 1.1;
+
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(s, s);
+
+    // Shadow behind bench
+    r(ctx, -40, 88, 80, 12, 'rgba(0,0,0,0.35)');
+
+    // Body: PURPLE ROBE (lila Robe!)
+    r(ctx, -38, 22 + bounce, 76, 72, '#6a2c91');
+    // Lighter purple highlights & dark folds
+    r(ctx, -34, 24 + bounce, 14, 68, '#843bb5');
+    r(ctx, 20, 24 + bounce, 14, 68, '#531f73');
+    r(ctx, -18, 26 + bounce, 6, 66, '#42175e');
+    r(ctx, 12, 26 + bounce, 6, 66, '#42175e');
+    // White judicial collar & jabot / Beffchen
+    r(ctx, -16, 20 + bounce, 32, 10, '#f4f0ff');
+    r(ctx, -9, 28 + bounce, 7, 22, '#ffffff');
+    r(ctx, 2, 28 + bounce, 7, 22, '#ffffff');
+    r(ctx, -2, 26 + bounce, 4, 8, '#42175e');
+    // Subtle gold shoulder trim
+    r(ctx, -38, 22 + bounce, 76, 4, '#d9a441');
+
+    // Left arm
+    r(ctx, -48, 30 + bounce, 14, 42, '#531f73');
+    r(ctx, -46, 68 + bounce, 11, 10, '#edc6ab');
+
+    // Right arm holding wooden gavel (or hidden when swinging giant finale hammer)
+    if (!giantHammer) {
+      const swing = gavelAnim ? Math.sin(t * 28) * 18 : Math.sin(t * 2.1) * 2;
+      r(ctx, 34, 26 + bounce - Math.max(0, swing * 0.4), 14, 34, '#6a2c91');
+      r(ctx, 36, 18 + bounce + swing, 10, 10, '#edc6ab');
+      // Wooden gavel handle + head
+      r(ctx, 40, -14 + bounce + swing, 5, 36, '#7a4521');
+      r(ctx, 28, -22 + bounce + swing, 28, 12, '#4a250d');
+      r(ctx, 30, -20 + bounce + swing, 24, 8, '#8d5328');
+      r(ctx, 28, -22 + bounce + swing, 4, 12, '#f6c453');
+      r(ctx, 52, -22 + bounce + swing, 4, 12, '#f6c453');
+    } else {
+      r(ctx, 34, 28 + bounce, 14, 34, '#6a2c91');
+    }
+
+    // Head
+    const nod = talking ? Math.sin(t * 18) * 1.5 : 0;
+    ctx.save();
+    ctx.translate(0, bounce + nod);
+    // Ears
+    r(ctx, -29, -12, 6, 14, '#dfae8e');
+    r(ctx, 23, -12, 6, 14, '#dfae8e');
+    // Face
+    r(ctx, -24, -44, 48, 66, '#edc6ab');
+    r(ctx, -18, -50, 36, 10, '#edc6ab');
+    // Distinguished silver hair + slight hairline
+    r(ctx, -26, -50, 52, 14, '#cfd6df');
+    r(ctx, -20, -56, 40, 8, '#e3e8ee');
+    r(ctx, -26, -38, 6, 22, '#bcc4cf');
+    r(ctx, 20, -38, 6, 22, '#bcc4cf');
+    // Heavy stern eyebrows
+    r(ctx, -20, angry ? -22 : -24, 14, 4, '#5a6169');
+    r(ctx, 6, angry ? -22 : -24, 14, 4, '#5a6169');
+    if (angry) {
+      r(ctx, -10, -20, 6, 3, '#5a6169');
+      r(ctx, 4, -20, 6, 3, '#5a6169');
+    }
+    // Eyes
+    r(ctx, -16, -16, 8, 6, '#fff');
+    r(ctx, 8, -16, 8, 6, '#fff');
+    r(ctx, -14, -15, 4, 4, '#1b1d21');
+    r(ctx, 10, -15, 4, 4, '#1b1d21');
+    // Nose
+    r(ctx, -4, -11, 8, 12, '#dfa887');
+    r(ctx, -6, -2, 12, 4, '#cf9472');
+    // Grey moustache
+    r(ctx, -13, 3, 26, 5, '#b8bfc7');
+    r(ctx, -10, 2, 20, 3, '#cfd6df');
+    // Mouth
+    if (talking) {
+      const open = Math.abs(Math.sin(t * 22)) * 8 + 2;
+      r(ctx, -8, 8, 16, open, '#421218');
+    } else {
+      r(ctx, -8, 10, 16, 3, '#6e322e');
+    }
+    ctx.restore();
+
+    if (gavelAnim) {
+      const pulse = Math.sin(t * 20) > 0;
+      outlinedBox(ctx, -58, -94, 116, 22, pulse ? '#6a2c91' : '#843bb5', '#f6c453');
+      ctx.fillStyle = '#ffe599';
+      ctx.font = `8px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('ORDNUNGSGELD!', 0, -79);
+    }
+
+    ctx.restore();
+  }
+
+  // Prosecutor (Staatsanwalt, left side) wearing a RED ROBE (rote Robe), shouting & throwing!
+  function drawProsecutor(ctx, x, y, anim, t, scale) {
+    const s = scale || 1;
+    const talking = anim.talking > 0;
+    const throwing = anim.throwing > 0;
+    const shout = anim.shout > 0 || talking;
+    const bounce = shout ? Math.sin(t * 14) * 2.4 : Math.sin(t * 3.0) * 1.4;
+    const headShake = shout ? Math.sin(t * 42) * 3.2 : 0;
+
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(s, s);
+
+    // Shadow
+    r(ctx, -36, 88, 72, 12, 'rgba(0,0,0,0.36)');
+
+    // Body: RED ROBE (rote Robe!)
+    r(ctx, -34, 24 + bounce, 68, 70, '#a81c26');
+    r(ctx, -30, 26 + bounce, 14, 66, '#cf2935');
+    r(ctx, 16, 26 + bounce, 14, 66, '#7f121a');
+    r(ctx, -14, 28 + bounce, 6, 64, '#6e0f17');
+    r(ctx, 10, 28 + bounce, 5, 64, '#6e0f17');
+    // White prosecutor collar / Beffchen
+    r(ctx, -14, 22 + bounce, 28, 9, '#fff2f2');
+    r(ctx, -7, 29 + bounce, 6, 18, '#ffffff');
+    r(ctx, 1, 29 + bounce, 6, 18, '#ffffff');
+
+    // Left arm
+    r(ctx, -45, 30 + bounce, 13, 38, '#7f121a');
+    r(ctx, -44, 64 + bounce, 11, 9, '#f0be9e');
+
+    // Right arm pointing angrily or wind-up throwing files!
+    if (throwing) {
+      const wind = Math.sin(t * 28) * 6;
+      r(ctx, 30, 14 + bounce + wind, 18, 22, '#cf2935');
+      r(ctx, 42, -6 + bounce + wind, 16, 24, '#f0be9e');
+      // Holding a flying folder ready to hurl!
+      r(ctx, 46, -24 + bounce + wind, 22, 16, '#f6d57a');
+      r(ctx, 49, -20 + bounce + wind, 16, 2, '#c92a2a');
+    } else if (shout) {
+      const wag = Math.sin(t * 20) * 5;
+      r(ctx, 30, 24 + bounce, 24, 14, '#cf2935');
+      r(ctx, 50, 20 + bounce + wag, 18, 10, '#f0be9e');
+      r(ctx, 64, 20 + bounce + wag, 10, 4, '#f0be9e'); // pointing accusing finger!
+    } else {
+      r(ctx, 30, 30 + bounce, 13, 38, '#a81c26');
+      r(ctx, 31, 64 + bounce, 11, 9, '#f0be9e');
+    }
+
+    // Head (flushed red from screaming!)
+    ctx.save();
+    ctx.translate(headShake, bounce);
+    // Anger motion lines
+    if (shout) {
+      ctx.fillStyle = 'rgba(255, 160, 160, 0.8)';
+      r(ctx, -42, -30, 8, 2);
+      r(ctx, -45, -20, 7, 2);
+      r(ctx, 34, -30, 8, 2);
+      r(ctx, 38, -20, 7, 2);
+    }
+    r(ctx, -29, -14, 6, 14, '#e3ad8c');
+    r(ctx, 23, -14, 6, 14, '#e3ad8c');
+    r(ctx, -24, -44, 48, 66, shout ? '#f2ab96' : '#f0be9e');
+    r(ctx, -18, -50, 36, 10, shout ? '#f2ab96' : '#f0be9e');
+    // Slick dark brown-black hair
+    r(ctx, -26, -52, 52, 16, '#261b18');
+    r(ctx, -26, -38, 7, 18, '#261b18');
+    r(ctx, 19, -38, 7, 18, '#261b18');
+    // Sharp furrowed eyebrows
+    r(ctx, -20, -22, 14, 4, '#261b18');
+    r(ctx, 6, -22, 14, 4, '#261b18');
+    r(ctx, -10, -19, 6, 3, '#261b18');
+    r(ctx, 4, -19, 6, 3, '#261b18');
+    // Angry eyes
+    r(ctx, -16, -15, 8, 6, '#fff');
+    r(ctx, 8, -15, 8, 6, '#fff');
+    r(ctx, -13, -14, 4, 4, '#111');
+    r(ctx, 11, -14, 4, 4, '#111');
+    // Nose
+    r(ctx, -4, -10, 8, 12, '#e29e81');
+    // Huge screaming mouth!
+    if (shout) {
+      const open = Math.abs(Math.sin(t * 28)) * 12 + 5;
+      r(ctx, -12, 6, 24, open, '#420d11');
+      r(ctx, -9, 7, 18, 3, '#fff7ed');
+    } else {
+      r(ctx, -10, 10, 20, 4, '#6b221e');
+    }
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Flying projectile: Zettel | Mappe | Akte
+  function drawProjectile(ctx, proj) {
+    ctx.save();
+    ctx.translate(Math.round(proj.x), Math.round(proj.y));
+    ctx.rotate(proj.rot);
+    const s = proj.scale;
+    ctx.scale(s, s);
+
+    if (proj.kind === 'zettel') {
+      r(ctx, -14, -17, 28, 34, '#3a2e22');
+      r(ctx, -12, -15, 24, 30, '#fff9e6');
+      r(ctx, -8, -10, 16, 2, '#6c757d');
+      r(ctx, -8, -5, 16, 2, '#6c757d');
+      r(ctx, -8, 0, 12, 2, '#6c757d');
+      ctx.fillStyle = '#c92a2a';
+      ctx.font = `bold 10px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('§', 0, 12);
+    } else if (proj.kind === 'mappe') {
+      // Manilla / crimson folder
+      r(ctx, -20, -14, 40, 28, '#4a2b0d');
+      r(ctx, -18, -18, 16, 6, '#e6b84c');
+      r(ctx, -18, -12, 36, 24, '#f6d57a');
+      r(ctx, -14, -7, 28, 3, '#c92a2a');
+      ctx.fillStyle = '#5c1818';
+      ctx.font = `bold 7px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('BEWEIS', 0, 6);
+    } else {
+      // Heavy bound case file stack (AKTE)
+      r(ctx, -26, -18, 52, 36, '#1e293b');
+      r(ctx, -23, -15, 46, 30, '#b91c1c');
+      r(ctx, -23, -15, 9, 30, '#7f1d1d');
+      r(ctx, -8, -8, 26, 16, '#fff8e7');
+      ctx.fillStyle = '#1e1b18';
+      ctx.font = `bold 7px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('AKTE', 5, 0);
+      ctx.fillStyle = '#c92a2a';
+      ctx.font = `bold 6px ${FONT}`;
+      ctx.fillText('§7', 5, 7);
+    }
+    ctx.restore();
+  }
+
+  // Giant wooden judge hammer for the finale bonk!
+  function drawGiantHammer(ctx, cx, cy, angle) {
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(cy));
+    ctx.rotate(angle);
+    // Long handle pivoted near bottom-right
+    r(ctx, -10, -140, 20, 150, '#4a250d');
+    r(ctx, -6, -138, 12, 146, '#8d5328');
+    // Massive mallet head
+    r(ctx, -64, -188, 128, 56, '#361907');
+    r(ctx, -58, -182, 116, 44, '#7a4521');
+    r(ctx, -54, -178, 108, 12, '#a86736');
+    // Gold bands
+    r(ctx, -64, -188, 12, 56, '#f6c453');
+    r(ctx, 52, -188, 12, 56, '#f6c453');
+    r(ctx, -14, -188, 28, 56, '#d9a441');
+    ctx.fillStyle = '#3b1c07';
+    ctx.font = `bold 12px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('§', 0, -155);
+    ctx.restore();
+  }
+
+  // Austrian Bundesadler pixel crest behind Judge
+  function drawAustrianCrest(ctx, cx, cy) {
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(cy));
+    // Gold medallion frame
+    r(ctx, -38, -32, 76, 64, '#5a3d14');
+    r(ctx, -34, -28, 68, 56, '#2a181e');
+    // Stylized pixel black eagle silhouette
+    r(ctx, -10, -18, 20, 32, '#141414');
+    r(ctx, -28, -12, 18, 10, '#141414');
+    r(ctx, 10, -12, 18, 10, '#141414');
+    r(ctx, -24, -4, 14, 10, '#141414');
+    r(ctx, 10, -4, 14, 10, '#141414');
+    r(ctx, -6, -24, 12, 8, '#141414');
+    // Gold mural crown & beak
+    r(ctx, -8, -28, 16, 5, '#f6c453');
+    r(ctx, -12, -21, 5, 3, '#f6c453');
+    // Red-white-red chest shield!
+    r(ctx, -9, -10, 18, 6, '#d62828');
+    r(ctx, -9, -4, 18, 6, '#ffffff');
+    r(ctx, -9, 2, 18, 6, '#d62828');
+    // Gold sickle & hammer hint claws
+    r(ctx, -18, 12, 8, 4, '#f6c453');
+    r(ctx, 10, 12, 8, 4, '#f6c453');
+    ctx.restore();
+  }
+
+  // Austrian Courtroom Interior
+  function drawCourtroomInterior(ctx, w, h, t) {
+    // Cream-marble upper wall
+    r(ctx, 0, 0, w, 240, '#cbbba0');
+    r(ctx, 0, 0, w, 14, '#2d161b');
+    // Subtle vertical pilasters
+    ctx.fillStyle = 'rgba(90, 50, 45, 0.12)';
+    for (let x = 20; x < w; x += 120) {
+      r(ctx, x, 14, 24, 226);
+    }
+
+    // Dark mahogany wainscoting
+    r(ctx, 0, 185, w, 195, '#4b271c');
+    r(ctx, 0, 180, w, 10, '#29120c');
+    for (let x = 18; x < w; x += 72) {
+      outlinedBox(ctx, x, 200, 56, 120, '#3e1f16', '#24100b');
+    }
+
+    // Tall arched courtroom window (left)
+    outlinedBox(ctx, 40, 82, 92, 92, '#223152', '#2d161b');
+    r(ctx, 84, 85, 4, 86, '#2d161b');
+    r(ctx, 43, 126, 86, 4, '#2d161b');
+    ctx.fillStyle = 'rgba(255, 244, 195, 0.12)';
+    ctx.fillRect(43, 85, 86, 86);
+
+    // Tall Austrian flag banner (right of judge)
+    r(ctx, 792, 80, 76, 106, '#2d161b');
+    r(ctx, 796, 84, 22, 98, '#c92a2a');
+    r(ctx, 818, 84, 24, 98, '#f8f9fa');
+    r(ctx, 842, 84, 22, 98, '#c92a2a');
+
+    // Austrian Bundesadler crest & court nameplate behind Judge
+    drawAustrianCrest(ctx, 480, 114);
+    outlinedBox(ctx, 355, 72, 250, 22, '#2d161b', '#f6c453');
+    ctx.fillStyle = '#f6c453';
+    ctx.font = `7.5px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('LANDESGERICHT OBERKIRCHEN', 480, 86);
+
+    // Heavy overhead courtroom chandelier light
+    const lamp = ctx.createRadialGradient(480, 105, 18, 480, 220, 460);
+    lamp.addColorStop(0, 'rgba(255, 228, 150, 0.22)');
+    lamp.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, w, 390);
+
+    // Parquet wooden floor perspective
+    r(ctx, 0, 290, w, 120, '#361d14');
+    for (let fy = 292; fy < 410; fy += 18) {
+      r(ctx, 0, fy, w, 2, '#26120c');
+    }
+    // Royal burgundy courtroom carpet runner
+    ctx.fillStyle = '#681a28';
+    ctx.beginPath();
+    ctx.moveTo(395, 286);
+    ctx.lineTo(565, 286);
+    ctx.lineTo(740, 410);
+    ctx.lineTo(220, 410);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#d9a441';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Judge's elevated wooden bench (drawn later over judge lower legs in render order helper)
+  }
+
+  function drawCourtroomBenches(ctx, defendantX) {
+    // Judge's high bench (center-back)
+    outlinedBox(ctx, 355, 204, 250, 96, '#592c1e', '#2a120b', '#874c34');
+    r(ctx, 344, 196, 272, 14, '#7a402b');
+    r(ctx, 344, 196, 272, 4, '#a86545');
+    // Gold emblem strip on bench
+    outlinedBox(ctx, 418, 228, 124, 28, '#2b130e', '#d9a441');
+    ctx.fillStyle = '#f6c453';
+    ctx.font = `7px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('RICHTER', 480, 246);
+    // Sounding block for gavel
+    r(ctx, 558, 190, 32, 8, '#3b1c0e');
+
+    // Prosecutor's lectern / desk (left side, crimson drape!)
+    outlinedBox(ctx, 58, 274, 212, 86, '#592c1e', '#2a120b', '#874c34');
+    r(ctx, 50, 266, 228, 14, '#7a402b');
+    r(ctx, 72, 282, 184, 30, '#8a1620');
+    r(ctx, 72, 282, 184, 3, '#f6c453');
+    ctx.fillStyle = '#ffe599';
+    ctx.font = `7.5px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('STAATSANWALT', 164, 301);
+    // Stacked red/manilla files on prosecutor's desk
+    r(ctx, 194, 250, 44, 16, '#f6d57a');
+    r(ctx, 198, 240, 38, 12, '#b91c1c');
+    r(ctx, 202, 232, 30, 9, '#fff9e6');
+  }
+
+  function drawDefendantDesk(ctx, defendantX) {
+    // Foreground wooden defense desk moving lightly under defendant's hands
+    const dx = Math.max(255, Math.min(435, defendantX - 210));
+    const dw = 420;
+    outlinedBox(ctx, dx, 366, dw, 46, '#4f281b', '#220f09', '#8a5036');
+    r(ctx, dx - 8, 358, dw + 16, 12, '#7d442d');
+    r(ctx, dx - 8, 358, dw + 16, 3, '#b87650');
+    // Nameplate
+    outlinedBox(ctx, dx + 68, 376, 284, 26, '#1f1014', '#f6c453');
+    ctx.fillStyle = '#ffe599';
+    ctx.font = `8px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('HERBERT', dx + dw / 2, 393);
+  }
+
+  // TITLE SCREEN
+  function drawTitleScreen(ctx, w, h, t, hoveredStart, startRect) {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#1e0e26');
+    grad.addColorStop(0.55, '#30141c');
+    grad.addColorStop(1, '#140b0e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Dramatic spotlight rays
+    ctx.fillStyle = 'rgba(246, 196, 83, 0.06)';
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 0);
+    ctx.lineTo(w * 0.14, h);
+    ctx.lineTo(w * 0.86, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Title banner
+    outlinedBox(ctx, 76, 22, 808, 114, '#241219', '#f6c453', '#ffe599');
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#d29eff';
+    ctx.font = `10px ${FONT}`;
+    ctx.fillText('GERICHTSSATIRE  •  § 7 SCHNITZELGESETZ', w / 2, 48);
+
+    ctx.fillStyle = '#3f0d16';
+    ctx.font = `32px ${FONT}`;
+    ctx.fillText('DAS LANDESGERICHT', w / 2 + 3, 86 + 3);
+    ctx.fillStyle = '#f6c453';
+    ctx.fillText('DAS LANDESGERICHT', w / 2, 86);
+
+    ctx.fillStyle = '#fff4d9';
+    ctx.font = `10.5px ${FONT}`;
+    ctx.fillText('OBERKIRCHEN: DER SCHNITZEL-PROZESS', w / 2, 116);
+
+    // The defendant
+    outlinedBox(ctx, 146, 156, 668, 250, 'rgba(30, 14, 22, 0.85)', '#8c5460');
+    drawDefendant(ctx, 480, 248, { turned: true, talking: 1, freakout: Math.sin(t * 2.1) > 0.55 ? 1 : 0, rageRatio: 0.65 }, t, 1.08);
+
+    ctx.font = `10px ${FONT}`;
+    ctx.fillStyle = '#f6c453';
+    ctx.fillText('HERBERT', 480, 368);
+
+    ctx.fillStyle = '#d6bdc2';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText('Kein Anwalt, aber eine Jausenbox  •  Alle gegen dich!', 480, 390);
+
+    // Start button
+    outlinedBox(
+      ctx,
+      startRect.x,
+      startRect.y,
+      startRect.w,
+      startRect.h,
+      hoveredStart ? '#8a239e' : '#6a2c91',
+      '#f6c453',
+      '#fff5c2'
+    );
+    ctx.fillStyle = '#fff8eb';
+    ctx.font = `12px ${FONT}`;
+    ctx.fillText('VERHANDLUNG STARTEN [ENTER]', w / 2, startRect.y + 34);
+
+    // Premise subtitle
+    ctx.fillStyle = '#ffe599';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText('Vorwurf: Schnitzeldiebstahl  •  Dauer: 05:00 Min.  •  Rausreden: Unmöglich!', w / 2, 514);
+  }
+
+  // COURTHOUSE EXTERIOR INTRO
+  function drawCourthouseExterior(ctx, w, h, t, walkProgress) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 390);
+    sky.addColorStop(0, '#161b33');
+    sky.addColorStop(0.65, '#2b2d4d');
+    sky.addColorStop(1, '#4b3b4f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, 390);
+
+    // Rainy overcast clouds
+    ctx.fillStyle = 'rgba(20, 22, 38, 0.55)';
+    r(ctx, 80 + Math.sin(t * 0.25) * 18, 60, 180, 34);
+    r(ctx, 640 - Math.sin(t * 0.2) * 14, 78, 220, 38);
+
+    // Ground & stone plaza
+    r(ctx, 0, 388, w, h - 388, '#3f383d');
+    r(ctx, 0, 388, w, 8, '#5c535a');
+    for (let px = 0; px < w; px += 48) {
+      r(ctx, px, 404, 42, 18, '#50474d');
+      r(ctx, px + 20, 426, 42, 18, '#4b4248');
+    }
+
+    // Neoclassical Courthouse Building
+    const bx = 210, by = 148, bw = 540, bh = 240;
+    // Triangular pediment roof
+    ctx.fillStyle = '#c8beab';
+    ctx.beginPath();
+    ctx.moveTo(bx - 32, by + 24);
+    ctx.lineTo(bx + bw / 2, by - 58);
+    ctx.lineTo(bx + bw + 32, by + 24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#6e6456';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Small golden scales/crest in pediment
+    r(ctx, bx + bw / 2 - 22, by - 16, 44, 24, '#2d161b');
+    r(ctx, bx + bw / 2 - 14, by - 12, 28, 16, '#f6c453');
+
+    // Main stone facade
+    r(ctx, bx, by + 24, bw, bh - 24, '#ded5c3');
+    // Sign banner
+    outlinedBox(ctx, bx + 52, by + 28, 436, 30, '#2d161b', '#f6c453');
+    ctx.fillStyle = '#f6c453';
+    ctx.font = `10px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('LANDESGERICHT OBERKIRCHEN', bx + bw / 2, by + 48);
+
+    // Tall stone columns
+    const cols = [bx + 20, bx + 110, bx + 390, bx + 480];
+    for (const cx of cols) {
+      r(ctx, cx, by + 64, 38, 152, '#f0e9d8');
+      r(ctx, cx + 6, by + 64, 6, 152, '#d1c7b4');
+      r(ctx, cx + 22, by + 64, 6, 152, '#d1c7b4');
+      r(ctx, cx - 4, by + 62, 46, 10, '#c2b7a3');
+      r(ctx, cx - 4, by + 208, 46, 10, '#c2b7a3');
+    }
+
+    // Austrian flag pole (left)
+    r(ctx, 130, 128, 6, 260, '#cbd5e1');
+    const wave = Math.sin(t * 4) * 3;
+    r(ctx, 136, 134 + wave, 62, 12, '#c92a2a');
+    r(ctx, 136, 146 + wave, 62, 12, '#f8f9fa');
+    r(ctx, 136, 158 + wave, 62, 12, '#c92a2a');
+
+    // Stone steps
+    r(ctx, 185, 368, 590, 12, '#bdb29f');
+    r(ctx, 170, 380, 620, 14, '#a69a87');
+
+    // Oak Double Doors (opening when walking inside)
+    const dx = 426, dy = 248, dw = 108, dh = 120;
+    r(ctx, dx - 6, dy - 6, dw + 12, dh + 6, '#361a12');
+    if (walkProgress > 0.12) {
+      r(ctx, dx, dy, dw, dh, '#e6b85c');
+      const openW = Math.max(4, (1 - Math.min(1, walkProgress * 1.45)) * (dw / 2));
+      r(ctx, dx, dy, openW, dh, '#5c2d19');
+      r(ctx, dx + dw - openW, dy, openW, dh, '#5c2d19');
+    } else {
+      r(ctx, dx, dy, dw, dh, '#5c2d19');
+      r(ctx, dx + dw / 2 - 2, dy, 4, dh, '#2b1209');
+      r(ctx, dx + 40, dy + 60, 7, 10, '#f6c453');
+      r(ctx, dx + 61, dy + 60, 7, 10, '#f6c453');
+    }
+
+    // Defendant seen from behind walking into the courthouse!
+    const py = 434 + (322 - 434) * walkProgress;
+    const ps = 0.92 - walkProgress * 0.34;
+    const walkBob = walkProgress > 0 ? Math.abs(Math.sin(t * 20)) * 7 : 0;
+    drawDefendant(ctx, 480, py - walkBob, { turned: false, rageRatio: 0.15 }, t, ps);
+
+    // Top announcement banner
+    outlinedBox(ctx, 130, 18, 700, 78, 'rgba(26, 12, 18, 0.94)', '#f6c453');
+    ctx.fillStyle = '#f6c453';
+    ctx.font = `15px ${FONT}`;
+    ctx.fillText('HAUPTVERHANDLUNG  —  SAAL 4', w / 2, 48);
+    ctx.fillStyle = '#fff4d9';
+    ctx.font = `8.5px ${FONT}`;
+    ctx.fillText('Angeklagter: Herbert (ohne Anwalt)', w / 2, 71);
+    ctx.fillStyle = '#ff8787';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText('Anklage: Schnitzeldiebstahl (§ 7 Schnitzelgesetz)', w / 2, 87);
+
+    if (walkProgress <= 0 && Math.sin(t * 6) > -0.35) {
+      outlinedBox(ctx, 220, 486, 520, 38, 'rgba(24, 12, 18, 0.94)', '#d29eff');
+      ctx.fillStyle = '#d29eff';
+      ctx.font = `10.5px ${FONT}`;
+      ctx.fillText('[LEERTASTE / KLICK: SAAL BETRETEN]', w / 2, 511);
+    }
+  }
+
+  // Speech bubble with typewriter text
+  function drawSpeechBubble(ctx, bubble) {
+    if (!bubble || !bubble.text) return;
+    ctx.save();
+    ctx.font = `8.5px ${FONT}`;
+    const maxW = 300;
+    const shown = bubble.text.slice(0, Math.floor(bubble.charsShown));
+    const fullLines = wrapText(ctx, bubble.text, maxW);
+    const boxW = Math.min(maxW + 24, Math.max(170, Math.max(...fullLines.map(l => ctx.measureText(l).width)) + 26));
+    const boxH = fullLines.length * 13 + 26;
+
+    let bx = bubble.x - boxW / 2;
+    let by = bubble.y - boxH - 12;
+    if (bx < 12) bx = 12;
+    if (bx + boxW > 948) bx = 948 - boxW;
+    if (by < 74) by = 74;
+
+    const border = bubble.speaker === 'judge'
+      ? '#d29eff'
+      : bubble.speaker === 'prosecutor'
+        ? '#ff6b6b'
+        : '#f6c453';
+    const bg = bubble.speaker === 'judge'
+      ? '#251436'
+      : bubble.speaker === 'prosecutor'
+        ? '#361318'
+        : '#2b1e12';
+
+    outlinedBox(ctx, bx, by, boxW, boxH, bg, border);
+    const tailX = Math.max(bx + 18, Math.min(bx + boxW - 18, bubble.x));
+    r(ctx, tailX - 5, by + boxH - 3, 10, 8, bg);
+    r(ctx, tailX - 5, by + boxH + 3, 10, 3, border);
+
+    ctx.fillStyle = border;
+    ctx.font = `7.5px ${FONT}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(bubble.speakerName || '', bx + 11, by + 14);
+
+    ctx.fillStyle = '#fff8eb';
+    ctx.font = `8.5px ${FONT}`;
+    const shownLines = wrapText(ctx, shown, maxW);
+    for (let i = 0; i < shownLines.length; i++) {
+      ctx.fillText(shownLines[i], bx + 11, by + 29 + i * 13);
+    }
+    ctx.restore();
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  // Top HUD
+  function drawHud(ctx, state) {
+    outlinedBox(ctx, 8, 6, 944, 62, 'rgba(22, 10, 16, 0.95)', '#b07a4f', '#f6c453');
+
+    // Left: Wut / Blutdruck (triggers auto-freakout + Ordnungsgeld at 100%!)
+    const ragePct = Math.max(0, Math.min(100, state.rage)) / 100;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = state.rage >= 80 ? '#ff6b6b' : '#ffa94d';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText(`WUT / BLUTDRUCK: ${Math.round(state.rage)}%`, 22, 23);
+    outlinedBox(ctx, 20, 28, 250, 18, '#1a0c10', state.rage >= 80 ? '#ff4d4d' : '#ffa94d');
+    r(ctx, 23, 31, 244 * ragePct, 12, state.rage >= 80 ? '#e03131' : '#f76707');
+    ctx.fillStyle = '#d6bdc2';
+    ctx.font = `6.5px ${FONT}`;
+    ctx.fillText(`FREISPRUCH-CHANCE: ${state.acquittalChance}% (AUSSICHTSLOS)`, 22, 58);
+
+    // Center: 5-minute countdown & Phase
+    ctx.textAlign = 'center';
+    ctx.fillStyle = state.timeLeft <= 30 ? '#ff6b6b' : '#f6c453';
+    ctx.font = `14px ${FONT}`;
+    ctx.fillText(formatTime(state.timeLeft), 480, 28);
+    ctx.fillStyle = '#fff4d9';
+    ctx.font = `7px ${FONT}`;
+    ctx.fillText(`PHASE ${state.phase.num}/5: ${state.phase.title}`, 480, 44);
+    ctx.fillStyle = '#d29eff';
+    ctx.font = `6.5px ${FONT}`;
+    ctx.fillText('VERTEIDIGUNG: OHNE ANWALT', 480, 58);
+
+    // Right: Ordnungsgeld
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#d29eff';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText('ORDNUNGSGELD:', 938, 23);
+    ctx.fillStyle = state.fines > 0 ? '#ff8787' : '#fff4d9';
+    ctx.font = `14px ${FONT}`;
+    ctx.fillText(`€ ${state.fines}`, 938, 44);
+    ctx.fillStyle = '#d6bdc2';
+    ctx.font = `6.5px ${FONT}`;
+    ctx.fillText(`AUSRASTER: ${state.freakouts}  •  ABGEWEHRT: ${state.blocked}`, 938, 58);
+  }
+
+  // Bottom 5-button action bar
+  function drawActionBar(ctx, actions, rects, state, t) {
+    r(ctx, 0, 412, 960, 128, '#1b0d12');
+    r(ctx, 0, 412, 960, 4, '#b07a4f');
+
+    for (let i = 0; i < actions.length; i++) {
+      const a = actions[i];
+      const box = rects[i];
+      const info = state.getActionState(a);
+      const isHighlight = info.highlight;
+      const ready = info.ready;
+
+      const bg = isHighlight
+        ? (Math.sin(t * 16) > 0 ? '#2b8a3e' : '#37b24d')
+        : ready
+          ? '#2f1a20'
+          : '#1c1114';
+      const border = isHighlight ? '#fff' : (ready ? a.color : '#52363d');
+
+      outlinedBox(ctx, box.x, box.y, box.w, box.h, bg, border, ready ? 'rgba(255,255,255,0.2)' : null);
+
+      if (info.progress < 1) {
+        ctx.fillStyle = 'rgba(0,0,0,0.52)';
+        r(ctx, box.x + 3, box.y + 3, box.w - 6, (box.h - 6) * (1 - info.progress));
+      }
+
+      r(ctx, box.x + 6, box.y + 6, 20, 18, '#12080b');
+      ctx.fillStyle = '#f6c453';
+      ctx.font = `9px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(a.key, box.x + 16, box.y + 19);
+
+      ctx.save();
+      ctx.globalAlpha = ready || isHighlight ? 1 : 0.45;
+      drawIcon(ctx, a.icon, box.x + box.w / 2, box.y + 40, t);
+      ctx.restore();
+
+      ctx.fillStyle = ready || isHighlight ? '#fff8eb' : '#967c82';
+      ctx.font = `8px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(a.label, box.x + box.w / 2, box.y + 73);
+
+      ctx.fillStyle = isHighlight ? '#fff' : (ready ? '#ffd166' : '#a88c92');
+      ctx.font = `6.5px ${FONT}`;
+      ctx.fillText(info.subText || a.sub, box.x + box.w / 2, box.y + 90);
+    }
+  }
+
+  // Final verdict overlay
+  function drawVerdictOverlay(ctx, w, h, stats, sentence, nextRect, menuRect, t) {
+    ctx.fillStyle = 'rgba(12, 6, 10, 0.82)';
+    ctx.fillRect(0, 0, w, h);
+
+    outlinedBox(ctx, 118, 56, 724, 424, '#241219', '#ff6b6b', '#f6c453');
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = '#ff5252';
+    ctx.font = `24px ${FONT}`;
+    ctx.fillText('VERURTEILT!', w / 2, 104);
+
+    ctx.fillStyle = '#fff4d9';
+    ctx.font = `9px ${FONT}`;
+    ctx.fillText('IM NAMEN DES SCHNITZELS  •  LANDESGERICHT OBERKIRCHEN', w / 2, 130);
+
+    // Bonked defendant cameo + purple-robed judge cameo
+    drawJudge(ctx, 390, 206, { talking: 1, gavel: 0, angry: 1 }, t, 0.56);
+    drawDefendant(ctx, 568, 208, { turned: true, bonked: true, rageRatio: 0 }, t, 0.56);
+
+    outlinedBox(ctx, 152, 270, 656, 104, '#160b10', '#d9a441');
+    ctx.fillStyle = '#f6c453';
+    ctx.font = `8.5px ${FONT}`;
+    ctx.fillText('ANGEKLAGTER: HERBERT (SCHULDIG)', w / 2, 294);
+    ctx.fillStyle = '#ffe599';
+    ctx.font = `7.5px ${FONT}`;
+    const sLines = wrapText(ctx, `STRAFE: ${sentence}`, 620);
+    for (let i = 0; i < sLines.length; i++) {
+      ctx.fillText(sLines[i], w / 2, 316 + i * 14);
+    }
+
+    ctx.fillStyle = '#ff8787';
+    ctx.font = `8px ${FONT}`;
+    ctx.fillText(
+      `ORDNUNGSGELD: € ${stats.fines}  •  AUSRASTER: ${stats.freakouts}`,
+      w / 2,
+      348
+    );
+    ctx.fillStyle = '#d6bdc2';
+    ctx.font = `7px ${FONT}`;
+    ctx.fillText(
+      `Akten kassiert: ${stats.hits}  •  Abgewehrt: ${stats.blocked}  •  Ausreden abgelehnt: ${stats.excuses}/${stats.excuses} (100%)`,
+      w / 2,
+      364
+    );
+
+    outlinedBox(ctx, nextRect.x, nextRect.y, nextRect.w, nextRect.h, '#8f1d27', '#fff');
+    ctx.fillStyle = '#fff';
+    ctx.font = `9.5px ${FONT}`;
+    ctx.fillText('BERUFUNG (NOCHMAL VERLIEREN) [ENTER]', nextRect.x + nextRect.w / 2, nextRect.y + 25);
+
+    outlinedBox(ctx, menuRect.x, menuRect.y, menuRect.w, menuRect.h, '#3d2126', '#b07a4f');
+    ctx.fillStyle = '#ffe599';
+    ctx.font = `8.5px ${FONT}`;
+    ctx.fillText('HAUPTMENÜ [ESC]', menuRect.x + menuRect.w / 2, menuRect.y + 21);
+  }
+
+  window.CourtSprites = {
+    drawDefendant,
+    drawJudge,
+    drawProsecutor,
+    drawProjectile,
+    drawGiantHammer,
+    drawCourtroomInterior,
+    drawCourtroomBenches,
+    drawDefendantDesk,
+    drawTitleScreen,
+    drawCourthouseExterior,
+    drawSpeechBubble,
+    drawHud,
+    drawActionBar,
+    drawVerdictOverlay,
+    outlinedBox,
+    FONT
+  };
+})();
+  </script>
+
+  <!-- ===================== GAME LOGIC ===================== -->
+  <script>
+(function () {
+  const C = window.COURT_CONTENT;
+  const S = window.CourtSprites;
+  const A = window.RetroAudio;
+
+  const LOGICAL_W = 960;
+  const LOGICAL_H = 540;
+
+  class CourtGame {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.ctx.imageSmoothingEnabled = false;
+
+      this.time = 0;
+      this.lastFrame = 0;
+      this.screenState = 'TITLE'; // TITLE | COURT_INTRO | TRIAL | VERDICT_CUTSCENE | VERDICT_SUMMARY
+      this.hoveredStart = false;
+      this.walkProgress = 0;
+      this.walkingIn = false;
+
+      // Hitboxes
+      this.titleStartRect = { x: 240, y: 428, w: 480, h: 56 };
+      this.actionRects = [];
+      for (let i = 0; i < 5; i++) {
+        this.actionRects.push({
+          x: 16 + i * 188,
+          y: 424,
+          w: 176,
+          h: 104
+        });
+      }
+      this.verdictRects = {
+        next: { x: 255, y: 388, w: 450, h: 40 },
+        menu: { x: 365, y: 436, w: 230, h: 32 }
+      };
+
+      // Input state
+      this.keys = { left: false, right: false };
+      this.pointerMoveDir = 0;
+
+      // Trial state
+      this.timeLeft = C.TRIAL_DURATION;
+      this.lastPhaseNum = 1;
+      this.rage = 18;
+      this.fines = 0;
+      this.freakouts = 0;
+      this.hits = 0;
+      this.blocked = 0;
+      this.excuses = 0;
+      this.acquittalChance = 8;
+      this.sentence = '';
+
+      // Defendant position & timers
+      this.defX = 560;
+      this.defY = 278;
+      this.turnTimer = 0;
+      this.nextAutoTurn = 5.5;
+      this.blockTimer = 0;
+      this.cooldowns = {};
+
+      // Animations
+      this.defAnim = { turned: false, talking: 0, freakout: 0, slam: 0, block: 0, flash: 0, bonked: false, rageRatio: 0 };
+      this.judgeAnim = { talking: 0, gavel: 0, angry: 0, giantHammer: false };
+      this.prosAnim = { talking: 0, throwing: 0, shout: 0 };
+
+      // Projectiles & FX
+      this.projectiles = [];
+      this.throwTimer = 5.5;
+      this.accusationTimer = 3.8;
+      this.judgeTimer = 6.5;
+      this.pendingSlamFine = 0;
+      this.pendingSlamTimer = 0;
+
+      // Verdict cutscene
+      this.cutsceneTime = 0;
+      this.cutsceneBonked = false;
+      this.cutsceneStage = 0;
+      this.flashScreen = 0;
+
+      this.bubble = null;
+      this.particles = [];
+      this.floats = [];
+      this.shakeTime = 0;
+      this.shakeMag = 0;
+
+      this.mobileControlsEl = document.getElementById('mobileControls');
+      this.mobileSig = '';
+
+      this.bindUiButtons();
+      this.bindEvents();
+      this.syncMobileControls();
+      this.startLoop();
+    }
+
+    bindUiButtons() {
+      const btnSound = document.getElementById('btnSound');
+      const btnMusic = document.getElementById('btnMusic');
+      const btnCrt = document.getElementById('btnCrt');
+      const btnMenu = document.getElementById('btnMenu');
+      const screenContainer = document.getElementById('screenContainer');
+
+      btnSound.addEventListener('click', () => {
+        A.unlock();
+        const next = !A.sfxEnabled;
+        A.setSfxEnabled(next);
+        btnSound.textContent = `TON: ${next ? 'AN' : 'AUS'}`;
+        btnSound.classList.toggle('is-off', !next);
+        if (next) A.playSfx('click');
+      });
+
+      btnMusic.addEventListener('click', () => {
+        A.unlock();
+        const next = !A.musicEnabled;
+        A.setMusicEnabled(next);
+        btnMusic.textContent = `MUSIK: ${next ? 'AN' : 'AUS'}`;
+        btnMusic.classList.toggle('is-off', !next);
+        A.playSfx('click');
+      });
+
+      btnCrt.addEventListener('click', () => {
+        A.unlock();
+        const on = screenContainer.classList.toggle('crt-on');
+        btnCrt.textContent = `CRT: ${on ? 'AN' : 'AUS'}`;
+        btnCrt.classList.toggle('is-off', !on);
+        A.playSfx('click');
+      });
+
+      btnMenu.addEventListener('click', () => {
+        A.unlock();
+        A.playSfx('click');
+        this.screenState = 'TITLE';
+        this.bubble = null;
+        this.projectiles = [];
+      });
+    }
+
+    bindEvents() {
+      const toLogical = (ev) => {
+        const rect = this.canvas.getBoundingClientRect();
+        return {
+          x: ((ev.clientX - rect.left) / rect.width) * LOGICAL_W,
+          y: ((ev.clientY - rect.top) / rect.height) * LOGICAL_H
+        };
+      };
+
+      this.canvas.addEventListener('mousemove', (ev) => {
+        const p = toLogical(ev);
+        if (this.screenState === 'TITLE') {
+          this.hoveredStart = this.inRect(p, this.titleStartRect);
+        }
+      });
+
+      this.canvas.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        A.unlock();
+        const p = toLogical(ev);
+        this.handleClick(p);
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        A.unlock();
+        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(ev.code)) {
+          ev.preventDefault();
+        }
+        if (ev.code === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') this.keys.left = true;
+        if (ev.code === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') this.keys.right = true;
+        if (!ev.repeat) this.handleKey(ev.key, ev.code);
+      });
+
+      window.addEventListener('keyup', (ev) => {
+        if (ev.code === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') this.keys.left = false;
+        if (ev.code === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') this.keys.right = false;
+      });
+    }
+
+    inRect(p, r) {
+      return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+    }
+
+    handleClick(p) {
+      if (this.screenState === 'TITLE') {
+        if (this.inRect(p, this.titleStartRect) || p.y > 140) {
+          this.enterCourthouseIntro();
+        }
+        return;
+      }
+
+      if (this.screenState === 'COURT_INTRO') {
+        this.beginWalkIn();
+        return;
+      }
+
+      if (this.screenState === 'TRIAL') {
+        // Bottom action bar clicks
+        for (let i = 0; i < this.actionRects.length; i++) {
+          if (this.inRect(p, this.actionRects[i])) {
+            this.triggerActionIndex(i);
+            return;
+          }
+        }
+        // Clicking an incoming projectile triggers block attempt
+        for (const proj of this.projectiles) {
+          const dx = p.x - proj.x;
+          const dy = p.y - proj.y;
+          if (dx * dx + dy * dy < 64 * 64) {
+            this.triggerActionIndex(3);
+            return;
+          }
+        }
+        // Otherwise tap left/right side of arena to shift defendant
+        if (p.y < 410) {
+          if (p.x < this.defX - 35) this.defX = Math.max(410, this.defX - 48);
+          else if (p.x > this.defX + 35) this.defX = Math.min(760, this.defX + 48);
+          else this.triggerActionIndex(3);
+        }
+        return;
+      }
+
+      if (this.screenState === 'VERDICT_SUMMARY') {
+        if (this.inRect(p, this.verdictRects.next)) {
+          this.enterCourthouseIntro();
+        } else if (this.inRect(p, this.verdictRects.menu)) {
+          A.playSfx('click');
+          this.screenState = 'TITLE';
+        }
+      }
+    }
+
+    handleKey(key, code) {
+      if (key === 'Escape') {
+        A.playSfx('click');
+        this.screenState = 'TITLE';
+        return;
+      }
+
+      if (this.screenState === 'TITLE') {
+        if (key === 'Enter' || code === 'Space') this.enterCourthouseIntro();
+        return;
+      }
+
+      if (this.screenState === 'COURT_INTRO') {
+        if (key === 'Enter' || code === 'Space') this.beginWalkIn();
+        return;
+      }
+
+      if (this.screenState === 'TRIAL') {
+        if (['1', '2', '3', '4', '5'].includes(key)) {
+          this.triggerActionIndex(parseInt(key, 10) - 1);
+        } else if (code === 'Space') {
+          this.triggerActionIndex(3); // Space = Abwehren
+        }
+        return;
+      }
+
+      if (this.screenState === 'VERDICT_SUMMARY') {
+        if (key === 'Enter' || code === 'Space') this.enterCourthouseIntro();
+      }
+    }
+
+    syncMobileControls() {
+      const el = this.mobileControlsEl;
+      if (!el) return;
+
+      let buttons = [];
+      if (this.screenState === 'TITLE') {
+        buttons = [
+          { label: 'VERHANDLUNG STARTEN', sub: 'Ohne Anwalt • 5 Min.', full: true, action: () => this.enterCourthouseIntro() }
+        ];
+      } else if (this.screenState === 'COURT_INTRO') {
+        buttons = [
+          { label: 'GERICHTSSAAL BETRETEN', sub: 'Saal 4 • Landesgericht', full: true, action: () => this.beginWalkIn() }
+        ];
+      } else if (this.screenState === 'TRIAL') {
+        buttons = [
+          { label: '← LINKS', sub: 'Ausweichen', full: false, action: () => { this.defX = Math.max(410, this.defX - 58); } },
+          { label: 'RECHTS →', sub: 'Ausweichen', full: false, action: () => { this.defX = Math.min(760, this.defX + 58); } }
+        ];
+        C.ACTIONS.forEach((a, idx) => {
+          const st = this.getActionState(a);
+          buttons.push({
+            label: `${a.key}. ${a.label}`,
+            sub: st.subText || a.sub,
+            full: idx === 4,
+            danger: idx === 4,
+            highlight: st.highlight,
+            disabled: !st.ready && !st.highlight,
+            action: () => this.triggerActionIndex(idx)
+          });
+        });
+      } else if (this.screenState === 'VERDICT_SUMMARY') {
+        buttons = [
+          { label: 'BERUFUNG (NOCHMAL VERLIEREN)', sub: '', full: true, danger: true, action: () => this.enterCourthouseIntro() },
+          { label: 'HAUPTMENÜ', sub: '', full: true, action: () => { A.playSfx('click'); this.screenState = 'TITLE'; } }
+        ];
+      }
+
+      const sig = buttons.map(b => `${b.label}|${b.sub}|${!!b.highlight}|${!!b.disabled}|${!!b.danger}`).join(';;');
+      if (sig === this.mobileSig) return;
+      this.mobileSig = sig;
+
+      el.classList.toggle('is-active', buttons.length > 0);
+      el.innerHTML = '';
+      for (const b of buttons) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-btn'
+          + (b.full ? ' is-full' : '')
+          + (b.danger ? ' is-danger' : '')
+          + (b.highlight ? ' is-highlight' : '')
+          + (b.disabled ? ' is-disabled' : '');
+        btn.textContent = b.label;
+        if (b.sub) {
+          const sm = document.createElement('small');
+          sm.textContent = b.sub;
+          btn.appendChild(sm);
+        }
+        btn.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault();
+          A.unlock();
+          b.action();
+        });
+        el.appendChild(btn);
+      }
+    }
+
+    enterCourthouseIntro() {
+      A.playSfx('click');
+      this.screenState = 'COURT_INTRO';
+      this.walkProgress = 0;
+      this.walkingIn = false;
+      this.bubble = null;
+      this.projectiles = [];
+      this.particles = [];
+      this.floats = [];
+    }
+
+    beginWalkIn() {
+      if (this.walkingIn) return;
+      this.walkingIn = true;
+      A.playSfx('door');
+    }
+
+    startTrial() {
+      this.screenState = 'TRIAL';
+      this.timeLeft = C.TRIAL_DURATION;
+      this.lastPhaseNum = 1;
+      this.rage = 18;
+      this.fines = 0;
+      this.freakouts = 0;
+      this.hits = 0;
+      this.blocked = 0;
+      this.excuses = 0;
+      this.acquittalChance = 8;
+      this.sentence = C.pick(C.QUOTES.verdictSentences);
+
+      this.defX = 560;
+      this.turnTimer = 0;
+      this.nextAutoTurn = 5.0;
+      this.blockTimer = 0;
+      this.cooldowns = {};
+      this.defAnim = { turned: false, talking: 0, freakout: 0, slam: 0, block: 0, flash: 0, bonked: false, rageRatio: 0.18 };
+      this.judgeAnim = { talking: 0, gavel: 0, angry: 0, giantHammer: false };
+      this.prosAnim = { talking: 0, throwing: 0, shout: 0 };
+
+      this.projectiles = [];
+      this.throwTimer = 5.5;
+      this.accusationTimer = 3.8;
+      this.judgeTimer = 6.5;
+      this.pendingSlamFine = 0;
+      this.pendingSlamTimer = 0;
+      this.flashScreen = 0;
+
+      this.say('defendant', 'Herbert', this.defX, 185, C.pick(C.QUOTES.defendantIntro), false);
+    }
+
+    say(speaker, speakerName, x, y, text, angry) {
+      this.bubble = {
+        speaker,
+        speakerName,
+        x,
+        y,
+        text,
+        charsShown: 0,
+        holdTimer: 2.35,
+        blipAccum: 0,
+        angry: !!angry
+      };
+      const dur = text.length * 0.032 + 0.6;
+      if (speaker === 'prosecutor') {
+        this.prosAnim.talking = Math.max(this.prosAnim.talking, dur);
+        this.prosAnim.shout = Math.max(this.prosAnim.shout, dur);
+      } else if (speaker === 'judge') {
+        this.judgeAnim.talking = Math.max(this.judgeAnim.talking, dur);
+      } else {
+        this.defAnim.talking = Math.max(this.defAnim.talking, dur);
+      }
+    }
+
+    addShake(mag, duration) {
+      this.shakeMag = Math.max(this.shakeMag, mag);
+      this.shakeTime = Math.max(this.shakeTime, duration);
+    }
+
+    addFloat(x, y, text, color) {
+      this.floats.push({ x, y, text, color, life: 1.4, vy: -42 });
+    }
+
+    spawnParticles(kind, x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * Math.random() - 0.1;
+        const speed = 70 + Math.random() * 190;
+        this.particles.push({
+          kind,
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 280,
+          vy: Math.sin(angle) * speed - 40,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 11,
+          life: 0.7 + Math.random() * 0.7,
+          color: kind === 'spark' ? '#7de894' : kind === 'star' ? '#ffe44d' : kind === 'red' ? '#ff6b6b' : '#fff8e1'
+        });
+      }
+    }
+
+    getActionState(action) {
+      const cd = this.cooldowns[action.id] || 0;
+      const locked = this.defAnim.freakout > 0 || this.defAnim.slam > 0.4;
+      if (action.id === 'block') {
+        const active = this.blockTimer > 0;
+        const incomingNear = this.projectiles.some(p => p.t > 0.55);
+        return {
+          ready: cd <= 0 && !locked,
+          highlight: active || (incomingNear && cd <= 0),
+          progress: cd > 0 ? 1 - cd / action.cooldown : 1,
+          subText: active ? 'BLOCKT!' : (cd > 0 ? `${cd.toFixed(1)}s` : action.sub)
+        };
+      }
+      if (action.id === 'freakout') {
+        return {
+          ready: cd <= 0 && !locked,
+          highlight: this.rage >= 85 && cd <= 0,
+          progress: cd > 0 ? 1 - cd / action.cooldown : 1,
+          subText: locked ? 'AUSRASTER!' : (cd > 0 ? `${cd.toFixed(1)}s` : action.sub)
+        };
+      }
+      return {
+        ready: cd <= 0 && !locked,
+        highlight: false,
+        progress: cd > 0 ? 1 - cd / action.cooldown : 1,
+        subText: cd > 0 ? `${cd.toFixed(1)}s` : action.sub
+      };
+    }
+
+    triggerActionIndex(idx) {
+      const action = C.ACTIONS[idx];
+      if (!action) return;
+      const st = this.getActionState(action);
+      if (!st.ready) return;
+
+      this.cooldowns[action.id] = action.cooldown;
+
+      switch (action.id) {
+        case 'excuse': {
+          this.excuses++;
+          this.acquittalChance = Math.max(0, this.acquittalChance - 1);
+          this.rage = Math.min(100, this.rage + 12);
+          this.turnDefendant(2.0);
+          this.say('defendant', 'Herbert', this.defX, 185, C.pick(C.QUOTES.defendantExcuses), false);
+          this.addFloat(this.defX, 170, 'ABGELEHNT!', '#ff6b6b');
+          A.playSfx('dismiss');
+          window.setTimeout(() => {
+            if (this.screenState !== 'TRIAL') return;
+            const byJudge = Math.random() < 0.55;
+            if (byJudge) {
+              this.judgeAnim.angry = 1.6;
+              this.say('judge', 'Herr Richter', 480, 148, C.pick(C.QUOTES.judgeDismiss), false);
+            } else {
+              this.say('prosecutor', 'Staatsanwalt', 165, 198, C.pick(C.QUOTES.prosecutorDismiss), true);
+            }
+            this.addShake(4, 0.16);
+          }, 950);
+          break;
+        }
+        case 'titles': {
+          this.excuses++;
+          this.acquittalChance = Math.max(0, this.acquittalChance - 1);
+          this.rage = Math.min(100, this.rage + 15);
+          this.turnDefendant(2.2);
+          this.say('defendant', 'Herbert', this.defX, 185, C.pick(C.QUOTES.defendantTitles), true);
+          this.addFloat(this.defX, 170, 'DACKEL HAT ALIBI!', '#ffd166');
+          A.playSfx('dismiss');
+          window.setTimeout(() => {
+            if (this.screenState !== 'TRIAL') return;
+            if (Math.random() < 0.45) {
+              this.judgeAnim.angry = 1.8;
+              this.say('judge', 'Herr Richter', 480, 148, 'Hier wird kein Dackel verhandelt, sondern § 7 Schnitzelgesetz!', false);
+            } else {
+              this.say('prosecutor', 'Staatsanwalt', 165, 198, C.pick(C.QUOTES.prosecutorTitleMock), true);
+            }
+          }, 950);
+          break;
+        }
+        case 'paragraphs': {
+          this.excuses++;
+          this.acquittalChance = Math.max(0, this.acquittalChance - 1);
+          this.rage = Math.min(100, this.rage + 16);
+          this.turnDefendant(2.0);
+          this.say('defendant', 'Herbert', this.defX, 185, C.pick(C.QUOTES.defendantParagraphs), false);
+          this.addFloat(this.defX, 170, 'EIGENTOR! +ZETTEL', '#ff8787');
+          A.playSfx('dismiss');
+          window.setTimeout(() => {
+            if (this.screenState !== 'TRIAL') return;
+            this.judgeAnim.angry = 1.8;
+            this.say('judge', 'Herr Richter', 480, 148, C.pick(C.QUOTES.judgeDismiss), false);
+          }, 850);
+          // Backfire: Prosecutor immediately hurls a Zettel!
+          this.spawnProjectile('zettel', 0);
+          break;
+        }
+        case 'block': {
+          // Deliberately brief 0.28s deflect window so files remain hard to deflect!
+          this.blockTimer = 0.28;
+          this.defAnim.block = 0.28;
+          A.playSfx('click');
+          break;
+        }
+        case 'freakout': {
+          this.triggerFreakout();
+          break;
+        }
+      }
+    }
+
+    turnDefendant(duration) {
+      this.turnTimer = Math.max(this.turnTimer, duration);
+      this.defAnim.turned = true;
+    }
+
+    triggerFreakout() {
+      if (this.defAnim.freakout > 0) return;
+      this.freakouts++;
+      this.rage = 24;
+      this.defAnim.freakout = 0.65;
+      this.turnDefendant(2.5);
+      this.say('defendant', 'Herbert', this.defX, 175, C.pick(C.QUOTES.defendantFreakout), true);
+      A.playSfx('shout');
+
+      // Escalating Ordnungsgeld!
+      const fineSchedule = [200, 300, 450, 600, 800, 1000, 1250, 1500];
+      const fine = fineSchedule[Math.min(this.freakouts - 1, fineSchedule.length - 1)]
+        + Math.max(0, this.freakouts - fineSchedule.length) * 300;
+      this.pendingSlamFine = fine;
+      this.pendingSlamTimer = 0.62;
+    }
+
+    executeBoxSlam(fine) {
+      this.defAnim.freakout = 0;
+      this.defAnim.slam = 1.05;
+      this.addShake(15, 0.55);
+      A.playSfx('boxSlam');
+      this.spawnParticles('paper', this.defX, 345, 24);
+      this.addFloat(this.defX, 200, 'JAUSENBOX-SLAM!!', '#ffd166');
+
+      // Knock away nearby projectiles in flight
+      let cleared = 0;
+      this.projectiles = this.projectiles.filter(p => {
+        if (p.t > 0.35) {
+          cleared++;
+          this.spawnParticles('paper', p.x, p.y, 4);
+          return false;
+        }
+        return true;
+      });
+      if (cleared > 0) {
+        this.addFloat(this.defX, 232, `${cleared} AKTEN WEGGESCHLAGEN!`, '#7de894');
+      }
+
+      // Judge IMMEDIATELY bangs gavel and issues Ordnungsgeld!
+      window.setTimeout(() => {
+        if (this.screenState !== 'TRIAL') return;
+        this.fines += fine;
+        this.judgeAnim.gavel = 1.5;
+        this.judgeAnim.angry = 2.6;
+        A.playSfx('gavel');
+        this.addShake(10, 0.32);
+        this.addFloat(480, 130, `ORDNUNGSGELD +€ ${fine}!`, '#d29eff');
+        const msg = C.pick(C.QUOTES.judgeOrdnungsgeld).replace('{FINE}', String(fine));
+        this.say('judge', 'Herr Richter', 480, 148, msg, false);
+      }, 420);
+    }
+
+    spawnProjectile(forcedKind, delayOffset) {
+      const phase = C.getPhase(this.timeLeft);
+      let kind = forcedKind;
+      if (!kind) {
+        const roll = Math.random();
+        if (phase.num === 1) kind = roll < 0.65 ? 'zettel' : 'mappe';
+        else if (phase.num <= 3) kind = roll < 0.48 ? 'zettel' : (roll < 0.84 ? 'mappe' : 'akte');
+        else kind = roll < 0.38 ? 'zettel' : (roll < 0.72 ? 'mappe' : 'akte');
+      }
+
+      const startX = 205;
+      const startY = 235;
+      // Aim toward defendant with slight random spread so dodging helps
+      const spread = (Math.random() - 0.5) * (kind === 'zettel' ? 140 : 105);
+      const targetX = Math.max(390, Math.min(770, this.defX + spread));
+      const targetY = 300;
+      const baseSpeed = kind === 'zettel' ? 0.64 : (kind === 'mappe' ? 0.56 : 0.46);
+      const speed = baseSpeed * phase.speedMult;
+
+      this.projectiles.push({
+        kind,
+        startX,
+        startY,
+        targetX,
+        targetY,
+        x: startX,
+        y: startY,
+        t: -(delayOffset || 0),
+        speed,
+        arcHeight: kind === 'akte' ? 130 : (kind === 'mappe' ? 95 : 65),
+        wobbleAmp: kind === 'zettel' ? 38 : (kind === 'mappe' ? 16 : 6),
+        wobblePhase: Math.random() * Math.PI * 2,
+        rot: 0,
+        spin: (Math.random() > 0.5 ? 1 : -1) * (kind === 'zettel' ? 9 : (kind === 'mappe' ? 6 : 4)),
+        scale: 0.55,
+        damage: kind === 'zettel' ? 10 : (kind === 'mappe' ? 16 : 22)
+      });
+
+      this.prosAnim.throwing = 0.42;
+      A.playSfx('throw');
+    }
+
+    startVerdictCutscene() {
+      this.screenState = 'VERDICT_CUTSCENE';
+      this.timeLeft = 0;
+      this.projectiles = [];
+      this.cutsceneTime = 0;
+      this.cutsceneStage = 0;
+      this.cutsceneBonked = false;
+      this.defAnim.freakout = 0;
+      this.defAnim.slam = 0;
+      this.defAnim.block = 0;
+      this.defAnim.turned = true;
+      this.defX = 480;
+      this.judgeAnim.giantHammer = false;
+      this.say('prosecutor', 'Staatsanwalt', 175, 196, 'HOHES GERICHT! Der Angeklagte ist schuldig in allen Punkten!', true);
+      A.playSfx('verdict');
+    }
+
+    updateVerdictCutscene(dt) {
+      this.cutsceneTime += dt;
+
+      if (this.cutsceneTime >= 1.6 && this.cutsceneStage === 0) {
+        this.cutsceneStage = 1;
+        this.judgeAnim.angry = 5;
+        this.say('judge', 'Herr Richter', 480, 148, 'IM NAMEN DES SCHNITZELS: Herbert ist SCHULDIG!', false);
+      } else if (this.cutsceneTime >= 3.3 && this.cutsceneStage === 1) {
+        this.cutsceneStage = 2;
+        this.say('defendant', 'Herbert', 480, 175, 'WAS?! NEIN! ES WAR DER DACKEL!!', true);
+      } else if (this.cutsceneTime >= 4.45 && !this.cutsceneBonked) {
+        // GIANT HAMMER BONK ON THE DEFENDANT'S HEAD!
+        this.cutsceneBonked = true;
+        this.judgeAnim.giantHammer = true;
+        this.defAnim.bonked = true;
+        this.flashScreen = 0.3;
+        this.addShake(22, 0.72);
+        A.playSfx('gavelBonk');
+        this.spawnParticles('star', 480, 212, 24);
+        this.spawnParticles('paper', 480, 250, 16);
+        this.addFloat(480, 145, 'BONK!! VERURTEILT!!', '#ff5252');
+        this.say('judge', 'Herr Richter', 480, 140, 'URTEIL RECHTSKRÄFTIG! RUHE!', false);
+      } else if (this.cutsceneTime >= 6.4) {
+        this.judgeAnim.giantHammer = false;
+        this.screenState = 'VERDICT_SUMMARY';
+      }
+
+      this.updateBubble(dt);
+    }
+
+    updateBubble(dt) {
+      if (!this.bubble) return;
+      if (this.bubble.charsShown < this.bubble.text.length) {
+        const prev = Math.floor(this.bubble.charsShown);
+        this.bubble.charsShown = Math.min(this.bubble.text.length, this.bubble.charsShown + dt * 40);
+        const now = Math.floor(this.bubble.charsShown);
+        if (now > prev) {
+          const ch = this.bubble.text[now - 1];
+          if (ch && ch !== ' ' && ch !== '.' && ch !== ',') {
+            this.bubble.blipAccum++;
+            if (this.bubble.blipAccum >= 2) {
+              this.bubble.blipAccum = 0;
+              A.playVoiceBlip(this.bubble.speaker, this.bubble.angry);
+            }
+          }
+        }
+      } else {
+        this.bubble.holdTimer -= dt;
+        if (this.bubble.holdTimer <= 0) this.bubble = null;
+      }
+    }
+
+    updateTrial(dt) {
+      // 5-minute countdown
+      this.timeLeft = Math.max(0, this.timeLeft - dt);
+      if (this.timeLeft <= 0) {
+        this.startVerdictCutscene();
+        return;
+      }
+
+      const phase = C.getPhase(this.timeLeft);
+      if (phase.num > this.lastPhaseNum) {
+        this.lastPhaseNum = phase.num;
+        this.acquittalChance = Math.max(0, this.acquittalChance - 1);
+        const warn = C.QUOTES.judgePhaseWarnings[phase.num];
+        if (warn) {
+          this.say('judge', 'Herr Richter', 480, 148, warn, false);
+          A.playSfx('gavel');
+        }
+      }
+
+      // Passive movement left/right
+      const moveSpeed = 240;
+      if (this.keys.left) this.defX = Math.max(410, this.defX - moveSpeed * dt);
+      if (this.keys.right) this.defX = Math.min(760, this.defX + moveSpeed * dt);
+
+      // Cooldowns & timers
+      for (const k of Object.keys(this.cooldowns)) {
+        if (this.cooldowns[k] > 0) this.cooldowns[k] = Math.max(0, this.cooldowns[k] - dt);
+      }
+      if (this.blockTimer > 0) this.blockTimer = Math.max(0, this.blockTimer - dt);
+      if (this.defAnim.block > 0) this.defAnim.block = Math.max(0, this.defAnim.block - dt);
+      if (this.defAnim.talking > 0) this.defAnim.talking = Math.max(0, this.defAnim.talking - dt);
+      if (this.defAnim.slam > 0) this.defAnim.slam = Math.max(0, this.defAnim.slam - dt);
+      if (this.defAnim.flash > 0) this.defAnim.flash = Math.max(0, this.defAnim.flash - dt);
+      if (this.judgeAnim.talking > 0) this.judgeAnim.talking = Math.max(0, this.judgeAnim.talking - dt);
+      if (this.judgeAnim.gavel > 0) this.judgeAnim.gavel = Math.max(0, this.judgeAnim.gavel - dt);
+      if (this.judgeAnim.angry > 0) this.judgeAnim.angry = Math.max(0, this.judgeAnim.angry - dt);
+      if (this.prosAnim.talking > 0) this.prosAnim.talking = Math.max(0, this.prosAnim.talking - dt);
+      if (this.prosAnim.throwing > 0) this.prosAnim.throwing = Math.max(0, this.prosAnim.throwing - dt);
+      if (this.prosAnim.shout > 0) this.prosAnim.shout = Math.max(0, this.prosAnim.shout - dt);
+
+      this.defAnim.rageRatio = this.rage / 100;
+
+      // Pending lunchbox slam
+      if (this.pendingSlamTimer > 0) {
+        this.pendingSlamTimer -= dt;
+        if (this.pendingSlamTimer <= 0) {
+          this.executeBoxSlam(this.pendingSlamFine);
+        }
+      }
+
+      // Auto-freakout whenever Wut / Blutdruck hits 100%!
+      if (this.rage >= 100 && this.defAnim.freakout <= 0 && this.pendingSlamTimer <= 0) {
+        this.triggerFreakout();
+      }
+
+      // Periodic turn-around so the player sees his face
+      if (this.turnTimer > 0) {
+        this.turnTimer = Math.max(0, this.turnTimer - dt);
+        this.defAnim.turned = this.turnTimer > 0;
+      } else {
+        this.nextAutoTurn -= dt;
+        if (this.nextAutoTurn <= 0) {
+          this.turnDefendant(1.6);
+          this.nextAutoTurn = 5.5 + Math.random() * 4.0;
+        }
+      }
+
+      // Judge actively participates and sides against the defendant!
+      this.judgeTimer -= dt;
+      if (this.judgeTimer <= 0 && !this.bubble && this.defAnim.freakout <= 0) {
+        this.judgeTimer = phase.judgeInterval * (0.85 + Math.random() * 0.35);
+        this.judgeAnim.angry = 2.0;
+        this.say('judge', 'Herr Richter', 480, 148, C.pick(C.QUOTES.judgeInterventions), false);
+        A.playSfx('gavel');
+        this.rage = Math.min(100, this.rage + 7);
+        if (this.acquittalChance > 0) this.acquittalChance--;
+      }
+
+      // Prosecutor shouting accusations relentlessly
+      this.accusationTimer -= dt;
+      if (this.accusationTimer <= 0 && !this.bubble && this.defAnim.freakout <= 0) {
+        this.accusationTimer = phase.accusationInterval * (0.85 + Math.random() * 0.35);
+        this.say('prosecutor', 'Staatsanwalt', 165, 198, C.pick(C.QUOTES.prosecutorAccusations), true);
+        A.playSfx('shout');
+        this.rage = Math.min(100, this.rage + 5);
+        if (this.acquittalChance > 0 && Math.random() < 0.3) this.acquittalChance--;
+      }
+
+      // Prosecutor throws Zettel, Mappen & Akten only sometimes!
+      this.throwTimer -= dt;
+      if (this.throwTimer <= 0) {
+        this.throwTimer = phase.throwInterval * (0.8 + Math.random() * 0.45);
+        this.spawnProjectile(null, 0);
+        if (Math.random() < phase.multiChance) {
+          this.spawnProjectile('zettel', 0.32);
+        }
+        if (!this.bubble && Math.random() < 0.55) {
+          this.say('prosecutor', 'Staatsanwalt', 165, 198, C.pick(C.QUOTES.prosecutorThrows), true);
+        }
+      }
+
+      // Update projectiles & collision
+      for (let i = this.projectiles.length - 1; i >= 0; i--) {
+        const p = this.projectiles[i];
+        p.t += p.speed * dt;
+        if (p.t < 0) continue;
+
+        const u = Math.min(1, p.t);
+        const arc = -4 * p.arcHeight * u * (u - 1);
+        const wobble = Math.sin(u * Math.PI * 3.5 + p.wobblePhase) * p.wobbleAmp * (1 - u * 0.3);
+        p.x = p.startX + (p.targetX - p.startX) * u + wobble;
+        p.y = p.startY + (p.targetY - p.startY) * u - arc;
+        p.rot += p.spin * dt;
+        p.scale = 0.55 + u * 0.72;
+
+        // Check block window when projectile gets close to defendant
+        const distX = Math.abs(p.x - this.defX);
+        if (this.blockTimer > 0 && u >= 0.7 && u <= 1.0 && distX < 92) {
+          this.blocked++;
+          this.projectiles.splice(i, 1);
+          A.playSfx('block');
+          this.spawnParticles('spark', p.x, p.y, 12);
+          this.addFloat(p.x, p.y - 20, 'ABGEWEHRT!', '#7de894');
+          continue;
+        }
+
+        // Arrival / Hit check
+        if (p.t >= 1) {
+          this.projectiles.splice(i, 1);
+          if (distX < 68) {
+            this.hits++;
+            this.rage = Math.min(100, this.rage + p.damage);
+            this.defAnim.flash = 0.25;
+            this.turnDefendant(0.9);
+            this.addShake(p.kind === 'akte' ? 11 : 6, 0.24);
+            A.playSfx('paperHit');
+            this.spawnParticles('paper', this.defX, 275, p.kind === 'akte' ? 16 : 9);
+            const label = p.kind === 'akte' ? 'AKTEN-TREFFER!' : (p.kind === 'mappe' ? 'MAPPE KASSIERT!' : 'ZETTEL!');
+            this.addFloat(this.defX, 210, `${label} +${p.damage} WUT`, '#ff6b6b');
+            if (!this.bubble && Math.random() < 0.45) {
+              this.say('defendant', 'Herbert', this.defX, 185, C.pick(C.QUOTES.defendantHit), true);
+            }
+          } else {
+            // Dodged past him!
+            this.spawnParticles('paper', p.x, p.y, 4);
+            this.addFloat(p.x, 260, 'KNAPP DANEBEN!', '#cbd5e0');
+          }
+        }
+      }
+
+      this.updateBubble(dt);
+    }
+
+    updateEffects(dt) {
+      if (this.shakeTime > 0) this.shakeTime = Math.max(0, this.shakeTime - dt);
+      if (this.flashScreen > 0) this.flashScreen = Math.max(0, this.flashScreen - dt);
+
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += (p.kind === 'paper' ? 165 : 390) * dt;
+        p.rot += p.vrot * dt;
+        p.life -= dt;
+        if (p.life <= 0) this.particles.splice(i, 1);
+      }
+
+      for (let i = this.floats.length - 1; i >= 0; i--) {
+        const f = this.floats[i];
+        f.y += f.vy * dt;
+        f.vy *= 0.94;
+        f.life -= dt;
+        if (f.life <= 0) this.floats.splice(i, 1);
+      }
+    }
+
+    // Link preview image: open with ?og at 1200x630
+    renderOg() {
+      const ctx = this.ctx, t = 0.62;
+      S.drawCourtroomInterior(ctx, LOGICAL_W, LOGICAL_H, t);
+      S.drawJudge(ctx, 480, 196, { talking: 1, gavel: 0, angry: 1 }, t, 0.88);
+      S.drawProsecutor(ctx, 162, 246, { talking: 1, throwing: 0, shout: 1 }, t, 0.94);
+      S.drawCourtroomBenches(ctx, 690);
+      for (const p of [{ kind: 'akte', x: 330, y: 188, rot: -0.3, scale: 1 }, { kind: 'mappe', x: 420, y: 286, rot: 0.4, scale: 1.1 }, { kind: 'zettel', x: 566, y: 160, rot: 0.3, scale: 1.1 }]) S.drawProjectile(ctx, p);
+      S.drawDefendant(ctx, 690, 262, { turned: true, talking: 1, freakout: 1, rageRatio: 1 }, t, 1.35);
+      S.drawDefendantDesk(ctx, 645);
+      ctx.fillStyle = '#4a2518';
+      ctx.fillRect(0, 412, LOGICAL_W, 128);
+      ctx.fillStyle = 'rgba(16, 10, 6, 0.92)';
+      ctx.fillRect(0, 0, LOGICAL_W, 108);
+      ctx.fillRect(0, 440, LOGICAL_W, 100);
+      ctx.textAlign = 'center';
+      ctx.font = `48px ${S.FONT}`;
+      ctx.fillStyle = '#7a4a12';
+      ctx.fillText('DAS LANDESGERICHT', 485, 75);
+      ctx.fillStyle = '#f6c453';
+      ctx.fillText('DAS LANDESGERICHT', 480, 70);
+      ctx.font = `17px ${S.FONT}`;
+      ctx.fillStyle = '#fff';
+      ctx.fillText('Vorwurf: Schnitzeldiebstahl. Anwalt: keiner.', 480, 98);
+      ctx.fillStyle = '#ffe066';
+      ctx.fillText('Rausreden unmöglich!', 480, 480);
+    }
+
+    render() {
+      const ctx = this.ctx;
+      if (document.body.classList.contains('og')) { this.renderOg(); return; }
+      ctx.save();
+
+      if (this.shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * 2 * this.shakeMag;
+        const dy = (Math.random() - 0.5) * 2 * this.shakeMag;
+        ctx.translate(dx, dy);
+      }
+
+      if (this.screenState === 'TITLE') {
+        S.drawTitleScreen(ctx, LOGICAL_W, LOGICAL_H, this.time, this.hoveredStart, this.titleStartRect);
+      } else if (this.screenState === 'COURT_INTRO') {
+        S.drawCourthouseExterior(ctx, LOGICAL_W, LOGICAL_H, this.time, this.walkProgress);
+      } else {
+        // Courtroom interior
+        S.drawCourtroomInterior(ctx, LOGICAL_W, LOGICAL_H, this.time);
+
+        // Judge (purple robe) behind bench
+        S.drawJudge(ctx, 480, 184, this.judgeAnim, this.time, 0.88);
+        // Prosecutor (red robe) on left side behind desk
+        S.drawProsecutor(ctx, 162, 238, this.prosAnim, this.time, 0.94);
+
+        // Benches in front of Judge & Prosecutor
+        S.drawCourtroomBenches(ctx, this.defX);
+
+        // Flying projectiles behind/approaching defendant
+        for (const proj of this.projectiles) {
+          if (proj.t >= 0) S.drawProjectile(ctx, proj);
+        }
+
+        // Foreground defendant, seen from behind (turns around sometimes!)
+        const defScale = this.screenState === 'VERDICT_CUTSCENE' ? 1.2 : 1.18;
+        S.drawDefendant(ctx, this.defX, this.defY, this.defAnim, this.time, defScale);
+
+        // Defendant's foreground desk with nameplate
+        S.drawDefendantDesk(ctx, this.defX);
+
+        // Giant wooden Richterhammer swinging onto defendant's head during VERDICT_CUTSCENE!
+        if (this.screenState === 'VERDICT_CUTSCENE' && this.cutsceneBonked) {
+          const swingT = Math.min(1, (this.cutsceneTime - 4.45) / 0.16);
+          const angle = -0.95 + swingT * 0.92;
+          S.drawGiantHammer(ctx, 560, 290, angle);
+        }
+
+        // Particles
+        for (const p of this.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          if (p.kind === 'paper') {
+            ctx.fillStyle = '#fff9e6';
+            ctx.fillRect(-9, -12, 18, 24);
+            ctx.strokeStyle = '#5c4b3b';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(-9, -12, 18, 24);
+            ctx.fillStyle = '#c92a2a';
+            ctx.font = `bold 10px ${S.FONT}`;
+            ctx.textAlign = 'center';
+            ctx.fillText('§', 0, 4);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-5, -5, 10, 10);
+          }
+          ctx.restore();
+        }
+
+        // Speech bubble
+        S.drawSpeechBubble(ctx, this.bubble);
+
+        // Floating combat text
+        for (const f of this.floats) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
+          ctx.font = `bold 11px ${S.FONT}`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#14080b';
+          ctx.fillText(f.text, f.x + 2, f.y + 2);
+          ctx.fillStyle = f.color;
+          ctx.fillText(f.text, f.x, f.y);
+          ctx.restore();
+        }
+
+        // Giant red VERURTEILT! stamp after bonk
+        if (this.screenState === 'VERDICT_CUTSCENE' && this.cutsceneBonked) {
+          ctx.save();
+          ctx.translate(480, 115);
+          ctx.rotate(-0.08);
+          S.outlinedBox(ctx, -185, -34, 370, 62, 'rgba(130, 12, 22, 0.92)', '#ffe066');
+          ctx.fillStyle = '#fff5c2';
+          ctx.font = `24px ${S.FONT}`;
+          ctx.textAlign = 'center';
+          ctx.fillText('VERURTEILT!', 0, 8);
+          ctx.restore();
+        }
+
+        // White impact flash
+        if (this.flashScreen > 0) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${this.flashScreen * 2.2})`;
+          ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+        }
+
+        // HUD & bottom Action Bar
+        S.drawHud(ctx, {
+          timeLeft: this.timeLeft,
+          phase: C.getPhase(this.timeLeft),
+          rage: this.rage,
+          fines: this.fines,
+          freakouts: this.freakouts,
+          blocked: this.blocked,
+          acquittalChance: this.acquittalChance
+        });
+        S.drawActionBar(ctx, C.ACTIONS, this.actionRects, this, this.time);
+
+        if (this.screenState === 'VERDICT_SUMMARY') {
+          S.drawVerdictOverlay(
+            ctx,
+            LOGICAL_W,
+            LOGICAL_H,
+            {
+              fines: this.fines,
+              freakouts: this.freakouts,
+              hits: this.hits,
+              blocked: this.blocked,
+              excuses: this.excuses
+            },
+            this.sentence,
+            this.verdictRects.next,
+            this.verdictRects.menu,
+            this.time
+          );
+        }
+      }
+
+      ctx.restore();
+    }
+
+    startLoop() {
+      this.lastFrame = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(0.05, Math.max(0, (now - this.lastFrame) / 1000));
+        this.lastFrame = now;
+        this.time += dt;
+
+        if (this.screenState === 'COURT_INTRO' && this.walkingIn) {
+          this.walkProgress = Math.min(1, this.walkProgress + dt * 1.15);
+          if (this.walkProgress >= 1) this.startTrial();
+        } else if (this.screenState === 'TRIAL') {
+          this.updateTrial(dt);
+        } else if (this.screenState === 'VERDICT_CUTSCENE') {
+          this.updateVerdictCutscene(dt);
+        }
+
+        this.updateEffects(dt);
+        this.syncMobileControls();
+        this.render();
+
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const canvas = document.getElementById('gameCanvas');
+    if (new URLSearchParams(location.search).has('og')) document.body.classList.add('og');
+    window.courtGame = new CourtGame(canvas);
+  });
+})();
+  </script>
+</body>
+</html>

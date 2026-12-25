@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Schnitzelarcade</title>
-  <meta name="description" content="Es geht immer nur ums Schnitzel. Kleine Retro-Spiele rund um Schnitzel und Bier: Der Clubabend, die große Schnitzeljagd, die Jahreshauptversammlung, die Zufahrt, die Lästerrunde, der Sessel, der Gartenzaun und Manfred ist nicht da.">
+  <meta name="description" content="Es geht immer nur ums Schnitzel. Kleine Retro-Spiele rund um Schnitzel und Bier: Der Clubabend, die große Schnitzeljagd, die Jahreshauptversammlung, die Zufahrt, die Lästerrunde, der Sessel, der Gartenzaun, Manfred ist nicht da und das Landesgericht.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://afc-spittal.at/">
   <meta property="og:title" content="Schnitzelarcade">
-  <meta property="og:description" content="Es geht immer nur ums Schnitzel. Kleine Retro-Spiele rund um Schnitzel und Bier: Der Clubabend, die große Schnitzeljagd, die Jahreshauptversammlung, die Zufahrt, die Lästerrunde, der Sessel, der Gartenzaun und Manfred ist nicht da.">
-  <meta property="og:image" content="https://afc-spittal.at/og.jpg?v=12">
+  <meta property="og:description" content="Es geht immer nur ums Schnitzel. Kleine Retro-Spiele rund um Schnitzel und Bier: Der Clubabend, die große Schnitzeljagd, die Jahreshauptversammlung, die Zufahrt, die Lästerrunde, der Sessel, der Gartenzaun, Manfred ist nicht da und das Landesgericht.">
+  <meta property="og:image" content="https://afc-spittal.at/og.jpg?v=14">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Schnitzelarcade, es geht immer nur ums Schnitzel: Der Clubabend, Die große Schnitzeljagd, Die Jahreshauptversammlung, Die Zufahrt, Die Lästerrunde, Der Sessel, Der Gartenzaun und Manfred ist nicht da">
+  <meta property="og:image:alt" content="Schnitzelarcade, es geht immer nur ums Schnitzel: Der Clubabend, Die große Schnitzeljagd, Die Jahreshauptversammlung, Die Zufahrt, Die Lästerrunde, Der Sessel, Der Gartenzaun, Manfred ist nicht da und Das Landesgericht">
   <meta property="og:locale" content="de_AT">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,6 +51,7 @@
     .game.sess .btn { background: #a82a2a; border-color: #ffd0c0; }
     .game.manf .btn { background: #7a4a1a; border-color: #ffe0a0; }
     .game.zaun .btn { background: #2f6a5a; border-color: #d0ffe8; }
+    .game.land .btn { background: #6a2c91; border-color: #e3cfff; }
     #auto { margin: 22px auto 0; text-align: center; font-size: 11px; color: var(--cream); min-height: 2em; }
     #auto button { font: inherit; font-size: 10px; margin-left: 10px; background: none; color: var(--gold);
       border: 2px solid var(--gold); padding: 5px 8px; cursor: pointer; }
@@ -88,7 +89,7 @@
     <div class="pick">WÄHLE DEIN SPIEL:</div>
     <div class="games">
       <a class="game" href="/schnitzelabend" id="go-abend">
-        <img src="/schnitzelabend-og.jpg" alt="Titelbild: Der Clubabend" width="1200" height="630">
+        <img src="/schnitzelabend-og.jpg?v=2" alt="Titelbild: Der Clubabend" width="1200" height="630">
         <div class="txt">
           <h2>Der Clubabend</h2>
           <p>Stammtisch gegen SOTA, Field Day und Contest. Mit echten Stimmen.</p>
@@ -128,7 +129,7 @@
         </div>
       </a>
       <a class="game zaun" href="/gartenzaun">
-        <img src="/gartenzaun-og.jpg?v=2" alt="Titelbild: Der Gartenzaun" width="1200" height="630">
+        <img src="/gartenzaun-og.jpg?v=3" alt="Titelbild: Der Gartenzaun" width="1200" height="630">
         <div class="txt">
           <h2>Der Gartenzaun</h2>
           <p>Zwei Funker, zwei Meter, zwei Riesenmasten. So wenig Leistung wie möglich, aber der Funkspruch muss ankommen.</p>
@@ -136,10 +137,18 @@
         </div>
       </a>
       <a class="game manf" href="/manfred">
-        <img src="/manfred-og.jpg" alt="Titelbild: Manfred ist nicht da" width="1200" height="630">
+        <img src="/manfred-og.jpg?v=2" alt="Titelbild: Manfred ist nicht da" width="1200" height="630">
         <div class="txt">
           <h2>Manfred ist nicht da</h2>
           <p>Er ist auf Diät und isst heimlich Schnitzel. Halten heißt essen, loslassen heißt verstecken. Gerti sucht ihn schon.</p>
+          <span class="btn">▶ SPIELEN</span>
+        </div>
+      </a>
+      <a class="game land" href="/landesgericht">
+        <img src="/landesgericht-og.jpg?v=2" alt="Titelbild: Das Landesgericht" width="1200" height="630">
+        <div class="txt">
+          <h2>Das Landesgericht</h2>
+          <p>Herbert soll ein Schnitzel gestohlen haben. Er hat keinen Anwalt, aber eine Jausenbox. Weiche den Akten aus.</p>
           <span class="btn">▶ SPIELEN</span>
         </div>
       </a>

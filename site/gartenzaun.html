@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://afc-spittal.at/gartenzaun">
   <meta property="og:title" content="Der Gartenzaun">
   <meta property="og:description" content="Zwei Funker, zwei Meter, zwei Riesenmasten. So wenig Leistung wie möglich, aber der Funkspruch muss ankommen.">
-  <meta property="og:image" content="https://afc-spittal.at/gartenzaun-og.jpg?v=2">
+  <meta property="og:image" content="https://afc-spittal.at/gartenzaun-og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Titelbild: Der Gartenzaun, zwei Pixel-Nachbarn mit Handfunkgeräten und riesigen Antennenmasten stehen direkt nebeneinander am Zaun">
@@ -194,24 +194,24 @@
   function person(x, o, zap) {                               // o.d: 1 looks right, -1 looks left
     const y = GR, d = o.d, q = (a, b, w, h, c) => r(d > 0 ? x + a : x - a - w, y + b, w, h, c), skin = '#eeb795', dark = '#dd9c7c', z = zap > 0.35 ? zap : 0, talk = o.talk && Math.floor(S.t * 10) & 1;
     q(-20, -40, 17, 36, o.pants); q(4, -40, 17, 36, o.pants); q(-22, -7, 22, 8, '#2a1c14'); q(3, -7, 24, 8, '#2a1c14');
-    if (o.man) {                                             // navy polo with stripes
-      q(-28, -98, 56, 60, '#1c2c50'); q(-28, -90, 56, 8, '#dfe4f0'); q(-28, -74, 56, 7, '#c8607c'); q(-28, -58, 56, 8, '#dfe4f0'); q(-22, -98, 6, 60, 'rgba(150,170,210,.4)'); q(14, -98, 6, 60, 'rgba(200,96,124,.45)');
-      q(-9, -98, 18, 7, skin); q(-2, -92, 4, 14, '#101a30'); q(-40, -98, 13, 20, '#1c2c50'); q(-40, -78, 12, 30, skin); q(-40, -62, 12, 4, '#7a4520');
-    } else {                                                 // checked shirt
-      q(-27, -98, 54, 60, '#e4eaf0'); for (let i = 0; i < 5; i++) { q(-25 + i * 11, -98, 6, 60, 'rgba(44,72,120,.75)'); q(-27, -94 + i * 12, 54, 5, 'rgba(60,92,96,.6)'); } q(-2, -98, 4, 60, '#f4f6fa'); q(-11, -100, 22, 7, '#eef2f8'); q(-6, -98, 12, 6, skin);
-      q(-39, -96, 13, 32, '#c8d8ee'); q(-38, -64, 11, 14, skin);
+    if (o.man) {                                             // mustard pullover, brown braces
+      q(-28, -98, 56, 60, '#d9a02c'); for (let i = 0; i < 5; i++) q(-28, -90 + i * 9, 56, 2, '#c08a1e'); q(-28, -46, 56, 8, '#b07a18'); q(-20, -98, 7, 54, '#6a3a1e'); q(13, -98, 7, 54, '#6a3a1e');
+      q(-11, -99, 22, 6, '#f4ecd8'); q(-40, -98, 13, 36, '#d9a02c'); q(-40, -62, 12, 14, skin);
+    } else {                                                 // wine-red cardigan, cream shirt, teal tie
+      q(-27, -98, 54, 60, '#7a2a3a'); q(-27, -46, 54, 8, '#5e1e2c'); q(-9, -98, 18, 34, '#f4ecd8'); q(-3, -96, 7, 28, '#2a8f9a'); q(-1, -64, 2, 26, '#5e1e2c'); q(-7, -58, 4, 4, '#f6c453'); q(-7, -50, 4, 4, '#f6c453');
+      q(-39, -96, 13, 32, '#7a2a3a'); q(-38, -64, 11, 14, skin);
     }
     q(-22, -152, 44, 54, skin); q(-28, -130, 7, 14, dark); q(21, -130, 7, 14, dark);
-    if (o.man) {                                             // bald on top, white at the sides, red cheeks
-      q(-18, -160, 36, 9, skin); q(-9, -157, 18, 7, '#f8d8c4'); q(-28, -152, 9, 27, '#f2f2f2'); q(19, -152, 9, 27, '#f2f2f2'); q(-16, -136, 12, 3, '#b8b8b8'); q(5, -136, 12, 3, '#b8b8b8');
-      q(-12, -130, 5, 5, '#2a1c10'); q(8, -130, 5, 5, '#2a1c10'); q(-3, -128, 7, 10, dark); q(-19, -121, 10, 5, '#e08478'); q(10, -121, 10, 5, '#e08478'); q(-9, -112, 19, talk ? 9 : 4, '#7a2020'); q(-11, -114, 3, 4, '#7a2020'); q(10, -114, 3, 4, '#7a2020');
-    } else {                                                 // grey hair, glasses, strict mouth
-      if (z) for (let i = 0; i < 7; i++) q(-20 + i * 6, -158 - 30 * z - (i & 1) * 9, 4, 32 * z + 6 + (i & 1) * 9, '#a8a498'); else { q(-18, -160, 36, 9, '#a8a498'); q(-12, -163, 24, 4, '#8c887c'); }
-      q(-10, -149, 20, 6, '#f8d8c4'); q(-26, -150, 6, 24, '#b8b8b4'); q(20, -150, 6, 24, '#b8b8b4'); q(-17, -139, 13, 3, '#8c887c'); q(5, -139, 13, 3, '#8c887c');
-      const e = z ? 3 : 0; q(-20, -135 - e, 18, 13 + e, '#39424f'); q(3, -135 - e, 18, 13 + e, '#39424f'); q(-3, -130, 7, 3, '#39424f'); q(-17, -132 - e, 12, 7 + e, '#fff'); q(6, -132 - e, 12, 7 + e, '#fff'); q(-12, -131, 5, 5, '#3a6ab0'); q(10, -131, 5, 5, '#3a6ab0');
-      q(-3, -122, 7, 6, dark); q(-7, -111, 15, talk ? 9 : 3, '#8a4a44');
+    if (o.man) {                                             // blue baseball cap, white beard, red cheeks
+       q(-28, -152, 9, 30, '#f2f2f2'); q(19, -152, 9, 30, '#f2f2f2'); q(-27, -162, 54, 19, '#2f6fbf'); q(-20, -168, 40, 7, '#4a8ad8'); q(-9, -160, 18, 12, '#f4ecd8'); q(-6, -156, 12, 4, '#d8922e'); q(-24, -145, 60, 6, '#1f4f8f'); q(-25, -122, 8, 14, '#f2f2f2'); q(17, -122, 8, 14, '#f2f2f2'); q(-22, -116, 44, 16, '#f2f2f2'); q(-16, -102, 32, 7, '#cfd4da'); q(-16, -138, 12, 5, '#cfd4da'); q(5, -138, 12, 5, '#cfd4da');
+      q(-12, -130, 5, 5, '#2a1c10'); q(8, -130, 5, 5, '#2a1c10'); q(-14, -123, 8, 2, dark); q(7, -123, 8, 2, dark); q(-3, -128, 7, 10, dark); q(-18, -121, 10, 5, '#e08478'); q(9, -121, 10, 5, '#e08478'); q(-9, -112, 19, talk ? 9 : 4, '#7a2020'); q(-11, -114, 3, 4, '#7a2020'); q(10, -114, 3, 4, '#7a2020');
+    } else {                                                 // black hair, flat cap that jumps when zapped, moustache
+      if (z) for (let i = 0; i < 7; i++) q(-20 + i * 6, -154 - 26 * z - (i & 1) * 9, 4, 28 * z + 8 + (i & 1) * 9, '#2a2420');
+      const cy = z ? -34 * z : 0; q(-26, -148, 6, 24, '#2a2420'); q(20, -148, 6, 24, '#2a2420'); q(-26, -163 + cy, 52, 17, '#5a6b3a'); q(-20, -168 + cy, 38, 7, '#6d8048'); q(-26, -148 + cy, 62, 5, '#445229'); q(-19, -140, 15, 4, '#2a2420'); q(4, -140, 15, 4, '#2a2420');
+      const e = z ? 4 : 0; q(-16, -134 - e, 11, 7 + e, '#fff'); q(6, -134 - e, 11, 7 + e, '#fff'); q(-10, -133, 5, 6, '#4a2c16'); q(12, -133, 5, 6, '#4a2c16');
+      q(-3, -126, 7, 9, dark); q(-7, -111, 15, talk ? 9 : 3, '#8a4a44'); q(-15, -117, 31, 6, '#2a2420'); q(-18, -114, 6, 6, '#2a2420'); q(13, -114, 6, 6, '#2a2420');
     }
-    q(26, -96, 13, 24, o.man ? '#1c2c50' : '#c8d8ee'); q(29, -112, 12, 20, skin); q(26, -131, 15, 30, '#6a7280'); q(28, -129, 11, 26, '#2a303a'); q(29, -176, 4, 46, '#8a93a2'); q(30, -125, 7, 6, '#6fe08a');   // hand-held radio
+    q(26, -96, 13, 24, o.man ? '#d9a02c' : '#7a2a3a'); q(29, -112, 12, 20, skin); q(26, -131, 15, 30, '#6a7280'); q(28, -129, 11, 26, '#2a303a'); q(29, -176, 4, 46, '#8a93a2'); q(30, -125, 7, 6, '#6fe08a');   // hand-held radio
   }
   function props(zap) {
     const p = S.scene === 'title' || S.scene === 'talk' || S.scene === 'end' ? '' : rd().prop;

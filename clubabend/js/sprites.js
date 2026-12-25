@@ -137,7 +137,7 @@
     ctx.restore();
   }
 
-  // Draw OM Manfred: matching photo — shiny balding crown, silver-white side hair, clean-shaven smirk, striped polo + brown watch, COMIC HEAD-TREMBLING!
+  // Draw OM Manfred (made up): about 75, blue baseball cap, white hair and beard, mustard pullover with braces, brown watch, COMIC HEAD-TREMBLING!
   function drawManfred(ctx, x, y, anim, t, scale) {
     const s = scale || 1;
     ctx.save();
@@ -154,28 +154,21 @@
     // Ground/chair shadow
     r(ctx, -38, 92, 76, 12, 'rgba(0,0,0,0.35)');
 
-    // Body: Navy / white / pink-rose striped polo shirt!
-    r(ctx, -34, 24 + bounce, 68, 70, '#223354');
-    // Horizontal & vertical retro polo stripes
-    r(ctx, -34, 34 + bounce, 68, 10, '#dce3ee');
-    r(ctx, -34, 52 + bounce, 68, 8, '#c76d82');
-    r(ctx, -34, 68 + bounce, 68, 10, '#dce3ee');
-    r(ctx, -34, 82 + bounce, 68, 12, '#1b2944');
-    // Subtle vertical side stripes
-    r(ctx, -28, 24 + bounce, 8, 70, 'rgba(220, 227, 238, 0.28)');
-    r(ctx, 20, 24 + bounce, 8, 70, 'rgba(199, 109, 130, 0.35)');
-    // Polo collar + placket
-    r(ctx, -14, 22 + bounce, 28, 12, '#18243d');
-    r(ctx, -10, 24 + bounce, 20, 8, '#e8bfa6');
-    r(ctx, -3, 30 + bounce, 6, 18, '#18243d');
-    r(ctx, -1, 35 + bounce, 2, 2, '#dce3ee');
-    r(ctx, -1, 42 + bounce, 2, 2, '#dce3ee');
+    // Body: mustard pullover with ribbed hem and brown braces
+    r(ctx, -34, 24 + bounce, 68, 70, '#d9a02c');
+    for (let py = 34; py < 84; py += 10) r(ctx, -34, py + bounce, 68, 2, '#c08a1e');
+    r(ctx, -34, 84 + bounce, 68, 10, '#b07a18');
+    r(ctx, -24, 24 + bounce, 8, 62, '#6a3a1e');
+    r(ctx, 16, 24 + bounce, 8, 62, '#6a3a1e');
+    r(ctx, -25, 72 + bounce, 10, 6, '#e8dcc0');
+    r(ctx, 15, 72 + bounce, 10, 6, '#e8dcc0');
+    r(ctx, -14, 22 + bounce, 28, 9, '#f4ecd8');
 
-    // Left arm (short polo sleeve + bare arm + open hand flailing excitedly when ranting)
+    // Left arm (pullover sleeve + bare arm + open hand flailing excitedly when ranting)
     if (talking || telegraph) {
       const wag = Math.sin(t * 22) * 5;
       const shake = Math.round(Math.sin(t * 31) * 2);
-      r(ctx, 32, 22 + bounce, 14, 18, '#223354');
+      r(ctx, 32, 22 + bounce, 14, 18, '#d9a02c');
       r(ctx, 33 + shake, 4 + bounce + wag, 13, 34, '#e8b396');
       // open palm with four spread fingers and a thumb sticking out
       r(ctx, 33 + shake, -4 + bounce + wag, 14, 12, '#f0bda0');
@@ -186,28 +179,28 @@
       r(ctx, 47 + shake, 0 + bounce + wag, 5, 4, '#f0bda0');
       r(ctx, 36 + shake, -3 + bounce + wag, 8, 1, '#d9a184'); // palm crease
     } else {
-      r(ctx, 32, 26 + bounce, 14, 20, '#223354');
+      r(ctx, 32, 26 + bounce, 14, 20, '#d9a02c');
       r(ctx, 33, 46 + bounce, 12, 24, '#e8b396');
       r(ctx, 32, 68 + bounce, 14, 12, '#f0bda0');
     }
 
-    // Right arm (short polo sleeve + bare arm + brown wristwatch strap!)
+    // Right arm (pullover sleeve + bare arm + brown wristwatch strap!)
     if (drinking) {
       const lift = Math.sin(t * 14) * 3;
-      r(ctx, -46, 22 + bounce, 14, 18, '#223354');
+      r(ctx, -46, 22 + bounce, 14, 18, '#d9a02c');
       r(ctx, -48, 4 + bounce + lift, 14, 34, '#e8b396');
       r(ctx, -48, 12 + bounce + lift, 14, 5, '#7c451e'); // brown leather watch
       r(ctx, -56, -12 + bounce + lift, 18, 22, '#f5b82e');
       r(ctx, -58, -18 + bounce + lift, 22, 8, '#fffdf5');
     } else if (eating) {
       const chew = Math.sin(t * 18) * 3;
-      r(ctx, -46, 22 + bounce, 14, 18, '#223354');
+      r(ctx, -46, 22 + bounce, 14, 18, '#d9a02c');
       r(ctx, -48, 12 + bounce + chew, 14, 28, '#e8b396');
       r(ctx, -48, 20 + bounce + chew, 14, 5, '#7c451e'); // brown leather watch
       r(ctx, -42, 4 + bounce + chew, 18, 10, '#e39a32');
       r(ctx, -38, 2 + bounce + chew, 8, 4, '#f7cf70');
     } else {
-      r(ctx, -46, 26 + bounce, 14, 20, '#223354');
+      r(ctx, -46, 26 + bounce, 14, 20, '#d9a02c');
       r(ctx, -46, 46 + bounce, 12, 24, '#e8b396');
       r(ctx, -46, 62 + bounce, 12, 5, '#7c451e'); // brown leather watch
       r(ctx, -46, 68 + bounce, 14, 12, '#f0bda0');
@@ -241,24 +234,30 @@
     // Ears
     r(ctx, -32, -16, 6, 16, '#e2a687');
     r(ctx, 26, -16, 6, 16, '#e2a687');
-    // Rounded face + high balding crown
+    // Rounded face
     r(ctx, -26, -50, 52, 72, flash ? '#ff9999' : '#f0bda0');
     r(ctx, -20, -56, 40, 10, flash ? '#ff9999' : '#f0bda0');
-    // Forehead highlight (shiny crown from the photo!)
-    r(ctx, -12, -50, 22, 10, '#ffe3d1');
-    r(ctx, -6, -53, 12, 5, '#fff1e8');
 
-    // Silver-white hair on the sides (receding hairline framing the crown)
-    r(ctx, -32, -40, 9, 28, '#e2e6eb');
-    r(ctx, 23, -40, 9, 28, '#e2e6eb');
-    r(ctx, -29, -46, 8, 12, '#eef1f5');
-    r(ctx, 21, -46, 8, 12, '#eef1f5');
-    r(ctx, -34, -30, 5, 14, '#cdd4dc');
-    r(ctx, 29, -30, 5, 14, '#cdd4dc');
+    // Blue baseball cap, white hair on the sides and a full white beard
+    r(ctx, -32, -40, 9, 34, '#f2f2f2');
+    r(ctx, 23, -40, 9, 34, '#f2f2f2');
+    r(ctx, -29, -46, 8, 12, '#ffffff');
+    r(ctx, 21, -46, 8, 12, '#ffffff');
+    r(ctx, -29, -58, 58, 20, '#2f6fbf');
+    r(ctx, -22, -65, 44, 8, '#4a8ad8');
+    r(ctx, -4, -68, 8, 4, '#1f4f8f');
+    r(ctx, -10, -57, 20, 13, '#f4ecd8');
+    r(ctx, -6, -53, 12, 5, '#d8922e');
+    r(ctx, -24, -40, 62, 7, '#1f4f8f');
+    r(ctx, -28, -8, 8, 24, '#f2f2f2');
+    r(ctx, 20, -8, 8, 24, '#f2f2f2');
+    r(ctx, -26, 4, 52, 20, '#f2f2f2');
+    r(ctx, -20, 22, 40, 8, '#cfd4da');
+    for (let i = 0; i < 6; i++) r(ctx, -22 + i * 8, 16 + (i & 1) * 5, 4, 5, '#ffffff');
 
-    // Subtle light-grey eyebrows
-    r(ctx, -21, -24, 15, 4, '#a6adb5');
-    r(ctx, 6, -24, 15, 4, '#a6adb5');
+    // Bushy white eyebrows
+    r(ctx, -21, -25, 15, 6, '#cfd4da');
+    r(ctx, 6, -25, 15, 6, '#cfd4da');
     // Deep-set eyes (warm & sharp!)
     r(ctx, -19, -18, 12, 7, '#cfa088');
     r(ctx, 7, -18, 12, 7, '#cfa088');
@@ -266,16 +265,21 @@
     r(ctx, 10, -16, 6, 5, '#fff');
     r(ctx, -14, -15, 3, 4, '#1b1d21');
     r(ctx, 11, -15, 3, 4, '#1b1d21');
+    // Wrinkles around the eyes
+    r(ctx, -23, -14, 4, 2, '#d99374');
+    r(ctx, 19, -14, 4, 2, '#d99374');
+    r(ctx, -17, -9, 9, 2, '#d99374');
+    r(ctx, 8, -9, 9, 2, '#d99374');
     // Rounded prominent nose + smile crease lines
     r(ctx, -5, -13, 10, 15, '#e2a384');
     r(ctx, -7, -3, 14, 5, '#d99374');
-    r(ctx, -14, -2, 4, 8, '#d48d6f');
-    r(ctx, 10, -2, 4, 8, '#d48d6f');
+    r(ctx, -14, -2, 4, 6, '#d48d6f');
+    r(ctx, 10, -2, 4, 6, '#d48d6f');
     // Rosy cheeks
     r(ctx, -23, -4, 10, 7, '#df8479');
     r(ctx, 13, -4, 10, 7, '#df8479');
 
-    // Clean-shaven mouth (smirk when idle, flapping when talking!)
+    // Mouth (smirk when idle, flapping when talking!)
     if (talking) {
       const open = Math.abs(Math.sin(t * 28)) * 9 + 3;
       r(ctx, -11, 8, 22, open, '#4f1818');
@@ -305,7 +309,7 @@
     ctx.restore();
   }
 
-  // Draw OM Herbert: matching photo — blue-white-olive plaid shirt, short grey-brown hair, blue eyes, thin glasses, ALWAYS carrying his leather briefcase!
+  // Draw OM Herbert (made up): flat cap, black moustache, wine-red cardigan with a teal tie, ALWAYS carrying his briefcase!
   function drawHerbert(ctx, x, y, anim, t, scale) {
     const s = scale || 1;
     ctx.save();
@@ -321,43 +325,36 @@
     // Shadow
     r(ctx, -36, 92, 72, 12, 'rgba(0,0,0,0.35)');
 
-    // Body: Blue-white-olive checkered/plaid button-up shirt!
-    r(ctx, -32, 26 + bounce, 64, 68, '#eef2f7');
-    // Plaid vertical & horizontal stripes
-    for (let px = -30; px <= 22; px += 10) {
-      r(ctx, px, 26 + bounce, 4, 68, '#2f456e');
-      r(ctx, px + 4, 26 + bounce, 2, 68, '#68825e');
-    }
-    for (let py = 30; py <= 86; py += 12) {
-      r(ctx, -32, py + bounce, 64, 4, 'rgba(47, 69, 110, 0.72)');
-      r(ctx, -32, py + 4 + bounce, 64, 2, 'rgba(104, 130, 94, 0.65)');
-    }
-    // Open shirt collar + white buttons
-    r(ctx, -14, 24 + bounce, 28, 12, '#dce4ef');
-    r(ctx, -7, 25 + bounce, 14, 11, '#f3cbb0');
-    r(ctx, -2, 37 + bounce, 4, 55, '#eef2f7');
-    r(ctx, -1, 40 + bounce, 3, 3, '#ffffff');
-    r(ctx, -1, 54 + bounce, 3, 3, '#ffffff');
-    r(ctx, -1, 68 + bounce, 3, 3, '#ffffff');
+    // Body: wine-red cardigan over a cream shirt, teal tie
+    r(ctx, -32, 26 + bounce, 64, 68, '#7a2a3a');
+    r(ctx, -32, 84 + bounce, 64, 10, '#5e1e2c');
+    r(ctx, -11, 26 + bounce, 22, 40, '#f4ecd8');
+    r(ctx, -8, 24 + bounce, 16, 6, '#f3cbb0');
+    r(ctx, -4, 30 + bounce, 8, 8, '#1f6f78');
+    r(ctx, -3, 38 + bounce, 6, 24, '#2a8f9a');
+    r(ctx, -1, 66 + bounce, 2, 28, '#5e1e2c');
+    r(ctx, -6, 70 + bounce, 4, 4, '#f6c453');
+    r(ctx, -6, 80 + bounce, 4, 4, '#f6c453');
+    r(ctx, -26, 62 + bounce, 14, 3, '#5e1e2c');
 
-    // Briefcase placement (arms in matching plaid shirt sleeves!)
+    // Briefcase placement (arms in cardigan sleeves)
     if (telegraph) {
       const bob = Math.sin(t * 20) * 4;
-      r(ctx, -44, -16 + bob, 14, 52, '#2f456e');
-      r(ctx, -42, -14 + bob, 10, 48, '#dbe3ee');
-      r(ctx, 30, -16 + bob, 14, 52, '#2f456e');
-      r(ctx, 32, -14 + bob, 10, 48, '#dbe3ee');
-      r(ctx, -24, -76 + bob, 48, 34, '#4a260f');
-      r(ctx, -20, -72 + bob, 40, 26, '#7d4620');
-      r(ctx, -8, -84 + bob, 16, 8, '#2e1608');
-      r(ctx, -5, -60 + bob, 10, 8, '#f6c453');
+      r(ctx, -44, -16 + bob, 14, 52, '#5e1e2c');
+      r(ctx, -42, -14 + bob, 10, 48, '#7a2a3a');
+      r(ctx, 30, -16 + bob, 14, 52, '#5e1e2c');
+      r(ctx, 32, -14 + bob, 10, 48, '#7a2a3a');
+      r(ctx, -24, -88 + bob, 48, 34, '#4a260f');
+      r(ctx, -20, -84 + bob, 40, 26, '#7d4620');
+      r(ctx, -8, -96 + bob, 16, 8, '#2e1608');
+      r(ctx, -5, -72 + bob, 10, 8, '#f6c453');
       ctx.fillStyle = '#ffeb66';
       ctx.font = `bold 13px ${FONT}`;
       ctx.textAlign = 'center';
-      ctx.fillText('§', 0, -54 + bob);
+      ctx.fillText('§', 0, -66 + bob);
     } else if (slam) {
-      r(ctx, -44, 34, 14, 42, '#3a5078');
-      r(ctx, 30, 34, 14, 42, '#3a5078');
+      r(ctx, -44, 34, 14, 42, '#7a2a3a');
+      r(ctx, 30, 34, 14, 42, '#7a2a3a');
       r(ctx, -38, 72, 76, 30, '#4a260f');
       r(ctx, -34, 76, 68, 22, '#7d4620');
       r(ctx, -6, 82, 12, 8, '#f6c453');
@@ -371,11 +368,11 @@
       ctx.strokeRect(-38 - rad * 0.5, 68 - rad * 0.15, 76 + rad, 34 + rad * 0.25);
     } else {
       // Always holding his leather briefcase at his side!
-      r(ctx, -44, 32 + bounce, 13, 38, '#2f456e');
-      r(ctx, -42, 34 + bounce, 9, 34, '#dce3ee');
+      r(ctx, -44, 32 + bounce, 13, 38, '#5e1e2c');
+      r(ctx, -42, 34 + bounce, 9, 34, '#7a2a3a');
       r(ctx, -42, 68 + bounce, 11, 10, '#f3cbb0');
-      r(ctx, 31, 32 + bounce, 13, 38, '#2f456e');
-      r(ctx, 33, 34 + bounce, 9, 34, '#dce3ee');
+      r(ctx, 31, 32 + bounce, 13, 38, '#5e1e2c');
+      r(ctx, 33, 34 + bounce, 9, 34, '#7a2a3a');
       r(ctx, 22, 60 + bounce, 36, 26, '#4a260f');
       r(ctx, 25, 63 + bounce, 30, 20, '#7d4620');
       r(ctx, 34, 54 + bounce, 12, 6, '#2e1608');
@@ -386,7 +383,7 @@
       ctx.fillText('§', 40, 79 + bounce);
     }
 
-    // Head (rounded, high receding forehead with short grey-brown hair & light grey sides)
+    // Head
     const nod = talking ? Math.sin(t * 18) * 1.8 : 0;
     ctx.save();
     ctx.translate(0, bounce + nod);
@@ -396,35 +393,28 @@
     // Rounded face
     r(ctx, -26, -46, 52, 70, flash ? '#ff9999' : '#f3cbb0');
     r(ctx, -20, -52, 40, 10, flash ? '#ff9999' : '#f3cbb0');
-    // Short cropped grey-brown top hair + light-grey side hair
-    r(ctx, -22, -53, 44, 6, '#938a80');
-    r(ctx, -14, -56, 28, 4, '#a69d92');
-    r(ctx, -28, -42, 6, 26, '#c7ccd1');
-    r(ctx, 22, -42, 6, 26, '#c7ccd1');
-    // High forehead highlight
-    r(ctx, -12, -44, 24, 8, '#fae0ce');
+    // Black hair under an olive flat cap
+    r(ctx, -28, -40, 6, 24, '#2a2420');
+    r(ctx, 22, -40, 6, 24, '#2a2420');
+    r(ctx, -28, -56, 56, 18, '#5a6b3a');
+    r(ctx, -22, -62, 44, 8, '#6d8048');
+    r(ctx, -34, -40, 68, 6, '#445229');
+    r(ctx, -4, -64, 8, 4, '#445229');
 
-    // Thin wire-rim glasses + clear blue eyes!
+    // Narrow brown eyes, one suspicious twinkle
     const glintOn = telegraph || Math.sin(t * 3.5) > 0.84;
-    r(ctx, -23, -23, 20, 13, '#586069');
-    r(ctx, 3, -23, 20, 13, '#586069');
-    r(ctx, -3, -18, 6, 2, '#586069');
-    r(ctx, -21, -21, 16, 9, glintOn ? '#ffffff' : '#f8fbff');
-    r(ctx, 5, -21, 16, 9, glintOn ? '#ffffff' : '#f8fbff');
-    if (!glintOn) {
-      // Clear blue eyes from the photo!
-      r(ctx, -16, -19, 6, 6, '#3b6ea5');
-      r(ctx, 10, -19, 6, 6, '#3b6ea5');
-      r(ctx, -14, -17, 2, 2, '#141a24');
-      r(ctx, 12, -17, 2, 2, '#141a24');
-    } else {
-      r(ctx, -19, -21, 4, 9, '#ffffff');
-      r(ctx, 7, -21, 4, 9, '#ffffff');
+    r(ctx, -19, -21, 13, 8, '#ffffff');
+    r(ctx, 6, -21, 13, 8, '#ffffff');
+    r(ctx, -14, -20, 6, 7, '#4a2c16');
+    r(ctx, 9, -20, 6, 7, '#4a2c16');
+    if (glintOn) {
+      r(ctx, -13, -20, 3, 3, '#ffffff');
+      r(ctx, 10, -20, 3, 3, '#ffffff');
     }
 
-    // Sparse light-grey eyebrows
-    r(ctx, -20, -28, 14, 3, '#8c837a');
-    r(ctx, 6, -28, 14, 3, '#8c837a');
+    // Heavy black eyebrows
+    r(ctx, -21, -28, 16, 5, '#2a2420');
+    r(ctx, 5, -28, 16, 5, '#2a2420');
     // Rounded nose
     r(ctx, -4, -11, 8, 12, '#e3b295');
     r(ctx, -6, -3, 12, 4, '#d99e80');
@@ -435,15 +425,19 @@
     } else {
       r(ctx, -9, 9, 18, 3, '#8a524c');
     }
+    // Big black moustache
+    r(ctx, -17, 1, 34, 6, '#2a2420');
+    r(ctx, -21, 4, 7, 6, '#2a2420');
+    r(ctx, 14, 4, 7, 6, '#2a2420');
     ctx.restore();
 
     if (telegraph) {
       const pulse = Math.sin(t * 22) > 0;
-      outlinedBox(ctx, -46, -116, 92, 24, pulse ? '#c92a2a' : '#ff6b6b', '#fff');
+      outlinedBox(ctx, -46, -128, 92, 24, pulse ? '#c92a2a' : '#ff6b6b', '#fff');
       ctx.fillStyle = '#fff';
       ctx.font = `9px ${FONT}`;
       ctx.textAlign = 'center';
-      ctx.fillText('TKG! §!', 0, -100);
+      ctx.fillText('TKG! §!', 0, -112);
     }
 
     ctx.restore();

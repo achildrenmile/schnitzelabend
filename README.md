@@ -14,6 +14,7 @@ Play them: https://afc-spittal.at
 | Der Sessel | `/sessel` | `site/sessel.html` |
 | Der Gartenzaun | `/gartenzaun` | `site/gartenzaun.html` |
 | Manfred ist nicht da | `/manfred` | `site/manfred.html` |
+| Das Landesgericht | `/landesgericht` | `site/landesgericht.html` |
 | Die große Schnitzeljagd | `/schnitzeljagd` | [`schnitzeljagd/`](schnitzeljagd/) |
 
 `site/index.html` is the start page with the game list, imprint and privacy note.
@@ -36,6 +37,7 @@ Preview images (1200×630): the start page and the games in `site/` draw their o
 ## Credits
 
 - Der Clubabend, original game: Sergio (OE8CXC)
+- Das Landesgericht, original game: Sergio (OE8CXC)
 - Everything else, voices and hosting: Michael Linder, built with Claude Code
 - Font: Press Start 2P, SIL Open Font License ([`site/font-OFL.txt`](site/font-OFL.txt))
 - Code: [MIT License](LICENSE)
