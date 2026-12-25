@@ -304,7 +304,7 @@ html, body {
   }
 }
 
-/* Imprint (added for hosting on afc-spittal.at) */
+/* Imprint (added for hosting) */
 #imp-link { color: #cbb595; text-decoration: underline; }
 #imp-link:hover { color: var(--gold); }
 .site-note { margin-top: 4px; text-align: center; font-size: 7.5px; color: #8a7358; }

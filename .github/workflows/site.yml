@@ -22,6 +22,8 @@ jobs:
           node-version: 24
       - run: ./build.sh "$RUNNER_TEMP/out"
       - run: node tools/check.mjs "$RUNNER_TEMP/out"
+      - run: npm install --no-save --ignore-scripts playwright-core@1.66.1
+      - run: node tools/smoke.mjs "$RUNNER_TEMP/out"
 
   # Only for main. The token lives in the environment "production", which only main may use.
   deploy:
@@ -31,7 +33,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://afc-spittal.at
+      url: https://schnitzelarcade.pages.dev
     concurrency:
       group: deploy
       cancel-in-progress: false

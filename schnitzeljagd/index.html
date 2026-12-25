@@ -7,10 +7,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAGFBMVEUAAAD//fXJKirYki6KWipqqNz2xFMaEgxtILaWAAAAAXRSTlMAQObYZgAAAHhJREFUeNrt1MkKwCAMRVG10///cRUiiGRo01VevbuiPYsQTKl2OEu94IB0WKZEBBAoQplaAD6QjcxFAgBam9IfAO6nvaZBSMB44aSeDBQVmONAZIBbnFdDBAC0wY04ImAtk/tFCgDkj6ECFyV9LwAPaLmXqBcbuAFSJDQx+nHYYgAAAABJRU5ErkJggg==">
 <meta name="description" content="Schnitzeljagd – das Spiel. Fun mit Schnitzel und Bier.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://afc-spittal.at/schnitzeljagd">
+<meta property="og:url" content="https://schnitzelarcade.pages.dev/schnitzeljagd">
 <meta property="og:title" content="Schnitzeljagd – das Spiel">
 <meta property="og:description" content="Fun mit Schnitzel und Bier">
-<meta property="og:image" content="https://afc-spittal.at/schnitzeljagd-og.jpg">
+<meta property="og:image" content="https://schnitzelarcade.pages.dev/schnitzeljagd-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Titelbild: Schnitzeljagd, vier Pixelfiguren im Schnee, rundherum fliegen Schnitzel und Bier">
@@ -134,7 +134,7 @@ const SHARE_BTN = { x: 480 - 135, y: 372, w: 270, h: 36 };
 function inShare(x, y) { return state === "over" && x > SHARE_BTN.x && x < SHARE_BTN.x + SHARE_BTN.w && y > SHARE_BTN.y && y < SHARE_BTN.y + SHARE_BTN.h; }
 function rankName() { return schnitzels >= 120 ? "Schnitzelkaiser" : schnitzels >= 60 ? "Panier-Meister" : schnitzels >= 25 ? "Wirtshaus-Stammgast" : "Hungriger Anfänger"; }
 function shareResult() {
-  const url = "https://afc-spittal.at/schnitzeljagd";
+  const url = "https://schnitzelarcade.pages.dev/schnitzeljagd";
   const text = "Ich hab bei der Schnitzeljagd " + schnitzels + " Schnitzel erwischt und " + score + " Punkte gemacht (" + rankName() + ")! Schaffst du mehr?";
   if (navigator.share) { navigator.share({ title: "Schnitzeljagd – das Spiel", text, url }).catch(() => {}); return; }
   const done = () => { shareMsg = "Kopiert – einfach einfügen!"; shareMsgT = 2.5; };
