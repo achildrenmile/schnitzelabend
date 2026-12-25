@@ -8,16 +8,23 @@ Play them: https://afc-spittal.at
 | Game | Path | Source |
 |---|---|---|
 | Der Clubabend | `/schnitzelabend` | [`clubabend/`](clubabend/) |
-| Die Jahreshauptversammlung | `/jahreshauptversammlung` | `site/jahreshauptversammlung.html` |
-| Die Zufahrt | `/zufahrt` | `site/zufahrt.html` |
-| Die Lästerrunde | `/laesterrunde` | `site/laesterrunde.html` |
-| Der Sessel | `/sessel` | `site/sessel.html` |
-| Der Gartenzaun | `/gartenzaun` | `site/gartenzaun.html` |
-| Manfred ist nicht da | `/manfred` | `site/manfred.html` |
-| Das Landesgericht | `/landesgericht` | `site/landesgericht.html` |
+| Die Jahreshauptversammlung | `/jahreshauptversammlung` | [`jahreshauptversammlung/`](jahreshauptversammlung/) |
+| Die Zufahrt | `/zufahrt` | [`zufahrt/`](zufahrt/) |
+| Die Lästerrunde | `/laesterrunde` | [`laesterrunde/`](laesterrunde/) |
+| Der Sessel | `/sessel` | [`sessel/`](sessel/) |
+| Der Gartenzaun | `/gartenzaun` | [`gartenzaun/`](gartenzaun/) |
+| Manfred ist nicht da | `/manfred` | [`manfred/`](manfred/) |
+| Das Landesgericht | `/landesgericht` | [`landesgericht/`](landesgericht/) |
 | Die große Schnitzeljagd | `/schnitzeljagd` | [`schnitzeljagd/`](schnitzeljagd/) |
 
-`site/index.html` is the start page with the game list, imprint and privacy note.
+Every game has its own folder with an `index.html` and its preview image. Besides those:
+
+| Folder | Content |
+|---|---|
+| [`start/`](start/) | Start page with the game list, imprint and privacy note |
+| [`shared/`](shared/) | Font files used by the start page and the single-file games |
+
+`build.sh` puts everything together for the website. To add a game, create its folder, add it to `games` in `build.sh` and add a tile in `start/index.html`.
 
 ## Running locally
 
@@ -32,12 +39,12 @@ Then open for example http://localhost:8000/zufahrt.html. The links on the start
 
 `./build.sh <outdir>`, then upload each set flat to its Cloudflare worker (see the header of `build.sh`).
 
-Preview images (1200×630): the start page and the games in `site/` draw their own when opened with `?og`. After replacing one, raise `?v=` in the `og:image` URL.
+Preview images (1200×630): the start page and the single-file games draw their own when opened with `?og`. After replacing one, raise `?v=` in the `og:image` URL.
 
 ## Credits
 
-- Der Clubabend, original game: Sergio (OE8CXC)
-- Das Landesgericht, original game: Sergio (OE8CXC)
+- Der Clubabend, original game: [Sergio (OE8CXC)](https://github.com/Jupiter79)
+- Das Landesgericht, original game: [Sergio (OE8CXC)](https://github.com/Jupiter79); defendant, charge and lines changed for this site
 - Everything else, voices and hosting: Michael Linder, built with Claude Code
-- Font: Press Start 2P, SIL Open Font License ([`site/font-OFL.txt`](site/font-OFL.txt))
+- Font: Press Start 2P, SIL Open Font License ([`shared/font-OFL.txt`](shared/font-OFL.txt))
 - Code: [MIT License](LICENSE)
