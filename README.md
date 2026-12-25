@@ -3,7 +3,7 @@
 *Es geht immer nur ums Schnitzel.* Small retro browser games in German, satire around schnitzel, beer and amateur radio.
 No tracking, no cookies, no dependencies. All clubs and characters are made up.
 
-Play them: https://schnitzelarcade.pages.dev (the old address afc-spittal.at redirects there)
+Play them: https://schnitzelarcade.pages.dev
 
 | Game | Path | Source |
 |---|---|---|
