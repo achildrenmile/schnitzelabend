@@ -44,7 +44,7 @@ Only an idea, no code? [Open an issue](https://github.com/achildrenmile/schnitze
 1. Fork the repo and change something on a branch.
 2. Run the tests (below) and play your change, also on a phone.
 3. Open a pull request to `main`. GitHub runs the same tests; they have to be green.
-4. Michael reviews and merges.
+4. The maintainer reviews and merges.
 5. GitHub Actions ([`site.yml`](.github/workflows/site.yml)) builds and tests again, uploads the site to Cloudflare Pages and compares every live file with the build. A few minutes later the change is on https://schnitzelarcade.pages.dev.
 
 **Did it work?** See the [Actions tab](https://github.com/achildrenmile/schnitzelarcade/actions). A red `check` means nothing was uploaded. A red `deploy` means the upload or the comparison with the live site failed; read its log.
@@ -88,6 +88,6 @@ Preview images (1200×630): the start page and the single-file games draw their 
 
 - Der Clubabend, original game: [Sergio (OE8CXC)](https://github.com/Jupiter79)
 - Das Landesgericht, original game: [Sergio (OE8CXC)](https://github.com/Jupiter79); defendant, charge and lines changed for this site
-- Everything else, voices and hosting: Michael Linder, built with Claude Code
+- Everything else: built with Claude Code
 - Font: Press Start 2P, SIL Open Font License ([`shared/font-OFL.txt`](shared/font-OFL.txt))
 - Code: [MIT License](LICENSE)

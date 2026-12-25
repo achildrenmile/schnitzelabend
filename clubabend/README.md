@@ -11,7 +11,6 @@ The game is in German. The club and all characters are made up.
 ## Credits
 
 - Original game: [Sergio (OE8CXC)](https://github.com/Jupiter79)
-- Voices, self-hosted font, imprint and hosting: Michael Linder
 
 ## Playing
 
