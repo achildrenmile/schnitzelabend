@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die Jahreshauptversammlung</title>
+  <meta name="description" content="Retro-Spiel: Bei der Jahreshauptversammlung werden die Ämter vergeben. Wer sich zuerst bewegt, ist gewählt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/jahreshauptversammlung">
+  <meta property="og:title" content="Die Jahreshauptversammlung">
+  <meta property="og:description" content="Wer sich zuerst bewegt, ist gewählt. Ein Retro-Spiel über das Stillsitzen.">
+  <meta property="og:image" content="https://afc-spittal.at/jahreshauptversammlung-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Die Jahreshauptversammlung, Pixelfiguren am Versammlungstisch, vorne der Obmann">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    body.og .bar { display: none; }
+    body.og { padding: 0; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Die Jahreshauptversammlung, Retro-Spiel"></canvas>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  // ---------- sound (tiny WebAudio blips) ----------
+  let ac = null, soundOn = true;
+  try { soundOn = localStorage.getItem('jhv-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); try { localStorage.setItem('jhv-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); }
+  function tone(f, d, type, vol, slide) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  function noise(d, vol) {
+    if (!soundOn || !ac) return;
+    const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (Math.random() < 0.3 ? 1 : 0.2) * (1 - i / n);
+    const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = vol || 0.12; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start();
+  }
+  const sfx = {
+    act: () => tone(520, 0.07, 'square', 0.04, 380),
+    warn: () => tone(180, 0.18, 'triangle', 0.08, 140),
+    look: () => tone(330, 0.12, 'square', 0.05, 440),
+    buzz: () => { tone(90, 0.25, 'sawtooth', 0.03); },
+    caught: () => { tone(440, 0.15, 'square', 0.06, 220); setTimeout(() => tone(220, 0.35, 'square', 0.06, 110), 150); },
+    applause: () => noise(1.4, 0.1),
+    win: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.14, 'square', 0.05), i * 110)),
+  };
+
+  // ---------- data ----------
+  const OFFICES = ['Kassier', 'Schriftführer', 'Kassaprüfer', 'Jugendreferent', 'Ausflugsorganisator', 'Zeugwart', 'Webmaster', 'Obmann-Stellvertreter', 'Obmann'];
+  const NPCS = [
+    { name: 'Franz', hair: '#d9d9d9', skin: '#f0c4a0', shirt: '#5a6f3a', glasses: true, bald: true },
+    { name: 'Gerti', hair: '#8a4b2a', skin: '#f3c9a8', shirt: '#9b3b5a', long: true },
+    { name: 'Sepp', hair: '#3b2a1e', skin: '#e8b48c', shirt: '#2f4f7f', beard: true },
+    { name: 'Hannelore', hair: '#e8e0cf', skin: '#f3d0b4', shirt: '#6b4f8a', long: true, glasses: true },
+    { name: 'Kurt', hair: '#6b6b6b', skin: '#e9b995', shirt: '#7a5a2a', mustache: true },
+  ];
+  const PLAYER = { name: 'DU', hair: '#a8642a', skin: '#f0c4a0', shirt: '#c8912f', player: true };
+  // seats: x of each person behind the table, player in the middle
+  const SEATS = [300, 410, 520, 630, 740, 850];
+  const PEOPLE = [NPCS[0], NPCS[1], PLAYER, NPCS[2], NPCS[3], NPCS[4]];
+  const EVENTS = {
+    fly: { label: 'FLIEGE AUF DER NASE!', act: 'wegpusten', rate: 7 },
+    beer: { label: 'DAS BIER WIRD WARM!', act: 'Schluck nehmen', rate: 4 },
+    phone: { label: 'HANDY BRUMMT!', act: 'wegdrücken', rate: 6 },
+    nudge: { label: 'NACHBAR STÖSST DICH AN!', act: 'zurechtrücken', rate: 5 },
+    sneeze: { label: 'NIESREIZ!', act: 'Nase reiben', rate: 8 },
+    itch: { label: 'ES JUCKT AM RÜCKEN!', act: 'kratzen', rate: 5 },
+  };
+
+  // ---------- state ----------
+  let best = 0; try { best = parseInt(localStorage.getItem('jhv-best') || '0', 10) || 0; } catch (e) {}
+  const S = { scene: 'title', t: 0 };
+  function newGame() {
+    S.scene = 'play'; S.round = 0; S.titles = PEOPLE.map(() => []); startRound();
+  }
+  function startRound() {
+    const k = S.round;
+    S.phase = 'ask'; S.phaseT = 2.4; S.roundT = 0;
+    S.roundDur = 9 + k * 2.2;
+    S.base = 3 + k * 0.7;
+    S.safe = [Math.max(1.3, 3.4 - k * 0.22), Math.max(2.2, 5 - k * 0.3)];
+    S.watch = [1.2 + k * 0.12, 2.0 + k * 0.2];
+    S.warnLen = Math.max(0.38, 0.95 - k * 0.07);
+    S.fake = Math.min(0.35, k * 0.05);
+    S.meter = 0; S.events = []; S.nextEvent = rnd(1.5, 3); S.cool = 0; S.actAnim = 0;
+    S.npcTwitch = PEOPLE.map(() => 0); S.loser = -1; S.msg = ''; S.flash = 0;
+    S.say = 'Wer übernimmt das Amt: ' + OFFICES[k].toUpperCase() + '?';
+    S.sayT = 2.4;
+  }
+  function setPhase(p, len) { S.phase = p; S.phaseT = len; }
+
+  function playerAct() {
+    if (S.scene === 'title' || S.scene === 'over' || S.scene === 'won') { if (S.scene !== 'title' && S.t - S.endT < 0.8) return; newGame(); return; }
+    if (S.scene !== 'play' || S.phase === 'elected' || S.phase === 'ask') return;
+    if (S.cool > 0) return;
+    if (S.phase === 'watch') { caught('Du hast dich bewegt!'); return; }
+    S.meter = Math.max(0, S.meter - 40); S.cool = 0.55; S.actAnim = 0.45;
+    if (S.events.length) S.events.shift();
+    sfx.act();
+  }
+  function caught(reason) {
+    S.phase = 'elected'; S.loser = 2; S.phaseT = 3.2; S.msg = reason; S.flash = 0.4;
+    S.say = 'Einstimmig gewählt! Gratuliere zum Amt: ' + OFFICES[S.round] + '!'; S.sayT = 3.2;
+    S.titles[2].push(OFFICES[S.round]); sfx.caught(); setTimeout(sfx.applause, 350);
+  }
+  function npcElected() {
+    // prefer someone with few offices so far, but allow piling up
+    const cand = [0, 1, 3, 4, 5].sort((a, b) => S.titles[a].length - S.titles[b].length + rnd(-1.2, 1.2));
+    const i = cand[0];
+    S.phase = 'elected'; S.loser = i; S.phaseT = 2.8; S.npcTwitch[i] = 1;
+    const what = pick(['hat sich am Ohr gekratzt', 'hat nach dem Bier gegriffen', 'hat gehustet', 'hat aufs Handy geschaut', 'hat genickt', 'ist am Sessel gerutscht']);
+    const again = S.titles[i].length ? ' Schon wieder!' : '';
+    S.msg = PEOPLE[i].name + ' ' + what + '!' + again;
+    S.say = 'Danke, ' + PEOPLE[i].name + '! Einstimmig: ' + OFFICES[S.round] + '!'; S.sayT = 2.8;
+    S.titles[i].push(OFFICES[S.round]); sfx.applause();
+  }
+
+  // ---------- input ----------
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    if (e.code === 'Space' || e.code === 'Enter' || e.key === ' ') { e.preventDefault(); unlock(); playerAct(); }
+  });
+  cv.addEventListener('pointerdown', (e) => { e.preventDefault(); unlock(); playerAct(); });
+
+  // ---------- update ----------
+  function update(dt) {
+    S.t += dt;
+    if (S.scene !== 'play') return;
+    S.cool = Math.max(0, S.cool - dt); S.actAnim = Math.max(0, S.actAnim - dt); S.flash = Math.max(0, S.flash - dt);
+    S.sayT = Math.max(0, S.sayT - dt);
+    for (let i = 0; i < S.npcTwitch.length; i++) S.npcTwitch[i] = Math.max(0, S.npcTwitch[i] - dt * 0.6);
+    S.phaseT -= dt;
+
+    if (S.phase === 'elected') {
+      if (S.phaseT <= 0) {
+        if (S.loser === 2) { S.scene = 'over'; S.endT = S.t; S.score = S.round; saveBest(); }
+        else if (S.round >= OFFICES.length - 1) { S.scene = 'won'; S.endT = S.t; S.score = OFFICES.length; saveBest(); sfx.win(); }
+        else { S.round++; startRound(); }
+      }
+      return;
+    }
+    if (S.phase === 'ask') { if (S.phaseT <= 0) { setPhase('read', rnd(S.safe[0], S.safe[1])); } return; }
+
+    S.roundT += dt;
+    // fidgeting
+    let rate = S.base; for (const ev of S.events) rate += EVENTS[ev].rate;
+    S.meter += rate * dt;
+    if (S.meter >= 100) { S.meter = 100; caught('Du hast es nicht mehr ausgehalten!'); return; }
+    S.nextEvent -= dt;
+    if (S.nextEvent <= 0) {
+      const free = Object.keys(EVENTS).filter((k) => !S.events.includes(k));
+      if (free.length && S.events.length < 2) { S.events.push(pick(free)); sfx.buzz(); }
+      S.nextEvent = rnd(2.2, 4.2) - Math.min(1.2, S.round * 0.12);
+    }
+    // NPCs fidget visibly while the chairman reads
+    if (S.phase === 'read' && Math.random() < dt * 1.5) S.npcTwitch[pick([0, 1, 3, 4, 5])] = 0.6;
+
+    if (S.phase === 'read' && S.phaseT <= 0) { setPhase('warn', S.warnLen); sfx.warn(); }
+    else if (S.phase === 'warn' && S.phaseT <= 0) {
+      if (Math.random() < S.fake) { setPhase('read', rnd(S.safe[0] * 0.6, S.safe[1] * 0.8)); S.say = pick(['Ähm … wo war ich?', 'Moment, die Brille …', 'Wo ist denn Seite drei?']); S.sayT = 1.4; }
+      else { setPhase('watch', rnd(S.watch[0], S.watch[1])); sfx.look(); S.say = pick(['Also …?', 'Niemand?', 'Meldet sich wer?', 'Ich warte …', 'Na?']); S.sayT = 1.5;
+        if (S.roundT >= S.roundDur) { S.phaseT = 0.9; S.pendingNpc = true; } }
+    } else if (S.phase === 'watch' && S.phaseT <= 0) {
+      if (S.pendingNpc) { S.pendingNpc = false; npcElected(); return; }
+      setPhase('read', rnd(S.safe[0], S.safe[1])); S.say = pick(['Gut, dann lese ich weiter …', 'Laut Paragraf vier …', 'Zum Tagesordnungspunkt …', 'Der Kassabericht …']); S.sayT = 1.3;
+    }
+  }
+  function saveBest() { if (S.score > best) { best = S.score; try { localStorage.setItem('jhv-best', String(best)); } catch (e) {} } }
+
+  // ---------- drawing ----------
+  function room() {
+    r(0, 0, W, H, '#5b3a22');
+    for (let x = 0; x < W; x += 48) r(x, 0, 4, 250, '#4a2e1a');        // wood paneling
+    r(0, 250, W, 8, '#3a2414');
+    r(0, 258, W, H - 258, '#2d1c10');                                    // floor
+    // window
+    r(820, 40, 110, 120, '#3a2414'); r(828, 48, 94, 104, '#1d2a4a'); r(873, 48, 4, 104, '#3a2414'); r(828, 98, 94, 4, '#3a2414');
+    r(845, 62, 6, 6, '#f6e7a1'); r(900, 70, 4, 4, '#f6e7a1');
+    // banner
+    r(250, 26, 520, 58, '#7a1f1f'); r(250, 26, 520, 6, '#a83232'); r(250, 78, 520, 6, '#4f1212');
+    txt('JAHRESHAUPTVERSAMMLUNG', 510, 64, 16, '#f6c453');
+    // antlers / picture
+    r(60, 50, 90, 70, '#3a2414'); r(66, 56, 78, 58, '#6f8a5a'); r(66, 92, 78, 22, '#4f6a3e'); r(100, 70, 14, 22, '#e8d8bf');
+    // clock
+    r(740, 100, 40, 40, '#e8d8bf'); r(758, 106, 4, 16, '#222'); r(760, 120, 12, 3, '#222');
+  }
+  function person(p, x, y, i, look) {
+    const tw = S.npcTwitch ? S.npcTwitch[i] : 0;
+    const dx = tw > 0 ? Math.round(Math.sin(S.t * 40) * 3 * tw) : 0;
+    const act = p.player && S.actAnim > 0;
+    const bob = act ? Math.round(Math.sin(S.actAnim * 30) * 3) : 0;
+    x += dx; y += bob;
+    // body
+    r(x - 30, y + 30, 60, 70, p.shirt); r(x - 30, y + 30, 60, 8, 'rgba(0,0,0,.15)');
+    // arms on the table
+    r(x - 38, y + 60, 12, 40, p.shirt); r(x + 26, y + 60, 12, 40, p.shirt);
+    if (act) { r(x + 22, y - 6, 12, 40, p.shirt); r(x + 22, y - 12, 12, 10, p.skin); }
+    // head
+    r(x - 18, y - 10, 36, 40, p.skin);
+    if (p.bald) { r(x - 20, y - 2, 6, 16, p.hair); r(x + 14, y - 2, 6, 16, p.hair); }
+    else { r(x - 20, y - 16, 40, 12, p.hair); if (p.long) { r(x - 22, y - 8, 8, 38, p.hair); r(x + 14, y - 8, 8, 38, p.hair); } }
+    // eyes: everyone stares at the chairman when he looks
+    const ex = look ? -3 : 0;
+    r(x - 10 + ex, y + 4, 6, 6, '#fff'); r(x + 4 + ex, y + 4, 6, 6, '#fff');
+    r(x - 9 + ex - (look ? 1 : 0), y + 6, 3, 3, '#222'); r(x + 5 + ex - (look ? 1 : 0), y + 6, 3, 3, '#222');
+    if (p.glasses) { ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.strokeRect(x - 12 + ex, y + 2, 10, 10); ctx.strokeRect(x + 2 + ex, y + 2, 10, 10); }
+    if (p.beard) r(x - 16, y + 18, 32, 14, '#3b2a1e');
+    if (p.mustache) r(x - 9, y + 17, 18, 4, '#555');
+    r(x - 5, y + 22, 10, 2, '#8a4a3a'); // mouth
+    // events on the player
+    if (p.player && S.events) {
+      if (S.events.includes('fly')) { const fx = x + 2 + Math.sin(S.t * 18) * 2; r(fx, y + 12, 4, 4, '#111'); r(fx - 3, y + 10, 3, 2, 'rgba(255,255,255,.7)'); r(fx + 4, y + 10, 3, 2, 'rgba(255,255,255,.7)'); }
+      if (S.events.includes('sneeze')) { r(x - 2, y + 12, 4, 6, '#e07a6a'); }
+      if (S.events.includes('phone')) { const v = Math.sin(S.t * 50) > 0 ? 1 : -1; r(x + 44 + v, y + 86, 14, 22, '#222'); r(x + 46 + v, y + 88, 10, 14, '#4fa3ff'); }
+      if (S.events.includes('itch')) { txt('*', x - 34, y + 40 + Math.sin(S.t * 10) * 3, 12, '#f6c453'); }
+      if (S.events.includes('nudge')) { r(x - 64, y + 70, 24, 10, PEOPLE[1].shirt); }
+    }
+    // offices won so far
+    const t = S.titles ? S.titles[i] : [];
+    if (t && t.length) {
+      const label = t.length > 1 ? t[t.length - 1].toUpperCase() + ' +' + (t.length - 1) : t[0].toUpperCase();
+      ctx.font = '7px ' + FONT; const w = Math.max(60, ctx.measureText(label).width + 10);
+      r(x - w / 2, y - 40, w, 14, '#f6c453'); txt(label, x, y - 30, 7, '#3a2414');
+    }
+  }
+  function beer(x, y, warm) {
+    r(x, y, 16, 24, warm ? '#d9a441' : '#f2c14e'); r(x, y - 6, 16, 8, '#fffdf5'); r(x + 16, y + 4, 5, 12, '#d9d9d9');
+  }
+  function table() {
+    r(250, 360, 660, 26, '#7a4a24'); r(250, 360, 660, 6, '#9b6030'); r(250, 386, 660, 90, '#5a3519');
+    for (let i = 0; i < SEATS.length; i++) beer(SEATS[i] + 22, 336, PEOPLE[i].player && S.events && S.events.includes('beer'));
+    // papers on the table
+    r(395, 350, 30, 8, '#e8e0cf'); r(700, 350, 30, 8, '#e8e0cf');
+  }
+  function chairman() {
+    const x = 140, y = 230;
+    const ph = S.phase || 'read';
+    // lectern
+    r(x - 50, y + 120, 100, 150, '#6b3f1d'); r(x - 56, y + 110, 112, 14, '#8a5428');
+    // body
+    r(x - 34, y + 30, 68, 96, '#2a2f3a'); r(x - 6, y + 30, 12, 50, '#9b2b2b'); // tie
+    r(x - 18, y - 12, 36, 42, '#efc4a0'); r(x - 20, y - 18, 40, 10, '#9a9a9a');
+    const reading = ph === 'read' || ph === 'ask';
+    if (reading) {
+      // head down, eyes on the paper, paper held up
+      r(x - 10, y + 6, 8, 3, '#222'); r(x + 2, y + 6, 8, 3, '#222');
+      r(x - 26, y + 40, 52, 36, '#f3ecd8'); r(x - 20, y + 48, 40, 3, '#999'); r(x - 20, y + 56, 34, 3, '#999'); r(x - 20, y + 64, 38, 3, '#999');
+    } else if (ph === 'warn') {
+      r(x - 10, y + 4, 8, 6, '#fff'); r(x + 2, y + 4, 8, 6, '#fff'); r(x - 8, y + 6, 4, 4, '#222'); r(x + 4, y + 6, 4, 4, '#222');
+      r(x - 26, y + 70, 52, 30, '#f3ecd8');
+    } else {
+      // staring at the table
+      r(x - 12, y + 0, 11, 11, '#fff'); r(x + 1, y + 0, 11, 11, '#fff'); r(x - 4, y + 3, 5, 5, '#111'); r(x + 7, y + 3, 5, 5, '#111');
+      r(x - 13, y - 4, 12, 3, '#555'); r(x + 1, y - 4, 12, 3, '#555');
+      r(x - 26, y + 96, 52, 20, '#f3ecd8');
+    }
+    r(x - 6, y + 22, 12, 3, '#8a4a3a');
+  }
+  function bubble(s, x, y) {
+    ctx.font = '11px ' + FONT;
+    const words = s.split(' '), lines = []; let cur = '';
+    for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > 330) { lines.push(cur); cur = w; } else cur = t; }
+    if (cur) lines.push(cur);
+    const w = Math.min(360, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 24), h = lines.length * 18 + 16;
+    r(x, y, w, h, '#fffdf5'); r(x, y, w, 3, '#3a2414'); r(x, y + h - 3, w, 3, '#3a2414'); r(x, y, 3, h, '#3a2414'); r(x + w - 3, y, 3, h, '#3a2414');
+    r(x + 20, y + h, 12, 10, '#fffdf5');
+    lines.forEach((l, i) => txt(l, x + 12, y + 24 + i * 18, 11, '#2b1d12', 'left'));
+  }
+  function hud() {
+    // office and round
+    r(0, 486, W, 54, 'rgba(20,13,8,.92)');
+    txt('AMT ' + (S.round + 1) + '/' + OFFICES.length + ': ' + OFFICES[S.round].toUpperCase(), 16, 508, 11, '#f6c453', 'left');
+    // fidget meter
+    txt('ZAPPELN', 16, 530, 9, '#e8d8bf', 'left');
+    r(96, 520, 220, 12, '#3a2414'); const m = S.meter / 100;
+    r(96, 520, 220 * m, 12, m > 0.75 ? '#e84855' : m > 0.5 ? '#f6a23a' : '#6fe08a');
+    // chairman status
+    const ph = S.phase;
+    const st = ph === 'watch' ? ['SCHAUT HER – STILL!', '#e84855'] : ph === 'warn' ? ['ER BLICKT AUF …', '#f6a23a'] : ph === 'elected' ? ['ABSTIMMUNG', '#f6c453'] : ['LIEST VOR – JETZT DARFST DU', '#6fe08a'];
+    txt(st[0], W - 16, 508, 11, st[1], 'right');
+    const ev = S.events[0];
+    if (ev && ph !== 'elected') txt(EVENTS[ev].label + ' (Taste: ' + EVENTS[ev].act + ')', W - 16, 530, 8, '#e8d8bf', 'right');
+    else txt('LEERTASTE / TIPPEN = bewegen', W - 16, 530, 8, '#b9a78c', 'right');
+    if (ph === 'watch') { ctx.strokeStyle = 'rgba(232,72,85,' + (0.5 + 0.3 * Math.sin(S.t * 12)) + ')'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, W - 8, H - 8); }
+  }
+  function scene() {
+    room(); chairman();
+    const look = S.scene === 'play' && (S.phase === 'watch' || S.phase === 'warn');
+    for (let i = 0; i < PEOPLE.length; i++) person(PEOPLE[i], SEATS[i], 280, i, look);
+    table();
+    // marker over the player
+    const px = SEATS[2]; const ay = 238 + Math.sin(S.t * 4) * 3;
+    r(px - 22, ay - 16, 44, 18, '#f6c453'); txt('DU', px, ay - 2, 10, '#3a2414'); r(px - 5, ay + 2, 10, 6, '#f6c453');
+  }
+  function panel(lines, y0) {
+    r(160, y0, 640, lines.length * 30 + 40, 'rgba(26,18,12,.94)');
+    ctx.strokeStyle = '#f6c453'; ctx.lineWidth = 4; ctx.strokeRect(160, y0, 640, lines.length * 30 + 40);
+    lines.forEach((l, i) => txt(l[0], W / 2, y0 + 40 + i * 30, l[1], l[2] || '#e8d8bf'));
+  }
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    if (S.scene === 'title') {
+      S.titles = null; S.events = null; S.npcTwitch = null; S.phase = 'read';
+      scene();
+      bubble('Wer übernimmt heuer die Kassa?', 190, 120);
+      r(150, 392, 660, 140, 'rgba(26,18,12,.95)'); ctx.strokeStyle = '#f6c453'; ctx.lineWidth = 4; ctx.strokeRect(150, 392, 660, 140);
+      txt('WER SICH ZUERST BEWEGT, IST GEWÄHLT.', W / 2, 424, 13, '#f6c453');
+      txt('Kratzen, trinken, Fliege verscheuchen: nur solange der Obmann vorliest.', W / 2, 450, 8, '#e8d8bf');
+      txt('Schaut er her: stillhalten!', W / 2, 470, 9, '#e84855');
+      txt(OG ? 'Ein Retro-Spiel über das Stillsitzen' : '▶ LEERTASTE ODER TIPPEN ZUM START', W / 2, 500, 11, '#6fe08a');
+      if (best && !OG) txt('Rekord: ' + best + ' Ämter überstanden', W / 2, 520, 8, '#b9a78c');
+      return;
+    }
+    scene();
+    if (S.scene === 'play') {
+      if (S.sayT > 0 && S.say) bubble(S.say, 190, 120);
+      if (S.phase === 'elected' && S.msg) {
+        const lx = SEATS[S.loser];
+        r(lx - 6, 196, 12, 22, '#e84855'); r(lx - 6, 222, 12, 8, '#e84855');
+        txt(S.msg, W / 2, 470, 11, '#fffdf5');
+      }
+      hud();
+      if (S.flash > 0) { r(0, 0, W, H, 'rgba(255,255,255,' + (S.flash * 1.5) + ')'); }
+      return;
+    }
+    if (S.scene === 'over') {
+      const n = S.score;
+      panel([
+        ['GEWÄHLT!', 22, '#e84855'],
+        ['Du bist jetzt ' + OFFICES[S.round] + '.', 12],
+        [S.msg, 10, '#b9a78c'],
+        ['', 8],
+        [n === 0 ? 'Gleich beim ersten Amt erwischt.' : 'Überstanden: ' + n + (n === 1 ? ' Amt' : ' Ämter'), 12, '#f6c453'],
+        ['Rekord: ' + best, 9, '#b9a78c'],
+        ['', 8],
+        ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 11, '#6fe08a'],
+      ], 110);
+      return;
+    }
+    if (S.scene === 'won') {
+      panel([
+        ['ALLE ÄMTER VERGEBEN!', 20, '#6fe08a'],
+        ['Kein einziges hast du übernommen.', 11],
+        ['', 8],
+        ['EHRENMITGLIED OHNE FUNKTION', 14, '#f6c453'],
+        ['Gratuliere!', 12],
+        ['', 8],
+        ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 11, '#6fe08a'],
+      ], 120);
+    }
+  }
+
+  window.__jhv = { S, newGame, playerAct, update, draw };
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    update(dt); draw(); requestAnimationFrame(frame);
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

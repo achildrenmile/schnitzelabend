@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Der Gartenzaun</title>
+  <meta name="description" content="Retro-Spiel: Zwei Nachbarn funken über den Gartenzaun. So wenig Leistung wie möglich, aber der Funkspruch muss ankommen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/gartenzaun">
+  <meta property="og:title" content="Der Gartenzaun">
+  <meta property="og:description" content="Zwei Funker, zwei Meter, zwei Riesenmasten. So wenig Leistung wie möglich, aber der Funkspruch muss ankommen.">
+  <meta property="og:image" content="https://afc-spittal.at/gartenzaun-og.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Der Gartenzaun, zwei Pixel-Nachbarn mit Handfunkgeräten und riesigen Antennenmasten stehen direkt nebeneinander am Zaun">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+    #pad { display: none; width: 100%; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #pad button { font: inherit; font-size: 15px; line-height: 1.8; color: #fff; background: #a82a2a; border: 5px solid #f6c453; min-height: 150px; flex: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #pad button.on { background: #f6c453; color: #3a1f08; }
+    @media (pointer: coarse) and (orientation: portrait) { #pad { display: flex; } }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    body.og .bar, body.og #pad { display: none; }
+    body.og { padding: 0; overflow: hidden; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; flex: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Der Gartenzaun, Retro-Spiel"></canvas>
+  <div id="pad"><button type="button" id="go">START</button></div>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // ---------- sound ----------
+  let ac = null, soundOn = true;
+  try { soundOn = localStorage.getItem('zaun-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); sndBtn.blur(); try { localStorage.setItem('zaun-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+  }
+  function tone(f, d, type, vol, slide) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  function noise(d, vol, f) {
+    if (!soundOn || !ac) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), q = b.getChannelData(0); for (let i = 0; i < n; i++) q[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); l.type = 'lowpass'; l.frequency.value = f; g.gain.value = vol; s.buffer = b; s.connect(l); l.connect(g); g.connect(ac.destination); s.start();
+  }
+  const seq = (notes, gap, d, vol) => notes.forEach((f, i) => setTimeout(() => tone(f, d, 'square', vol), i * gap));
+  const sfx = {
+    letter: (p) => tone(p === 10 ? 880 : p >= 6 ? 700 : 520, 0.09, 'square', 0.035), lost: () => noise(0.22, 0.16, 2600),
+    start: () => seq([392, 523], 90, 0.1, 0.04), win: () => seq([523, 659, 784, 1047], 100, 0.14, 0.045), fail: () => seq([330, 262, 196], 150, 0.18, 0.05),
+    fuse: () => { noise(0.6, 0.5, 3000); tone(120, 0.5, 'sawtooth', 0.08, 40); }, sizzle: () => noise(0.12, 0.05, 6000), talk: () => tone(rnd(130, 190), 0.05, 'triangle', 0.05),
+  };
+
+  // ---------- data ----------
+  // keys: noise level every two letters (0..1), eased in between; the power knob uses the same scale
+  const ROUNDS = [
+    { msg: 'SERVUS NACHBAR', name: 'Ruhiger Abend', tip: 'Schattseite. Auch im Sommer ist es dunkel.', reply: 'Servus! Kommst gut an!', keys: [.2, .2, .25, .3, .24, .18, .24, .28, .22] },
+    { msg: 'WAS GIBTS HEUT ZUM ESSEN', name: 'Nasse Wäsche', tip: 'Die Leintücher hängen im Funkweg.', reply: 'Schnitzel! Wie immer.', prop: 'wash', keys: [.22, .22, .36, .44, .3, .18, .22, .42, .5, .36, .2, .24, .4, .3] },
+    { msg: 'MIT ERDÄPFELSALAT ODER POMMES', name: 'Rasenroboter', tip: 'Er fährt hin und her. Und stört.', reply: 'Beides. Ist ja Sonntag!', prop: 'robo', keys: [.2, .2, .48, .52, .22, .16, .2, .54, .56, .24, .16, .3, .58, .5, .2, .2] },
+    { msg: 'IST NOCH EIN BIER KALT', name: 'Billige Lichterkette', tip: 'Das Netzteil war sehr günstig.', reply: 'Zwei. Eins ist meins!', prop: 'led', keys: [.24, .26, .46, .32, .5, .36, .56, .4, .26, .48, .34, .52, .3] },
+    { msg: 'DANN KOMM ICH JETZT RÜBER', name: 'Gewitter', tip: 'Jeder Blitz kracht im Empfänger.', reply: 'Rüber? Ist das weit?', prop: 'storm', keys: [.26, .28, .6, .4, .24, .3, .68, .5, .26, .2, .5, .72, .44, .24, .24] },
+  ];
+  const CELL = 0.46, PX = 72, HEAD = 232, LEAD = 5;       // seconds and pixels per letter, playhead, empty cells before the first letter
+  const FAIL = 0.3, FUSE = 0.9;                             // share of lost letters that forces a repeat; level that blows the fuse
+  const ease = (k) => k * k * (3 - 2 * k);
+  function floorAt(rd, u) { const q = Math.max(0, (u + 2) / 2), i = Math.min(Math.floor(q), rd.keys.length - 1), j = Math.min(i + 1, rd.keys.length - 1); return rd.keys[i] + (rd.keys[j] - rd.keys[i]) * ease(clamp(q - i, 0, 1)); }
+  const watt = (l) => Math.pow(10, -9 + 8.9 * l);        // 1 nW to just under 1 W: it is only two metres
+  function fmt(w) { const f = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.', ','); return w < 9.995e-7 ? f(w * 1e9) + ' nW' : w < 9.995e-4 ? f(w * 1e6) + ' µW' : f(w * 1000) + ' mW'; }
+
+  // ---------- state ----------
+  let best = 0; try { best = parseInt(localStorage.getItem('zaun-best') || '0', 10) || 0; } catch (e) {}
+  const S = { scene: 'title', t: 0, sceneT: 0, i: 0, score: 0, hold: false, l: 0.3, v: 0, u: -LEAD, heat: 0, out: [], trail: [], pops: [], hot: 0, tries: 0, sumW: 0, nW: 0, allW: 0, allN: 0 };
+  const go = document.getElementById('go');
+  const setScene = (s) => { S.scene = s; S.sceneT = 0; };
+  const rd = () => ROUNDS[S.i];
+  function newGame() { S.i = 0; S.score = 0; S.tries = 0; S.allW = 0; S.allN = 0; S.newBest = false; brief(); }
+  function reset() { S.l = 0.4; S.v = 0; S.u = -LEAD; S.heat = 0; S.out = []; S.trail = []; S.pops = []; S.hot = 0; S.sumW = 0; S.nW = 0; S.pts = 0; S.cell = null; }
+  function brief() { reset(); setScene('brief'); }
+  const letters = (m) => m.replace(/ /g, '').length;
+  function judge() {
+    const c = S.cell, m = rd().msg; S.cell = null; if (!c || c.i >= m.length) return;
+    const ch = m[c.i]; if (ch === ' ') { S.out[c.i] = ' '; return; }
+    const ok = c.up / c.n >= 0.6, w = c.waste / c.n, p = !ok ? 0 : w < 0.09 ? 10 : w < 0.18 ? 6 : w < 0.32 ? 3 : 1;
+    S.out[c.i] = ok ? ch : '·'; S.pts += p;
+    S.pops.push({ t: 0, s: ok ? '+' + p : 'WEG!', c: !ok ? '#ff6b5a' : p === 10 ? '#6fe08a' : p >= 6 ? '#ffe066' : '#ffb060', y: TOP + 34 });
+    if (ok) sfx.letter(p); else sfx.lost();
+  }
+  function finish(why) {
+    const m = rd().msg, lost = S.out.filter((c) => c === '·').length; S.hold = false; S.lost = lost; S.why = why; S.avg = S.nW ? S.sumW / S.nW : 0;
+    if (why === 'fuse' || lost / letters(m) > FAIL) { S.tries++; if (why === 'fuse') sfx.fuse(); else sfx.fail(); setScene('fail'); return; }
+    S.score += S.pts; S.allW += S.sumW; S.allN += S.nW; sfx.win(); setScene('ok');
+  }
+  function next() {
+    if (S.i < ROUNDS.length - 1) { S.i++; brief(); return; }
+    setScene('talk');
+  }
+  function end() { if (S.score > best) { best = S.score; S.newBest = true; try { localStorage.setItem('zaun-best', String(best)); } catch (e) {} } sfx.win(); setScene('end'); }
+  const TALK = [['l', 'Du, warum funken wir eigentlich?'], ['r', 'Wieso?'], ['l', 'Ich steh ja neben dir.'], ['r', 'Sag nochmal, da war QRM!']];
+
+  function down() {
+    unlock();
+    if (S.scene === 'play') { S.hold = true; return; }
+    if (S.sceneT < 0.45) return;
+    if (S.scene === 'title') { sfx.start(); newGame(); }
+    else if (S.scene === 'brief') { sfx.start(); S.hold = true; setScene('play'); }
+    else if (S.scene === 'ok') next();
+    else if (S.scene === 'fail') brief();
+    else if (S.scene === 'talk') { S.talk = (S.talk || 0) + 1; S.sceneT = 0; if (S.talk >= TALK.length) { S.talk = 0; end(); } else sfx.talk(); }
+    else if (S.scene === 'end') { setScene('title'); }
+  }
+  const up = () => { S.hold = false; };
+  const KEYS = [' ', 'ArrowUp', 'Enter', 'w', 'W'];
+  addEventListener('keydown', (e) => { if (!KEYS.includes(e.key) || (e.target.closest && e.target.closest('.bar'))) return; e.preventDefault(); if (!e.repeat) down(); });
+  addEventListener('keyup', (e) => { if (KEYS.includes(e.key)) up(); });
+  for (const el of [cv, go]) { el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} down(); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, up); el.addEventListener('contextmenu', (e) => e.preventDefault()); }
+  addEventListener('blur', up); document.addEventListener('visibilitychange', () => { if (document.hidden) up(); });
+
+  function update(dt) {
+    S.t += dt; S.sceneT += dt;
+    for (const p of S.pops) p.t += dt; S.pops = S.pops.filter((p) => p.t < 0.8);
+    if (S.scene !== 'play') { S.heat += (0 - S.heat) * Math.min(1, dt * 3); return; }
+    S.v = clamp(S.v + (S.hold ? 2.1 : -1.8) * dt, -0.5, 0.55); S.l += S.v * dt;
+    if (S.l < 0) { S.l = 0; S.v = 0; } if (S.l > 1) { S.l = 1; S.v = 0; }
+    S.u += dt / CELL;
+    const f = floorAt(rd(), S.u), i = Math.floor(S.u);
+    S.heat += (clamp((S.l - f - 0.06) / 0.4, 0, 1) - S.heat) * Math.min(1, dt * 5);
+    S.trail.push({ u: S.u, l: S.l, f }); while (S.trail.length && S.trail[0].u < S.u - 4) S.trail.shift();
+    if (S.cell && S.cell.i !== i) judge();
+    if (i >= rd().msg.length) { finish('done'); return; }
+    if (i >= 0) { if (!S.cell) S.cell = { i, n: 0, up: 0, waste: 0 }; S.cell.n++; if (S.l >= f) S.cell.up++; S.cell.waste += Math.max(0, S.l - f); S.sumW += watt(S.l) * dt; S.nW += dt; }
+    S.hot = S.l > FUSE ? S.hot + dt : Math.max(0, S.hot - dt * 2); if (S.hot > 0.8) { S.cell = null; finish('fuse'); return; }
+    if (S.heat > 0.55 && Math.random() < dt * 8) sfx.sizzle();
+  }
+
+  // ---------- drawing ----------
+  const TOP = 352, BOT = 532, yOf = (l) => BOT - l * (BOT - TOP - 14);
+  const GR = 330;                                            // where the two stand
+  function sky() {
+    const storm = rd().prop === 'storm' && S.scene !== 'title' && S.scene !== 'talk' && S.scene !== 'end', c = storm ? ['#14182a', '#1a1f34', '#21273e', '#282f48', '#303852'] : ['#0e1530', '#131c3a', '#1a2546', '#223052', '#2b3b5e'];
+    c.forEach((k, i) => r(0, i * 46, W, 47, k));
+    if (!storm) for (let i = 0; i < 26; i++) r(330 + (i * 71) % 310, 36 + (i * 29) % 78, 2, 2, '#8fa0c8');
+    // the shady side: the sun only shines far away, in the gap between the mountains
+    if (!storm) { const g = ctx.createRadialGradient(484, 206, 6, 484, 206, 96); g.addColorStop(0, '#ffe9a0'); g.addColorStop(0.3, 'rgba(255,190,96,.85)'); g.addColorStop(1, 'rgba(230,120,80,0)'); ctx.fillStyle = g; ctx.fillRect(384, 106, 204, 130); r(474, 188, 20, 20, '#fffbe0'); }
+    for (let x = 384; x < 588; x += 6) r(x, 214 - Math.sin((x - 384) / 65) * 8, 6, 30, storm ? '#2a3a3a' : '#a8b45a');
+    for (let x = 0; x < W; x += 8) { const d = Math.abs(x - 484), h = clamp((d - 26) * 0.78, 0, 214) + Math.sin(x * 0.05) * 7 + Math.sin(x * 0.13) * 4; if (d > 26) { r(x, 238 - h, 8, h + 4, storm ? '#10141f' : '#0b1122'); r(x, 238 - h, 8, 4, storm ? '#262e42' : '#24304e'); } }
+    r(0, 234, W, 120, '#1f4429'); for (let i = 0; i < 90; i++) r((i * 97) % W, 240 + (i * 37) % 104, 8, 3, i & 1 ? '#29553a' : '#193a24');
+    if (storm) { const k = floorAt(rd(), S.u); if (S.scene === 'play' && k > 0.5) { ctx.fillStyle = 'rgba(230,235,255,' + (0.12 + 0.18 * (Math.floor(S.t * 14) & 1)) + ')'; ctx.fillRect(0, 0, W, 236); let x = 300 + (Math.floor(S.u / 4) * 173) % 420, y = 34; for (let i = 0; i < 9; i++) { r(x, y, 7, 24, '#fff7c0'); x += (i * 7 + Math.floor(S.u)) % 3 * 14 - 14; y += 22; } }
+      for (let i = 0; i < 40; i++) r((i * 83 + S.t * 90) % W, (i * 59 + S.t * 420) % 330, 2, 11, 'rgba(180,200,240,.4)'); }
+  }
+  function house(x, c, roof, flip) {
+    r(x, 160, 170, 90, c); for (let i = 0; i < 9; i++) r(x - 14 + i * 11, 152 - i * 8, 198 - i * 22, 9, roof);
+    r(x + (flip ? 106 : 30), 184, 34, 32, '#ffe39a'); r(x + (flip ? 121 : 45), 184, 4, 32, '#6a4a2a'); r(x + (flip ? 30 : 104), 186, 34, 64, '#5a3a20');
+  }
+  function mast(x, dir, on) {                                // far too much antenna for two metres
+    r(x - 3, 44, 6, 226, '#aab0bb'); for (let y = 56; y < 262; y += 18) { r(x - 9, y, 18, 3, '#7d8490'); r(x - 9 + (y / 18 & 1) * 12, y, 5, 18, '#7d8490'); }
+    r(Math.min(x - dir * 40, x + dir * 118), 62, 158, 5, '#d5d8de');
+    for (let i = 0; i < 6; i++) { const h = 50 - i * 5; r(x - dir * 38 + dir * i * 30, 64 - h / 2, 4, h, '#e8eaee'); }
+    if (on > 0.05) for (let i = 0; i < 6; i++) if (Math.random() < on) r(x - dir * 38 + dir * i * 30 + rnd(-6, 6), 64 + rnd(-26, 26), 5, 5, '#fff3a0');
+  }
+  // the two experienced hams from the Clubabend: Manfred (left) and Herbert (right)
+  function person(x, o, zap) {                               // o.d: 1 looks right, -1 looks left
+    const y = GR, d = o.d, q = (a, b, w, h, c) => r(d > 0 ? x + a : x - a - w, y + b, w, h, c), skin = '#eeb795', dark = '#dd9c7c', z = zap > 0.35 ? zap : 0, talk = o.talk && Math.floor(S.t * 10) & 1;
+    q(-20, -40, 17, 36, o.pants); q(4, -40, 17, 36, o.pants); q(-22, -7, 22, 8, '#2a1c14'); q(3, -7, 24, 8, '#2a1c14');
+    if (o.man) {                                             // navy polo with stripes
+      q(-28, -98, 56, 60, '#1c2c50'); q(-28, -90, 56, 8, '#dfe4f0'); q(-28, -74, 56, 7, '#c8607c'); q(-28, -58, 56, 8, '#dfe4f0'); q(-22, -98, 6, 60, 'rgba(150,170,210,.4)'); q(14, -98, 6, 60, 'rgba(200,96,124,.45)');
+      q(-9, -98, 18, 7, skin); q(-2, -92, 4, 14, '#101a30'); q(-40, -98, 13, 20, '#1c2c50'); q(-40, -78, 12, 30, skin); q(-40, -62, 12, 4, '#7a4520');
+    } else {                                                 // checked shirt
+      q(-27, -98, 54, 60, '#e4eaf0'); for (let i = 0; i < 5; i++) { q(-25 + i * 11, -98, 6, 60, 'rgba(44,72,120,.75)'); q(-27, -94 + i * 12, 54, 5, 'rgba(60,92,96,.6)'); } q(-2, -98, 4, 60, '#f4f6fa'); q(-11, -100, 22, 7, '#eef2f8'); q(-6, -98, 12, 6, skin);
+      q(-39, -96, 13, 32, '#c8d8ee'); q(-38, -64, 11, 14, skin);
+    }
+    q(-22, -152, 44, 54, skin); q(-28, -130, 7, 14, dark); q(21, -130, 7, 14, dark);
+    if (o.man) {                                             // bald on top, white at the sides, red cheeks
+      q(-18, -160, 36, 9, skin); q(-9, -157, 18, 7, '#f8d8c4'); q(-28, -152, 9, 27, '#f2f2f2'); q(19, -152, 9, 27, '#f2f2f2'); q(-16, -136, 12, 3, '#b8b8b8'); q(5, -136, 12, 3, '#b8b8b8');
+      q(-12, -130, 5, 5, '#2a1c10'); q(8, -130, 5, 5, '#2a1c10'); q(-3, -128, 7, 10, dark); q(-19, -121, 10, 5, '#e08478'); q(10, -121, 10, 5, '#e08478'); q(-9, -112, 19, talk ? 9 : 4, '#7a2020'); q(-11, -114, 3, 4, '#7a2020'); q(10, -114, 3, 4, '#7a2020');
+    } else {                                                 // grey hair, glasses, strict mouth
+      if (z) for (let i = 0; i < 7; i++) q(-20 + i * 6, -158 - 30 * z - (i & 1) * 9, 4, 32 * z + 6 + (i & 1) * 9, '#a8a498'); else { q(-18, -160, 36, 9, '#a8a498'); q(-12, -163, 24, 4, '#8c887c'); }
+      q(-10, -149, 20, 6, '#f8d8c4'); q(-26, -150, 6, 24, '#b8b8b4'); q(20, -150, 6, 24, '#b8b8b4'); q(-17, -139, 13, 3, '#8c887c'); q(5, -139, 13, 3, '#8c887c');
+      const e = z ? 3 : 0; q(-20, -135 - e, 18, 13 + e, '#39424f'); q(3, -135 - e, 18, 13 + e, '#39424f'); q(-3, -130, 7, 3, '#39424f'); q(-17, -132 - e, 12, 7 + e, '#fff'); q(6, -132 - e, 12, 7 + e, '#fff'); q(-12, -131, 5, 5, '#3a6ab0'); q(10, -131, 5, 5, '#3a6ab0');
+      q(-3, -122, 7, 6, dark); q(-7, -111, 15, talk ? 9 : 3, '#8a4a44');
+    }
+    q(26, -96, 13, 24, o.man ? '#1c2c50' : '#c8d8ee'); q(29, -112, 12, 20, skin); q(26, -131, 15, 30, '#6a7280'); q(28, -129, 11, 26, '#2a303a'); q(29, -176, 4, 46, '#8a93a2'); q(30, -125, 7, 6, '#6fe08a');   // hand-held radio
+  }
+  function props(zap) {
+    const p = S.scene === 'title' || S.scene === 'talk' || S.scene === 'end' ? '' : rd().prop;
+    if (p === 'wash') { r(300, 176, 360, 3, '#d8d8d8'); for (const [x, w, c] of [[318, 54, '#e8ecf4'], [382, 40, '#c8d8f0'], [540, 46, '#f0d8d8'], [596, 52, '#e8ecf4']]) for (let i = 0; i < w; i += 6) r(x + i, 178, 6, 74 + Math.sin(S.t * 2 + i * 0.12 + x) * 5, c); r(436, 178, 20, 28, '#d05050'); r(506, 178, 20, 28, '#5080d0'); }
+    if (p === 'led') for (let i = 0; i < 24; i++) { const x = 60 + i * 37, y = 168 + Math.sin(i * 0.9) * 13; r(x, y - 5, 37, 2, '#2a2a2a'); r(x, y, 9, 11, (Math.floor(S.t * 9) + i) % 3 ? ['#ff5a5a', '#6fe08a', '#6ab0ff', '#ffe066'][i & 3] : '#2a2a2a'); }
+    // fence, right between them
+    for (let i = 0; i < 9; i++) { const y = 236 + i * 12; r(474, y, 14, 13, i & 1 ? '#c98a4a' : '#b87838'); } r(470, 228, 22, 10, '#8a5a2a');
+    for (const k of [-1, 1]) for (let i = 1; i < 3; i++) r(481 + k * i * 16 - 5, 252, 10, 86, '#a86f34');
+    r(440, 268, 82, 7, '#8a5a2a'); r(440, 312, 82, 7, '#8a5a2a');
+    // things that notice wasted power: gnome, sausages, lamp
+    const g = zap > 0.12; r(196, 292, 26, 30, '#3a6ab0'); r(200, 272, 18, 20, '#f0c49a'); r(200, 282, 18, 16, '#f4f4f4'); for (let i = 0; i < 5; i++) r(198 + i * 2.4, 266 - i * 7, 22 - i * 4.8, 8, '#d03030'); r(203, 275, 4, 4, g ? '#ffe000' : '#222'); r(211, 275, 4, 4, g ? '#ffe000' : '#222'); if (g) { for (const k of [40, 28]) { ctx.fillStyle = 'rgba(255,224,0,.16)'; ctx.beginPath(); ctx.arc(209, 278, k, 0, 6.2832); ctx.fill(); } }
+    r(734, 282, 76, 12, '#2a2d34'); r(740, 294, 5, 36, '#2a2d34'); r(799, 294, 5, 36, '#2a2d34'); for (let i = 0; i < 3; i++) r(742 + i * 22, 274, 18, 8, zap > 0.6 ? '#3a1a0a' : zap > 0.25 ? '#a04a20' : '#e8a090');
+    if (zap > 0.25) for (let i = 0; i < 5; i++) r(746 + i * 12 + Math.sin(S.t * 5 + i) * 4, 258 - ((S.t * 40 + i * 13) % 50), 6, 6, 'rgba(230,230,230,' + 0.6 * zap + ')');
+    if (p === 'robo') { const f = floorAt(rd(), S.u), x = 700 - f * 330 + (S.scene === 'play' ? 0 : Math.sin(S.t) * 60); r(x - 34, 316, 68, 20, '#e8762a'); r(x - 24, 306, 46, 12, '#3a3f48'); r(x - 28, 332, 14, 10, '#111'); r(x + 14, 332, 14, 10, '#111'); r(x - 4, 300, 8, 7, Math.floor(S.t * 6) & 1 ? '#ff3a2a' : '#5a1010'); }
+  }
+  function world(talkL, talkR) {
+    const zap = S.scene === 'title' ? (OG ? 0.2 : 0) : S.heat, tx = S.scene === 'play' ? S.l : S.scene === 'title' ? 0.35 : 0;
+    sky(); house(24, '#d8c8a0', '#8a3a2a'); house(766, '#b8c8c0', '#4a4a5a', true); mast(268, 1, zap); mast(692, -1, 0);
+    r(0, 34, W, GR + 8 - 34, 'rgba(6,10,28,.42)'); for (const x of [54, 872]) { for (const k of [46, 30]) { ctx.fillStyle = 'rgba(255,214,120,.10)'; ctx.beginPath(); ctx.arc(x + 17, 200, k, 0, 6.2832); ctx.fill(); } r(x, 184, 34, 32, '#ffe39a'); r(x + 15, 184, 4, 32, '#6a4a2a'); }
+    props(zap);
+    if (tx) for (let i = 0; i < 4; i++) { const k = (S.t * 1.6 + i / 4) % 1; ctx.strokeStyle = 'rgba(255,240,150,' + (1 - k) * (0.25 + tx * 0.7) + ')'; ctx.lineWidth = 3 + tx * 7; ctx.beginPath(); ctx.arc(426, 176, 14 + k * 130, -0.55, 0.55); ctx.stroke(); }
+    person(376, { d: 1, man: true, pants: '#4a5a7a', talk: talkL || S.scene === 'play' && S.u > 0 }, 0);
+    person(588, { d: -1, pants: '#5a4a3a', talk: talkR }, zap);
+    if (zap > 0.35 && S.scene === 'play') { txt(zap > 0.7 ? 'MEIN FERNSEHER!' : 'ZU VIEL!', 830, 150, 17, '#fff'); }
+  }
+  function wrap(s, n) { const o = ['']; for (const w of s.split(' ')) { const l = o.length - 1; if (o[l] && (o[l] + ' ' + w).length > n) o.push(w); else o[l] += (o[l] ? ' ' : '') + w; } return o; }
+  function bubble(s, cx, y, size, n, tail) {
+    const L = wrap(s, n), w = Math.max(...L.map((l) => l.length)) * size + 32, h = L.length * (size + 9) + 20, x = clamp(cx - w / 2, 12, W - w - 12);
+    r(x - 4, y - 4, w + 8, h + 8, '#2a1c10'); r(x, y, w, h, '#fffdf4'); r(tail - 9, y + h, 18, 12, '#fffdf4'); r(tail - 4, y + h + 12, 8, 8, '#fffdf4');
+    L.forEach((l, i) => txt(l, x + w / 2, y + 16 + size + i * (size + 9) - 4, size, '#2a1c10'));
+  }
+  function strip() {
+    r(0, TOP - 10, W, H - TOP + 10, '#0d1420'); r(0, TOP - 10, W, 4, '#a8742f');
+    const R = rd(), xu = (u) => HEAD + (u - S.u) * PX;
+    r(0, TOP - 4, W, yOf(FUSE) - TOP + 4, 'rgba(255,60,40,.22)');
+    for (let x = 0; x < W; x += 6) { const u = S.u + (x - HEAD) / PX, y = yOf(floorAt(R, u)); r(x, y, 6, H - y, '#39506e'); r(x, y, 6, 5, '#8fb4dc'); if ((x / 6 + Math.floor(S.t * 12) * 7) % 5 === 0) r(x, y + 12 + (x * 7 + Math.floor(S.t * 12) * 13) % 50, 6, 4, '#5a7596'); }
+    for (const p of S.trail) { const x = xu(p.u), a = yOf(p.l), b = yOf(p.f); if (a < b) r(x - 2, a, 5, b - a, p.l - p.f < 0.09 ? 'rgba(111,224,138,.5)' : p.l - p.f < 0.18 ? 'rgba(255,224,102,.45)' : 'rgba(255,110,60,.5)'); r(x - 2, a - 2, 5, 5, a < b ? '#ffffff' : '#ff5a4a'); }
+    for (let i = 0; i < R.msg.length; i++) {
+      const x = xu(i + 0.5); if (x < -40 || x > W + 40 || R.msg[i] === ' ') continue; const y = yOf(floorAt(R, i + 0.5)) - 13, o = S.out[i];
+      const c = o === '·' ? '#ff5a4a' : o ? '#6fe08a' : '#ffffff'; r(x - 19, y - 27, 38, 36, o ? 'rgba(13,20,32,.6)' : '#1c2a40'); txt(o === '·' ? 'x' : R.msg[i], x + 1, y + 5, 26, c);
+    }
+    r(HEAD - 1, TOP - 4, 3, H - TOP, 'rgba(255,255,255,.35)');
+    const y = yOf(S.l), ok = S.l >= floorAt(R, S.u); r(HEAD - 13, y - 13, 26, 26, '#0d1420'); r(HEAD - 10, y - 10, 20, 20, ok ? '#ffe066' : '#ff5a4a'); r(HEAD - 4, y - 4, 8, 8, '#fff');
+    for (const p of S.pops) { ctx.globalAlpha = 1 - p.t / 0.8; txt(p.s, HEAD - 66, p.y - p.t * 14, 20, p.c); ctx.globalAlpha = 1; }
+  }
+  function hud() {
+    r(0, 0, W, 34, 'rgba(16,10,6,.88)'); txt('FUNKSPRUCH ' + (S.i + 1) + '/5', 14, 25, 16, '#f6c453', 'left'); txt(rd().name, W / 2 + 20, 25, 16, '#e8d8bf'); txt((S.score + (S.scene === 'play' ? S.pts : 0)) + ' P', W - 14, 25, 16, '#6fe08a', 'right');
+  }
+  function meter() {
+    r(14, 46, 212, 66, 'rgba(16,10,6,.88)'); txt('LEISTUNG', 28, 68, 13, '#b9a78c', 'left'); txt(fmt(watt(S.l)), 28, 101, 25, S.heat > 0.5 || S.l > FUSE ? '#ff7a5a' : S.heat > 0.2 ? '#ffe066' : '#6fe08a', 'left');
+    if (S.l > FUSE && Math.floor(S.t * 10) & 1) { r(300, 120, 360, 44, '#8a1a10'); txt('SICHERUNG!', 480, 153, 26, '#fff'); }
+  }
+  function card(lines, y) {
+    const h = lines.reduce((a, l) => a + l[1] + 15, 26); y = y || (H - h) / 2; r(96, y - 4, W - 192, h + 8, '#a8742f'); r(100, y, W - 200, h, 'rgba(20,13,8,.96)'); let q = y + 16;
+    for (const [s, z, c] of lines) { q += z; txt(s, W / 2, q, z, c || '#e8d8bf'); q += 15; }
+  }
+  const GO = ['▶ WEITER: LEERTASTE ODER TIPPEN', 15, '#6fe08a'];
+  function title() {
+    world(); r(0, 0, W, 128, 'rgba(16,10,6,.82)');
+    const ty = OG ? 82 : 70; txt('DER GARTENZAUN', W / 2 + 5, ty + 5, 50, '#7a4a12'); txt('DER GARTENZAUN', W / 2, ty, 50, '#f6c453'); txt('Manfred und Herbert. Zwei Meter. Zwei Riesenmasten.', W / 2, ty + 38, 17, '#fff');
+    if (OG) { r(0, 352, W, 188, 'rgba(16,10,6,.92)'); S.i = 1; S.u = 4.4; S.l = 0.4; S.out = ['W', 'A', 'S', ' ']; S.trail = []; for (let u = 1; u < 4.4; u += 0.05) S.trail.push({ u, l: floorAt(ROUNDS[1], u) + 0.05 + 0.03 * Math.sin(u * 4), f: floorAt(ROUNDS[1], u) }); S.l = floorAt(ROUNDS[1], 4.4) + 0.06; strip(); S.i = 0; return; }
+    r(0, 346, W, 194, 'rgba(16,10,6,.93)');
+    txt('So wenig Leistung wie möglich.', W / 2, 386, 20, '#ffe066'); txt('Aber der Funkspruch muss ankommen!', W / 2, 418, 20, '#ffe066');
+    txt('HALTEN = mehr Leistung   LOSLASSEN = weniger', W / 2, 458, 16, '#fff');
+    if (best) txt('REKORD ' + best, W / 2, 488, 15, '#b9a78c'); if (Math.floor(S.t * 2) & 1) txt('▶ LEERTASTE ODER TIPPEN', W / 2, 520, 18, '#6fe08a');
+  }
+  const MAX = ROUNDS.reduce((a, q) => a + letters(q.msg) * 10, 0);
+  function draw() {
+    ctx.imageSmoothingEnabled = false; sync();
+    if (S.scene === 'title') { title(); return; }
+    if (S.scene === 'talk') { const q = TALK[S.talk || 0], L = q[0] === 'l', on = S.sceneT < 1.3; world(L && on, !L && on); r(0, 338, W, 202, '#1b3c25'); r(0, 338, W, 4, '#29553a'); bubble(q[1], L ? 330 : 640, 48, 21, 18, L ? 376 : 588); r(0, H - 48, W, 48, 'rgba(16,10,6,.9)'); txt(GO[0], W / 2, H - 17, 15, GO[2]); return; }
+    if (S.scene === 'end') {
+      world(); const p = S.score / MAX;
+      card([[S.newBest ? 'NEUER REKORD!' : 'ALLES ANGEKOMMEN!', 28, '#6fe08a'], [S.score + ' von ' + MAX + ' Punkten', 20, '#f6c453'], ['Im Schnitt ' + fmt(S.allN ? S.allW / S.allN : 0) + ' für zwei Meter', 16], ['Wiederholungen: ' + S.tries, 16], ['', 2],
+        ['Titel: ' + (p > 0.82 ? 'Nanowatt-Flüsterer' : p > 0.6 ? 'Sparefroh am Regler' : p > 0.35 ? 'Freund der Endstufe' : 'Hausherr vom Umspannwerk'), 19, '#ffe066'], ['Leistung ohne Funk: 0 W. Einfach reden!', 15, '#b9a78c'], ['', 2], ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 15, '#6fe08a']]); return;
+    }
+    world(false, S.scene === 'ok' && S.sceneT < 1.5); strip(); hud();
+    if (S.scene === 'brief') card([['FUNKSPRUCH ' + (S.i + 1) + ': ' + rd().name, 22, '#f6c453'], [rd().tip, 17], ['„' + rd().msg + '“', rd().msg.length > 25 ? 20 : 22, '#fff'], [S.i ? 'Knapp über dem Rauschen bleiben!' : 'Bleib knapp über der blauen Linie!', 17, '#ffe066'], ['▶ HALTEN = MEHR LEISTUNG', 18, '#6fe08a']], 100);
+    if (S.scene === 'play') { meter(); const s = S.out.join(''); if (s.trim()) bubble(s, 700, 46, 19, 19, 588); }
+    if (S.scene === 'ok') { bubble(rd().reply, 660, 46, 20, 18, 588); card([[S.lost ? 'ANGEKOMMEN! ' + S.lost + ' Buchstaben weg' : 'ALLES ANGEKOMMEN!', 21, '#6fe08a'], ['+' + S.pts + ' Punkte', 21, '#f6c453'], ['Im Schnitt ' + fmt(S.avg), 17], GO], 366); }
+    if (S.scene === 'fail') { const f = S.why === 'fuse'; if (f) r(0, 34, W, 308, 'rgba(0,0,0,.6)'); bubble(f ? 'Hallo? Strom weg!' : 'Was? Nochmal, bitte!', 660, 46, 20, 18, 588); card([[f ? 'SICHERUNG DRAUSSEN!' : 'NICHT ANGEKOMMEN!', 24, '#ff7a5a'], [f ? 'Mit ' + fmt(watt(S.l)) + '! Für zwei Meter!' : S.lost + ' von ' + letters(rd().msg) + ' Buchstaben im Rauschen', 16], [f ? 'Früher loslassen!' : 'Ein bissl mehr Leistung!', 17, '#ffe066'], ['▶ NOCHMAL SENDEN', 17, '#6fe08a']], 360); }
+  }
+  let lab = '';
+  function sync() { const l = S.scene === 'title' ? 'START' : S.scene === 'play' || S.scene === 'brief' ? 'HALTEN = MEHR LEISTUNG' : S.scene === 'fail' ? 'NOCHMAL' : 'WEITER'; if (l !== lab) { lab = l; go.textContent = l; } go.classList.toggle('on', S.scene === 'play' && S.hold); }
+
+  window.__zaun = { S, ROUNDS, CELL, down, up, update, draw, newGame, brief, setScene, floorAt, fmt, watt, MAX };
+  let last = performance.now();
+  function frame(now) { const dt = clamp((now - last) / 1000, 0, 0.05); last = now; if (!window.__zaun.manual) { update(dt); draw(); } requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

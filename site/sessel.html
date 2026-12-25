@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Der Sessel</title>
+  <meta name="description" content="Retro-Spiel: Du bist der Obmannsessel. Wer auf dir sitzt, wird wichtig. Schleudere sie in die Torte, bevor sie vor Wichtigkeit platzen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/sessel">
+  <meta property="og:title" content="Der Sessel">
+  <meta property="og:description" content="Wer sitzt, wird wichtig. Ein Retro-Spiel mit Schleudersitz.">
+  <meta property="og:image" content="https://afc-spittal.at/sessel-og.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Der Sessel, eine aufgeblasene Pixelfigur fliegt vom roten Obmannsessel durch den Gasthaussaal">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+    #pad { display: none; width: 100%; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #pad button { font: inherit; font-size: 15px; line-height: 1.8; color: #fff; background: #a82a2a; border: 5px solid #f6c453; min-height: 150px; flex: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #pad button.on { background: #f6c453; color: #3a1f08; }
+    @media (pointer: coarse) and (orientation: portrait) { #pad { display: flex; } }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    body.og .bar, body.og #pad { display: none; }
+    body.og { padding: 0; overflow: hidden; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; flex: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Der Sessel, Retro-Spiel"></canvas>
+  <div id="pad"><button type="button" id="go">START</button></div>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+  // ---------- sound ----------
+  let ac = null, soundOn = true;
+  try { soundOn = localStorage.getItem('ses-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); sndBtn.blur(); try { localStorage.setItem('ses-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+  }
+  function tone(f, d, type, vol, slide) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  function noise(d, vol, f) {
+    if (!soundOn || !ac) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), q = b.getChannelData(0); for (let i = 0; i < n; i++) q[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); l.type = 'lowpass'; l.frequency.value = f; g.gain.value = vol; s.buffer = b; s.connect(l); l.connect(g); g.connect(ac.destination); s.start();
+  }
+  const seq = (notes, gap, d, vol, type) => notes.forEach((f, i) => setTimeout(() => tone(f, d, type || 'square', vol), i * gap));
+  const sfx = {
+    sit: () => tone(200, 0.12, 'triangle', 0.09, 90), creak: (p) => tone(150 + p * 500, 0.06, 'sawtooth', 0.025, 190 + p * 560),
+    boing: () => { tone(120, 0.45, 'triangle', 0.14, 900); tone(240, 0.3, 'square', 0.04, 1500); },
+    pfff: () => { for (let i = 0; i < 9; i++) setTimeout(() => tone(260 - i * 18 + rnd(-30, 30), 0.09, 'sawtooth', 0.05, 90), i * 95); noise(0.9, 0.05, 1600); },
+    talk: () => tone(rnd(110, 170) * (S.who ? S.who.pitch : 1), 0.05, 'triangle', 0.045), warn: () => tone(660, 0.07, 'square', 0.03),
+    splash: () => { noise(0.6, 0.35, 900); tone(300, 0.3, 'sine', 0.08, 70); }, splat: () => { noise(0.25, 0.4, 500); tone(160, 0.2, 'triangle', 0.1, 50); }, plump: () => { noise(0.2, 0.35, 250); tone(110, 0.25, 'triangle', 0.12, 45); },
+    tuba: () => { tone(116, 0.7, 'sawtooth', 0.09, 104); tone(58, 0.7, 'square', 0.05, 52); }, piano: () => [131, 139, 165, 185, 262, 277, 370].forEach((f) => tone(f, 0.9, 'triangle', 0.045)),
+    crash: () => { noise(0.7, 0.45, 2200); tone(90, 0.4, 'square', 0.08, 40); }, pop: () => { noise(0.35, 0.6, 5000); setTimeout(() => seq([700, 560, 440, 330, 247], 110, 0.13, 0.05), 260); },
+    ding: () => seq([784, 1047, 1319], 80, 0.12, 0.045), win: () => seq([523, 659, 784, 1047, 784, 1047], 110, 0.15, 0.05),
+  };
+
+  // ---------- data ----------
+  // three lines per sitter: harmless, important, completely over the top
+  const SITTERS = [
+    { name: 'HERMI', job: 'KASSIERIN', shirt: '#9b3b5a', hair: '#8a4b2a', long: true, pitch: 1.5, lines: ['Ich sitz nur ganz kurz.', 'Wer Geld will, zieht eine Nummer!', 'Auf den Fünfer kommt MEIN Gesicht!'] },
+    { name: 'TONI', job: 'ZEUGWART', shirt: '#2f4f7f', hair: '#3b2a1e', cap: '#c8912f', pitch: 0.9, lines: ['Bequem. Nur zum Probieren.', 'Den Besen siezt ihr ab heute!', 'Der Besen wird Minister. Ich Kaiser!'] },
+    { name: 'LOISL', job: 'WIRT', shirt: '#e8e0cf', hair: '#6b6b6b', apron: true, pitch: 0.75, lines: ['Zwei Minuten Pause.', 'Das Gulasch heißt jetzt Loislasch!', 'Kniet nieder vor dem Knödel!'] },
+    { name: 'WALDI', job: 'DACKEL', dog: true, shirt: '#8a4f24', hair: '#5a3014', pitch: 2, lines: ['Wuff.', 'WUFF! (Mehr Wurst.)', 'WAUUU! (ALLE Wurst. Für immer.)'] },
+    { name: 'MIA', job: 'PRAKTIKANTIN', shirt: '#3f8a6a', hair: '#e8c25a', long: true, pitch: 1.8, lines: ['Darf ich da überhaupt sitzen?', 'Ich brauch eine Praktikantin!', 'Mein Praktikum dauert 1000 Jahre!'] },
+    { name: 'EGON', job: 'SCHRIFTFÜHRER', shirt: '#5a5a7a', hair: '#9a9a9a', glasses: true, pitch: 1, lines: ['Nur kurz ein Protokoll.', 'Notiz: Ich bin großartig.', 'Der Montag heißt jetzt Egontag!'] },
+    { name: 'OMA FINI', job: 'GAST', shirt: '#8a62b8', hair: '#e8e0cf', long: true, glasses: true, pitch: 1.6, lines: ['Mei, meine Knie.', 'Ihr esst zu wenig. Strafstrudel!', 'Der Mond gehört ab heute MIR!'] },
+    { name: 'BERTL', job: 'FESTREDNER', shirt: '#2f6a4a', hair: '#2a2a2a', mustache: true, pitch: 0.65, lines: ['Ich fasse mich kurz.', 'Erstens bis siebenundvierzigstens!', 'Mein Denkmal bekommt ein Denkmal!'] },
+  ];
+  const THINGS = {
+    gulasch: { n: 'INS GULASCH', c: '#8a3a12', snd: 'splash', say: 'Fehlt Salz.' },
+    torte: { n: 'IN DIE TORTE', c: '#fff4e0', snd: 'splat', say: 'Mmh. Himbeer.' },
+    tuba: { n: 'IN DIE TUBA', c: '#f6c453', snd: 'tuba', say: 'TRÖÖÖT.' },
+    klavier: { n: 'INS KLAVIER', c: '#fffdf5', snd: 'piano', say: 'War das Mozart?' },
+    fass: { n: 'INS BIERFASS', c: '#f2c14e', snd: 'splash', say: 'Ich bleib gleich drin.' },
+    knoedel: { n: 'IN DIE KNÖDEL', c: '#efe0b8', snd: 'splat', say: 'Weich gelandet!' },
+    abwasch: { n: 'IN DEN ABWASCH', c: '#bfe6ff', snd: 'splash', say: 'Wenn ich schon da bin …' },
+  };
+  const FLOOR_SAY = ['Aua. Mein Titel.', 'Wo war ich gerade?', 'Wieso lieg ich da?'], WALL_SAY = 'Schöne Aussicht!';
+  const JURY = [{ name: '', shirt: '#5a6f3a', hair: '#d9d9d9' }, { shirt: '#b0436a', hair: '#3b2a1e', long: true }, { shirt: '#7a5a2a', hair: '#6b6b6b', mustache: true }];
+
+  // ---------- state ----------
+  const CX = 132, SEAT = 344, GROUND = 432, WALL = 902, HALF = 46;
+  const landX = (p) => 236 + p * 714;
+  let best = 0; try { best = parseInt(localStorage.getItem('ses2-best') || '0', 10) || 0; } catch (e) {}
+  const S = { scene: 'title', t: 0, sceneT: 0, ego: 0, i: 0, score: 0, lives: 3, things: [], stains: [], holes: [], bits: [], hold: false, ch: 0, p: 0, shake: 0 };
+  const setScene = (s) => { S.scene = s; S.sceneT = 0; };
+  function newGame() { S.i = 0; S.score = 0; S.lives = 3; S.stains = []; S.holes = []; S.bits = []; S.hits = 0; S.top = 0; sit(); }
+  function sit() {
+    S.who = SITTERS[S.i]; S.ego = 0; S.hold = false; S.ch = 0; S.p = 0; S.stage = 0; S.warnT = 0; S.res = null;
+    const xs = [360 + rnd(-24, 24), 560 + rnd(-24, 24), 770 + rnd(-24, 24)], ks = Object.keys(THINGS).filter((k) => !S.lastKs || !S.lastKs.includes(k) || Math.random() < 0.4).sort(() => Math.random() - 0.5);
+    for (const k of Object.keys(THINGS)) if (ks.length < 3 && !ks.includes(k)) ks.push(k);
+    S.lastKs = ks.slice(0, 3); S.goal = Math.floor(Math.random() * 3);
+    S.things = xs.map((x, i) => ({ k: ks[i], x, x0: x, v: 0 }));
+    if (S.i >= 4) S.things[S.goal].v = 26 + S.i * 3;    // from Mia on, somebody carries the target around
+    setScene('sit'); sfx.sit();
+  }
+  const egoTime = () => 11.5 - S.i * 0.5;
+  function launch() {
+    S.hold = false; S.from = S.ego; S.tx = landX(S.p); sfx.boing(); setTimeout(sfx.pfff, 120); S.shake = 0.25; setScene('fly');
+  }
+  function land() {
+    const wall = S.tx >= WALL; let best1 = null;
+    if (!wall) for (const t of S.things) if (Math.abs(t.x - S.tx) <= HALF && (!best1 || Math.abs(t.x - S.tx) < Math.abs(best1.x - S.tx))) best1 = t;
+    const goal = best1 && S.things.indexOf(best1) === S.goal, mult = goal ? 3 : best1 ? 2 : 1, th = best1 && THINGS[best1.k];
+    const gain = Math.max(1, Math.round(S.from * mult)); S.score += gain; if (goal) S.hits++; S.top = Math.max(S.top, gain);
+    S.res = { t: best1, wall, mult, gain, goal, say: wall ? WALL_SAY : th ? th.say : pick(FLOOR_SAY), title: wall ? 'DURCH DIE WAND!' : th ? th.n + '!' : 'PLUMPS!' };
+    const q = clamp(Math.round(2 + gain / 30), 2, 10); S.cards = [q, clamp(q + pick([-1, 0, 0]), 1, 10), pick(goal ? ['10', '11', 'BRAVO'] : best1 ? ['WURST', 'HIHI', '7'] : wall ? ['OJE', 'TEUER', 'ZUG!'] : ['AUA', 'NAJA', 'HÄ?'])];
+    S.shake = wall ? 0.6 : 0.35; const x = best1 ? best1.x : S.tx, col = th ? th.c : wall ? '#8a5a34' : '#c9a878';
+    if (wall) { S.holes.push({ y: 250 + rnd(-60, 40), dog: S.who.dog }); sfx.crash(); } else if (th) { sfx[th.snd](); for (let i = 0; i < 9; i++) S.stains.push({ x: x + rnd(-120, 120), y: Math.random() < 0.6 ? rnd(110, 320) : rnd(436, 462), s: rnd(5, 17), c: col }); S.stains = S.stains.slice(-90); } else sfx.plump();
+    for (let i = 0; i < 34; i++) S.bits.push({ x: wall ? WALL : x, y: wall ? S.holes[S.holes.length - 1].y : GROUND - 50, vx: rnd(-260, 260) - (wall ? 160 : 0), vy: rnd(-460, -120), s: rnd(5, 13), c: col, t: 0 });
+    if (goal) setTimeout(sfx.ding, 250);
+    setScene('land');
+  }
+  function pop() {
+    S.hold = false; S.lives--; S.shake = 0.7; sfx.pop(); for (let i = 0; i < 60; i++) S.bits.push({ x: CX, y: SEAT - 90, vx: rnd(-380, 480), vy: rnd(-520, 60), s: rnd(5, 11), c: pick(['#f6c453', '#e84855', '#6fe08a', '#7fb8ff', S.who.shirt]), t: 0 }); setScene('pop');
+  }
+  function saveBest() { if (S.score > best) { best = S.score; try { localStorage.setItem('ses2-best', String(best)); } catch (e) {} } }
+  function next() {
+    if (S.lives <= 0) { saveBest(); setScene('over'); return; }
+    if (S.i >= SITTERS.length - 1) { saveBest(); setScene('won'); sfx.win(); return; }
+    S.i++; sit();
+  }
+
+  // ---------- input: one button, hold and release ----------
+  function down() {
+    unlock();
+    if (S.scene === 'play') { if (!S.hold) { S.hold = true; S.ch = 0; S.p = 0; S.creakT = 0; } }
+    else if (S.scene === 'title') newGame();
+    else if ((S.scene === 'land' || S.scene === 'pop') && S.sceneT > 1) next();
+    else if ((S.scene === 'over' || S.scene === 'won') && S.sceneT > 1) newGame();
+  }
+  function up() { if (S.scene === 'play' && S.hold) { if (S.ch > 0.1) launch(); else S.hold = false; } }
+  const cancel = () => { S.hold = false; };
+  window.addEventListener('keydown', (e) => {
+    if ((e.key !== ' ' && e.key !== 'Enter') || (e.target.closest && e.target.closest('a, .bar button'))) return;
+    e.preventDefault(); if (!e.repeat) down();
+  });
+  window.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  window.addEventListener('blur', cancel); document.addEventListener('visibilitychange', cancel);
+  const go = document.getElementById('go');
+  for (const el of [cv, go]) {
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) {} down(); });
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', cancel); el.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  // ---------- update ----------
+  function update(dt) {
+    S.t += dt; S.sceneT += dt; S.shake = Math.max(0, S.shake - dt);
+    for (const b of S.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.y > GROUND + 24) { b.y = GROUND + 24; b.vy = 0; b.vx *= 0.8; } } S.bits = S.bits.filter((b) => b.t < 1.6);
+    if (S.scene === 'play' || S.scene === 'fly') for (const t of S.things) if (t.v) { t.x += t.v * dt; if (Math.abs(t.x - t.x0) > 52) { t.x = t.x0 + Math.sign(t.x - t.x0) * 52; t.v = -t.v; } }
+    if (S.scene === 'sit' && S.sceneT > 0.8) setScene('play');
+    else if (S.scene === 'fly' && S.sceneT > 0.95) land();
+    else if (S.scene === 'land' && S.sceneT > 2.8) next();
+    else if (S.scene === 'pop' && S.sceneT > 3) next();
+    if (S.scene !== 'play') return;
+    S.ego += (0.72 + S.ego / 100 * 0.75) * 100 / egoTime() * dt; const st = S.ego > 66 ? 2 : S.ego > 30 ? 1 : 0; if (st !== S.stage) { S.stage = st; S.talkT = 1.3; }
+    if (S.sceneT < 1.2 && S.stage === 0) S.talkT = 0.2;
+    if (S.talkT > 0) { S.talkT -= dt; if (Math.floor(S.t * 11) !== Math.floor((S.t - dt) * 11)) sfx.talk(); }
+    if (S.ego > 80) { S.warnT -= dt; if (S.warnT <= 0) { S.warnT = 0.36 - (S.ego - 80) * 0.012; sfx.warn(); } }
+    if (S.hold) {
+      S.ch += (0.42 + S.ego * 0.0034 + S.i * 0.012) * dt; const q = S.ch % 2; S.p = q < 1 ? q : 2 - q;
+      S.creakT -= dt; if (S.creakT <= 0) { S.creakT = 0.08; sfx.creak(S.p); }
+    }
+    if (S.ego >= 100) { S.ego = 100; pop(); }
+  }
+
+  // ---------- drawing ----------
+  function small(p, x, y, plate) {                  // a normal-sized person (or dog)
+    if (p.dog) { r(x - 20, y - 14, 34, 12, p.shirt); r(x + 8, y - 26, 16, 14, p.shirt); r(x + 6, y - 24, 5, 14, p.hair); r(x + 22, y - 18, 5, 4, '#111'); r(x + 15, y - 22, 3, 3, '#111'); r(x - 18, y - 3, 5, 5, p.hair); r(x + 6, y - 3, 5, 5, p.hair); r(x - 26, y - 20, 8, 4, p.shirt); return; }
+    r(x - 10, y - 22, 9, 22, '#2a2f3a'); r(x + 2, y - 22, 9, 22, '#2a2f3a'); r(x - 14, y - 54, 28, 34, p.shirt); if (p.apron) r(x - 9, y - 46, 18, 28, '#7aa06a');
+    head(p, x, y - 56, 1, 0, false); if (plate) { r(x + 10, y - 46, 14, 7, p.shirt); r(x + 22, y - 54, 12, 16, '#fffdf5'); }
+  }
+  function head(p, x, y, k, pose, big) {            // x, y: chin
+    const R = (a, b, w, h, c) => r(x + a * k, y + b * k, w * k + 0.5, h * k + 0.5, c);
+    R(-11, -24, 22, 24, '#f0c4a0'); R(-13, -28, 26, 8, p.hair); if (p.long) { R(-14, -22, 5, 24, p.hair); R(9, -22, 5, 24, p.hair); }
+    if (p.cap) { R(-13, -31, 26, 8, p.cap); R(-17, -24, 12, 3, p.cap); }
+    const up = big && pose === 2;
+    if (up) { R(-8, -14, 6, 2, '#222'); R(2, -14, 6, 2, '#222'); R(-2, -13, 4, 5, '#e0a884'); } else { R(-8, -16, 6, 5, '#fff'); R(2, -16, 6, 5, '#fff'); R(-6, -15, 3, 4, '#222'); R(4, -15, 3, 4, '#222'); }
+    if (p.glasses) { R(-10, -17, 9, 1, '#222'); R(1, -17, 9, 1, '#222'); R(-10, -10, 9, 1, '#222'); R(1, -10, 9, 1, '#222'); R(-1, -15, 2, 1, '#222'); }
+    if (p.mustache) R(-7, -8, 14, 3, '#2a2a2a');
+    const talk = big && pose === 1; if (talk) { const o = 3 + 3 * Math.abs(Math.sin(S.t * 16)); R(-6, -6, 12, o, '#6a1a1a'); } else R(-4, -5, 8, 1.5, '#8a4a3a');
+  }
+  function blob(x, y, w, h, c) { const n = Math.max(5, Math.round(h / 8)), sh = h / n; for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * 2 - 1, q = w * Math.sqrt(1 - u * u * 0.86); r(x - q / 2, y - h + i * sh, q, sh + 1, c); } }
+  function room() {
+    r(0, 0, W, H, '#5b3a22'); for (let x = 0; x < W; x += 48) r(x, 0, 4, 372, '#4a2e1a');
+    r(0, 372, W, 8, '#3a2414'); r(0, 380, W, H - 380, '#2d1c10'); for (let x = -40; x < W; x += 90) r(x, 404, 60, 3, '#3a2616');
+    for (const x of [420, 640]) { r(x, 128, 74, 96, '#3a2414'); r(x + 7, 135, 60, 82, '#1d2a4a'); r(x + 35, 135, 4, 82, '#3a2414'); r(x + 7, 174, 60, 4, '#3a2414'); r(x + 16, 146, 4, 4, '#f6e7a1'); r(x + 52, 158, 4, 4, '#f6e7a1'); }
+    r(22, 82, 220, 296, '#6a2020'); r(22, 82, 220, 8, '#8f3030'); for (let x = 38; x < 242; x += 34) r(x, 90, 6, 288, '#581818');
+    r(560, 78, 4, 22, '#222'); r(520, 100, 84, 6, '#c8912f'); for (const x of [522, 558, 594]) { r(x, 90, 6, 10, '#fff4d0'); r(x + 1, 84, 4, 6, '#ffb45a'); }
+    r(WALL, 78, W - WALL, 302, '#4a2e1a'); r(WALL, 78, 5, 302, '#3a2414');
+    for (const s of S.stains) { r(s.x, s.y, s.s, s.s, s.c); if (s.y < 330) r(s.x + s.s * 0.3, s.y + s.s, s.s * 0.35, s.s * 1.3, s.c); }
+    for (const h of S.holes) { const x = 931, y = h.y, c = '#0e1630'; if (h.dog) { r(x - 22, y, 40, 16, c); r(x + 2, y - 16, 18, 18, c); r(x - 18, y + 14, 6, 12, c); r(x + 8, y + 14, 6, 12, c); } else { r(x - 9, y - 26, 20, 20, c); r(x - 13, y - 6, 28, 36, c); r(x - 24, y - 20, 11, 22, c); r(x + 15, y - 20, 11, 22, c); r(x - 13, y + 28, 11, 24, c); r(x + 4, y + 28, 11, 24, c); } r(x - 4, y - 2, 3, 3, '#f6e7a1'); r(x + 7, y + 12, 3, 3, '#f6e7a1'); }
+  }
+  function thing(t, front) {                        // back half, victim, front half
+    const x = t.x, y = GROUND, wob = S.scene === 'land' && S.res.t === t ? Math.sin(S.sceneT * 26) * Math.max(0, 5 - S.sceneT * 5) : 0; ctx.save(); ctx.translate(wob, 0);
+    if (t.k === 'gulasch') { if (!front) { r(x - 44, y - 64, 88, 12, '#1c1c20'); r(x - 38, y - 62, 76, 10, '#8a3a12'); } else { r(x - 46, y - 52, 92, 40, '#2a2a30'); r(x - 38, y - 12, 76, 8, '#2a2a30'); r(x - 56, y - 46, 10, 8, '#444'); r(x + 46, y - 46, 10, 8, '#444'); for (const d of [-24, -4, 16]) r(x + d, y - 6 - (Math.sin(S.t * 12 + d) > 0 ? 3 : 0), 10, 9, '#ff8a2a'); } }
+    else if (t.k === 'torte') { if (!front) r(x - 26, y - 92, 52, 22, '#ffd0dc'); else { r(x - 34, y - 72, 68, 20, '#fff4e0'); r(x - 44, y - 54, 88, 24, '#ffb0c4'); for (let i = -40; i < 40; i += 16) { r(x + i, y - 56, 9, 9, '#fff4e0'); } for (const d of [-26, -2, 20]) r(x + d, y - 78, 8, 8, '#d02a4a'); r(x - 52, y - 30, 104, 6, '#c8ccd2'); r(x - 6, y - 24, 12, 24, '#5a3519'); } }
+    else if (t.k === 'tuba') { if (!front) { r(x - 42, y - 98, 84, 12, '#c8912f'); r(x - 34, y - 92, 68, 8, '#5a3a08'); } else { r(x - 42, y - 86, 84, 10, '#f6c453'); r(x - 32, y - 76, 64, 10, '#e0a83a'); r(x - 20, y - 66, 40, 46, '#f6c453'); r(x - 34, y - 50, 14, 44, '#c8912f'); r(x - 34, y - 12, 58, 10, '#c8912f'); r(x + 20, y - 44, 26, 7, '#c8912f'); for (const d of [-10, 0, 10]) r(x + d - 3, y - 48, 6, 14, '#fff4d0'); } }
+    else if (t.k === 'klavier') { if (!front) r(x - 50, y - 94, 100, 30, '#241812'); else { r(x - 50, y - 66, 100, 60, '#3a261a'); r(x - 54, y - 46, 108, 14, '#fffdf5'); for (let i = -48; i < 50; i += 12) r(x + i, y - 46, 6, 8, '#111'); r(x - 48, y - 6, 10, 6, '#111'); r(x + 38, y - 6, 10, 6, '#111'); } }
+    else if (t.k === 'fass') { if (!front) { r(x - 32, y - 80, 64, 10, '#5a3519'); r(x - 28, y - 78, 56, 8, '#fffdf5'); } else { r(x - 34, y - 70, 68, 70, '#8a5428'); r(x - 38, y - 50, 76, 30, '#8a5428'); r(x - 36, y - 60, 72, 6, '#c8ccd2'); r(x - 36, y - 14, 72, 6, '#c8ccd2'); r(x - 5, y - 34, 10, 10, '#f6c453'); } }
+    else if (t.k === 'knoedel') { const k = (a, b) => { r(x + a - 11, y - b - 18, 22, 18, '#efe0b8'); r(x + a - 8, y - b - 21, 16, 24, '#efe0b8'); r(x + a - 5, y - b - 14, 4, 4, '#7a9a4a'); }; if (!front) { k(-2, 52); k(-16, 34); k(14, 34); } else { k(-30, 14); k(0, 16); k(28, 14); r(x - 54, y - 14, 108, 8, '#c8ccd2'); r(x - 40, y - 6, 80, 6, '#8a8f98'); } }
+    else { if (!front) { r(x - 44, y - 74, 88, 10, '#8a8f98'); r(x + 26, y - 104, 6, 32, '#c8ccd2'); r(x + 8, y - 104, 22, 6, '#c8ccd2'); for (const d of [-34, -14, 6, 20]) r(x + d, y - 82 + Math.sin(S.t * 3 + d) * 2, 14, 12, '#dff4ff'); } else { r(x - 48, y - 66, 96, 60, '#c8ccd2'); r(x - 42, y - 58, 84, 46, '#a8adb5'); r(x - 44, y - 6, 10, 6, '#555'); r(x + 34, y - 6, 10, 6, '#555'); } }
+    if (front && t.v) { r(x - 40, y + 2, 14, 8, '#222'); r(x + 28, y + 2, 14, 8, '#222'); }
+    ctx.restore();
+  }
+  function chair(x, y) {
+    r(x - 62, y - 150, 124, 156, '#5a2f12'); r(x - 54, y - 142, 108, 140, '#a82a2a'); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r(x - 36 + i * 34, y - 124 + j * 34, 5, 5, '#f6c453');
+    r(x - 70, y - 162, 16, 16, '#f6c453'); r(x + 54, y - 162, 16, 16, '#f6c453'); r(x - 26, y - 164, 52, 16, '#f6c453'); txt('OBMANN', x, y - 152, 7, '#3a2414');
+  }
+  function chairFront(x, y, sq, out) {              // sq: spring squeezed 0..1, out: just fired
+    const base = GROUND - 8, h = base - y - 22; for (let i = 0; i < 4; i++) { r(x - 34 + (i % 2) * 8, y + 24 + i * h / 4, 60, Math.max(3, h / 9), '#c8ccd2'); }
+    r(x - 60, base, 120, 10, '#5a2f12'); r(x - 66, y, 132, 24, '#c03434'); r(x - 66, y + 20, 132, 8, '#5a2f12'); r(x - 82, y - 44, 22, 74, '#6b3a18'); r(x + 60, y - 44, 22, 74, '#6b3a18'); r(x - 86, y - 52, 30, 12, '#f6c453'); r(x + 56, y - 52, 30, 12, '#f6c453');
+    const e = S.ego > 70, b = Math.sin(S.t * 1.7) > 0.97; // the chair's face: that is you
+    if (sq > 0.05) { r(x - 28, y + 8, 14, 3, '#fff'); r(x + 14, y + 8, 14, 3, '#fff'); r(x - 28, y + 4, 14, 3, '#4a1010'); r(x + 14, y + 4, 14, 3, '#4a1010'); r(x - 8, y + 15, 16, 3, '#fff'); }
+    else { r(x - 27, y + 4, 12, b ? 2 : 11, '#fff'); r(x + 15, y + 4, 12, b ? 2 : 11, '#fff'); if (!b) { const d = out ? 5 : 2; r(x - 25 + d, y + 7, 5, 6, '#111'); r(x + 17 + d, y + 7, 5, 6, '#111'); } r(x - 10, y + (out ? 11 : 15), 20, out ? 10 : e ? 6 : 3, '#4a1010'); }
+  }
+  function sitter(p, x, y, ego, pose, squeeze) {    // a person blown up like a balloon
+    const e = ego / 100, k = 1.3 + e * 1.0, bh = (40 + e * 26) * k * (1 - squeeze * 0.14), bw = (30 + e * 48) * k * (1 + squeeze * 0.14), sk = '#f0c4a0', j = Math.sin(S.t * (14 + e * 14)), aw = 10 * k;
+    if (e > 0.8) x += Math.sin(S.t * 60) * (e - 0.8) * 18;
+    if (!p.dog) { r(x - 24, y - 6, 16, 40, '#2a2f3a'); r(x + 8, y - 6, 16, 40, '#2a2f3a'); }
+    const top = y - bh + 8 * k, side = bw / 2 - 4 * k, ac2 = p.dog ? p.hair : p.shirt, hand = p.dog ? p.shirt : sk;
+    if (pose === 0) for (const d of [-1, 1]) { const ax = x + d * side - aw / 2 + d * aw / 2, h = (28 + d * j * 7) * k; r(ax, top - h + 8 * k, aw, h, ac2); r(ax - k, top - h, aw + 2 * k, 10 * k, hand); }
+    else { r(x - side - aw, top + 4 * k, aw + 6, 20 * k, ac2); r(x - side - aw, top + 22 * k, aw, 8 * k, hand); r(x + side - 6, top + 2 * k, 20 * k, aw, ac2); const hx = x + side + 11 * k, hy2 = top - 10 * k + j * 2 * k; r(hx, hy2, 12 * k, 14 * k, hand); r(hx - 4 * k, hy2 + 6 * k, 5 * k, 4 * k, hand); }
+    blob(x, y, bw, bh, p.shirt); if (p.apron) blob(x, y, bw * 0.55, bh * 0.75, '#7aa06a'); if (p.dog) blob(x, y, bw * 0.6, bh * 0.8, '#c98a50'); r(x - bw * 0.28, y - bh * 0.86, bw * 0.13, bh * 0.12, 'rgba(255,255,255,.35)');
+    medals(x, y - bh * 0.55, bw * 0.36, e, k * 0.9);
+    const hy = y - bh + 4 * k, hk = k * (1 + e * 0.12);
+    if (p.dog) { const R = (a, b, w, h, c) => r(x + a * hk, hy + b * hk, w * hk, h * hk, c); R(-15, -28, 30, 28, p.shirt); R(-21, -26, 8, 26, p.hair); R(13, -26, 8, 26, p.hair); R(-9, -20, 5, 6, '#111'); R(4, -20, 5, 6, '#111'); R(-8, -12, 16, 11, '#c98a50'); R(-4, -13, 8, 5, '#111'); if (S.talkT > 0) R(-5, -6, 10, 4 + 4 * Math.abs(Math.sin(S.t * 16)), '#a83a3a'); crown(x, hy - 28 * hk, hk, e); return; }
+    head(p, x, hy, hk, S.talkT > 0 ? 1 : e > 0.35 && squeeze < 0.05 ? 2 : 0, true);
+    if (e > 0.45) { r(x - 13 * hk, hy - 11 * hk, 6 * hk, 6 * hk, 'rgba(232,72,85,' + e * 0.6 + ')'); r(x + 7 * hk, hy - 11 * hk, 6 * hk, 6 * hk, 'rgba(232,72,85,' + e * 0.6 + ')'); }
+    crown(x, hy - (p.cap ? 31 : 28) * hk, hk, e);
+  }
+  function medals(x, y, w, e, k) { const n = Math.floor(e * 5.5); for (let i = 0; i < n; i++) { const a = x - w + (i + 0.5) * (2 * w / n); r(a - 2 * k, y, 4 * k, 5 * k, i % 2 ? '#3f6fbf' : '#c03434'); r(a - 3 * k, y + 5 * k, 6 * k, 6 * k, '#f6c453'); } }
+  function crown(x, y, k, e) { if (e < 0.6) return; r(x - 12 * k, y - 6 * k, 24 * k, 7 * k, '#f6c453'); for (const a of [-12, -3, 6]) r(x + a * k, y - 12 * k, 6 * k, 7 * k, '#f6c453'); r(x - 2 * k, y - 5 * k, 4 * k, 4 * k, '#c03434'); }
+  function wrap(s, size, max) { ctx.font = size + 'px ' + FONT; const o = []; let c = ''; for (const w of s.split(' ')) { const t = c ? c + ' ' + w : w; if (c && ctx.measureText(t).width > max) { o.push(c); c = w; } else c = t; } if (c) o.push(c); return o; }
+  function bubble(s, x, y, size, max, tail) { const l = wrap(s, size, max), w = Math.max(...l.map((a) => ctx.measureText(a).width)) + 28, h = l.length * (size + 9) + 16; x = clamp(x, 8, W - w - 8); r(x - 3, y - 3, w + 6, h + 6, '#3a2414'); r(x, y, w, h, '#fffdf5'); if (tail === 'l') r(x - 14, y + h - 22, 14, 10, '#fffdf5'); else r(tail - 6, y + h, 12, 12, '#fffdf5'); l.forEach((a, i) => txt(a, x + 14, y + 14 + size + i * (size + 9), size, '#2b1d12', 'left')); }
+  function victim() {                               // whoever has just landed, small and normal again
+    const p = S.who, q = S.res, x = q.t ? q.t.x : clamp(S.tx, 250, WALL - 20), d = Math.min(1, S.sceneT * 5);
+    if (q.wall) return;
+    if (!q.t) { ctx.save(); ctx.translate(x, GROUND); ctx.rotate(S.sceneT < 1 ? -1.57 : 0); small(p, 0, S.sceneT < 1 ? 12 : 0, false); ctx.restore(); if (S.sceneT < 1) for (let i = 0; i < 3; i++) txt('*', x + Math.cos(S.t * 6 + i * 2.1) * 34 - 50, GROUND - 40 + Math.sin(S.t * 6 + i * 2.1) * 8, 16, '#ffe066'); return; }
+    const up = q.t.k === 'torte' ? 74 : q.t.k === 'tuba' ? 82 : q.t.k === 'klavier' ? 74 : 56, c = THINGS[q.t.k].c;
+    if (S.sceneT < 0.75) { const kick = Math.sin(S.sceneT * 34) * 7; r(x - 14, GROUND - up - 34 * d + kick, 11, 40, '#2a2f3a'); r(x + 4, GROUND - up - 34 * d - kick, 11, 40, '#2a2f3a'); r(x - 18, GROUND - up - 38 * d + kick, 15, 8, '#111'); r(x + 4, GROUND - up - 38 * d - kick, 15, 8, '#111'); return; }
+    if (p.dog) { r(x - 16, GROUND - up - 26, 32, 34, p.shirt); r(x - 22, GROUND - up - 24, 8, 24, p.hair); r(x + 14, GROUND - up - 24, 8, 24, p.hair); r(x - 9, GROUND - up - 16, 5, 6, '#111'); r(x + 4, GROUND - up - 16, 5, 6, '#111'); r(x - 4, GROUND - up - 7, 8, 5, '#111'); }
+    else { r(x - 15, GROUND - up - 2, 30, 14, p.shirt); head(p, x, GROUND - up, 1.25, 0, false); }
+    r(x - 17, GROUND - up - 42, 34, 9, c); r(x - 12, GROUND - up - 50, 20, 9, c); r(x + 9, GROUND - up - 34, 6, 12, c); r(x - 15, GROUND - up - 33, 5, 8, c);
+  }
+  function jury() {
+    const on = S.scene === 'land' && S.sceneT > 0.7; JURY.forEach((p, i) => { const x = 640 + i * 118, y = 552; r(x - 24, y - 34, 48, 40, p.shirt); head(p, x, y - 32, 1.5, 0, false);
+      if (on) { const h = Math.min(1, (S.sceneT - 0.7 - i * 0.12) * 6); if (h > 0) { r(x + 26, y - 76, 5, 60, '#8a5428'); r(x + 2, y - 78 - 34 * h, 76, 36, '#3a2414'); r(x + 5, y - 75 - 34 * h, 70, 30, '#fffdf5'); const s = String(S.cards[i]); txt(s, x + 40, y - 52 - 34 * h, s.length > 3 ? 11 : 18, i === 2 ? '#a82a2a' : '#2b1d12'); } } });
+  }
+  function world() {
+    ctx.save(); if (S.shake > 0) ctx.translate(Math.sin(S.t * 70) * 12 * S.shake, Math.cos(S.t * 60) * 9 * S.shake);
+    room(); const play = S.scene === 'play', sq = play && S.hold ? S.p : 0, rec = S.scene === 'fly' ? Math.exp(-S.sceneT * 5) * Math.cos(S.sceneT * 34) : 0, y = SEAT + sq * 42 - rec * 34, p = S.who;
+    chair(CX, y);
+    if (p) {
+      if (S.scene === 'sit') { const q = clamp(S.sceneT / 0.6, 0, 1); if (q < 1) small(p, 320 - q * 188, GROUND - Math.sin(q * Math.PI) * 80 - q * 80, false); else sitter(p, CX, y, 0, 1, 0); }
+      else if (play) sitter(p, CX, y, S.ego, S.hold ? 0 : S.ego > 66 ? 0 : 1, sq);
+      else if (S.scene === 'pop' && S.sceneT > 0.25) { ctx.save(); const f = Math.min(1, S.sceneT * 1.2); small({ ...p, shirt: p.dog ? p.shirt : '#f0c4a0', cap: null, apron: false }, CX, y - 60 * (1 - f) + 2, false); if (!p.dog) { r(CX - 15, y - 26, 30, 14, '#fffdf5'); for (const d of [-10, 0, 9]) r(CX + d - 1, y - 21, 4, 4, '#e84855'); } ctx.restore(); }
+    }
+    chairFront(CX, y, sq, S.scene === 'fly' || S.scene === 'land');
+    for (const t of S.things) { const hit = S.scene === 'land' && S.res.t === t; thing(t, false); if (hit) victim(); thing(t, true); }
+    if (S.scene === 'land' && !S.res.t) victim();
+    if (S.scene === 'play' || S.scene === 'sit' || S.scene === 'fly') {
+      const g = S.things[S.goal], b = Math.abs(Math.sin(S.t * 5)) * 10; if (g) { r(g.x - 30, GROUND - 160 - b, 60, 24, '#ffe066'); txt('x3', g.x + 1, GROUND - 141 - b, 16, '#3a1f08'); for (let i = 0; i < 4; i++) r(g.x - 12 + i * 3, GROUND - 136 - b + i * 4, 24 - i * 6, 4, '#ffe066'); }
+    }
+    if (play && S.hold) {                           // where the flight will end
+      const x = landX(S.p), wall = x >= WALL, hot = S.things.some((t) => Math.abs(t.x - x) <= HALF), c = wall ? '#ff7a5a' : hot ? '#6fe08a' : '#fff';
+      for (let i = 1; i < 12; i++) { const q = i / 12; r(CX + (x - CX) * q - 3, SEAT - 40 + (GROUND - SEAT + 40) * q - Math.sin(q * Math.PI) * 215 - 3, 6, 6, 'rgba(255,255,255,.55)'); }
+      r(x - 30, GROUND + 8, 60, 7, c); r(x - 4, GROUND - 12, 8, 34, c); for (let i = 0; i < 5; i++) r(x - 15 + i * 3, GROUND + 18 + (4 - i) * 4, 30 - i * 6, 4, c);
+    }
+    if (S.scene === 'fly' && p) {                   // losing air on the way, like a balloon
+      const q = clamp(S.sceneT / 0.95, 0, 1), x = CX + (S.tx - CX) * q, yy = SEAT - 40 + (GROUND - SEAT - 20) * q - Math.sin(q * Math.PI) * 215 + Math.sin(S.sceneT * 38) * 9 * (S.from / 100), k = 1 + S.from / 100 * 1.6 * (1 - q);
+      for (let i = 1; i < 6; i++) { const u = Math.max(0, q - i * 0.045); r(CX + (S.tx - CX) * u - 7 + i, SEAT - 40 + (GROUND - SEAT - 20) * u - Math.sin(u * Math.PI) * 215, 15 - i * 2, 15 - i * 2, 'rgba(255,255,255,' + (0.6 - i * 0.1) + ')'); }
+      ctx.save(); ctx.translate(x, yy); ctx.rotate(q * 11); ctx.scale(k, k); ctx.translate(0, 40); if (!p.dog) blob(0, -18, 30 + S.from * 0.24 * (1 - q), 38, p.shirt); small(p, 0, 0, false); ctx.restore();
+      txt(S.from > 66 ? 'PFFFRRRRT!' : 'WUUUSCH!', 500, 262, 20, '#ffe066');
+    }
+    for (const b of S.bits) r(b.x, b.y, b.s, b.s, b.c);
+    jury(); ctx.restore();
+  }
+  const colour = (e) => e > 80 ? '#e84855' : e > 50 ? '#f6a23a' : '#6fe08a';
+  function hud() {
+    r(0, 0, W, 74, 'rgba(20,13,8,.94)'); r(0, 74, W, 4, '#a8742f'); txt(S.who.name + ', ' + S.who.job, 16, 30, 15, '#f6c453', 'left'); txt((S.i + 1) + '/8', 560, 30, 12, '#b9a78c'); txt(S.score + ' PUNKTE', W - 16, 30, 15, '#f6c453', 'right');
+    txt('EGO', 16, 60, 13, '#e8d8bf', 'left'); r(72, 42, 440, 22, '#3a2414'); r(72, 42, 4.4 * S.ego, 22, colour(S.ego)); r(72 + 440 * 0.8, 42, 3, 22, '#fff'); txt('PENG!', 522, 60, 12, S.ego > 80 && Math.sin(S.t * 20) > 0 ? '#fff' : '#e84855', 'left');
+    txt('NOCH ' + S.lives + 'x PLATZEN', W - 16, 60, 11, S.lives === 1 ? '#e84855' : '#e8d8bf', 'right');
+  }
+  function card(lines) {
+    const h = lines.reduce((a, l) => a + l[1] + 15, 0) + 44, y0 = (H - h) / 2; r(0, 0, W, H, 'rgba(10,8,14,.5)'); r(90, y0, 780, h, 'rgba(26,18,12,.97)'); ctx.strokeStyle = '#f6c453'; ctx.lineWidth = 4; ctx.strokeRect(90, y0, 780, h);
+    let y = y0 + 24; for (const l of lines) { y += l[1] + 15; let z = l[1]; ctx.font = z + 'px ' + FONT; while (z > 7 && ctx.measureText(l[0]).width > 750) { z--; ctx.font = z + 'px ' + FONT; } txt(l[0], W / 2, y - 8, z, l[2] || '#e8d8bf'); }
+  }
+  const GO = ['▶ NOCHMAL: LEERTASTE ODER TIPPEN', 12, '#6fe08a'];
+  function title() {
+    S.things = [{ k: 'gulasch', x: 400 }, { k: 'torte', x: 590 }, { k: 'tuba', x: 785 }]; S.goal = 1; const cyc = (S.t % 4.2), fly = OG || cyc > 2.6; S.who = null; const sc = S.scene; S.scene = 'title'; ctx.save(); ctx.translate(0, OG ? 24 : 34); world();
+    if (!fly) { S.talkT = 0; S.ego = 30 + cyc * 26; sitter(SITTERS[7], CX, SEAT, S.ego, 0, 0); chairFront(CX, SEAT, 0, false); }
+    else { const q = OG ? 0.62 : clamp((cyc - 2.6) / 1.2, 0, 1), x = CX + (590 - CX) * q, y = 304 + 100 * q - Math.sin(q * Math.PI) * 170, k = OG ? 2.1 : 2.4 - q * 1.3; if (q < 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(OG ? 0.7 : q * 11); ctx.scale(k, k); ctx.translate(0, 40); blob(0, -16, 44, 42, SITTERS[7].shirt); small(SITTERS[7], 0, 0, false); ctx.restore(); if (OG) { for (let i = 1; i < 6; i++) r(x - 60 - i * 30, y - 6 - i * 2 + i * i * 2, 22 - i * 3, 22 - i * 3, 'rgba(255,255,255,.5)'); } } S.ego = 0; }
+    ctx.restore(); S.scene = sc;
+    r(0, 0, W, 132, 'rgba(10,8,14,.92)'); txt('DER SESSEL', W / 2 + 4, 84, 50, '#3a1f08'); txt('DER SESSEL', W / 2, 80, 50, '#f6c453'); txt('Wer sitzt, wird wichtig. Du bist der Schleudersitz.', W / 2, 114, 13, '#e8d8bf'); r(0, 472, W, 68, 'rgba(10,8,14,.92)');
+    if (OG) { txt('Ein Retro-Spiel mit Flugphase', W / 2, 500, 16, '#6fe08a'); return; }
+    txt('HALTEN: Feder spannen. LOSLASSEN: abschießen!', W / 2, 496, 14, '#ffe066'); txt('▶ LEERTASTE ODER TIPPEN' + (best ? '  ·  REKORD ' + best : ''), W / 2, 524, 13, '#6fe08a');
+  }
+  function draw() {
+    ctx.imageSmoothingEnabled = false; sync();
+    if (S.scene === 'title') { title(); return; }
+    world();
+    if (S.scene === 'over') { card([['DAS WAR EIN KNALL ZU VIEL!', 24, '#e84855'], ['Der Saal ist voll Konfetti.', 13], ['Und drei Leute suchen ihre Hosen.', 13], ['', 4], [S.score + ' Punkte · Rekord: ' + best, 16, '#f6c453'], ['', 4], GO]); return; }
+    if (S.scene === 'won') { card([['ALLE WIEDER NORMAL!', 24, '#6fe08a'], [S.hits + ' von 8 Volltreffern', 14], ['', 2], [S.hits >= 7 ? 'Titel: Katapult ehrenhalber' : S.hits >= 4 ? 'Titel: Gefürchtetes Sitzmöbel' : 'Titel: Klappsessel mit Potenzial', 14, '#f6c453'], ['', 2], ['Der Sessel ist leer. Schaut bequem aus, oder?', 12], ['', 4], [S.score + ' Punkte · Rekord: ' + best, 16, '#f6c453'], ['', 4], GO]); return; }
+    hud();
+    if (S.scene === 'play') {
+      bubble(S.who.lines[S.stage], 262, 94, 14, 330, 'l');
+      if (S.i < 2 || (S.ego > 55 && !S.hold)) txt(S.hold ? 'BEIM ZIEL LOSLASSEN!' : 'HALTEN = SPANNEN', 290, 504, 16, S.hold ? '#6fe08a' : '#ffe066');
+      if (S.ego > 80) { ctx.strokeStyle = 'rgba(232,72,85,' + (0.5 + 0.4 * Math.sin(S.t * 18)) + ')'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10); }
+    }
+    if (S.scene === 'land') { const q = S.res; r(84, 450, 432, 74, 'rgba(20,13,8,.9)'); txt(q.title, 300, 476, 18, q.goal ? '#6fe08a' : '#fff'); txt('+' + q.gain + (q.mult > 1 ? '  (EGO x' + q.mult + ')' : ''), 300, 510, 20, '#ffe066'); if (S.sceneT > 0.95) bubble(q.say, q.wall ? 640 : (q.t ? q.t.x : S.tx) - 110, q.wall ? 200 : 236, 14, 300, q.wall ? 890 : clamp(q.t ? q.t.x : S.tx, 30, 880)); }
+    if (S.scene === 'pop') { txt('PENG!', 480, 210, 54, '#3a1f08'); txt('PENG!', 476, 206, 54, '#ffe066'); if (S.sceneT > 0.7) bubble(S.who.dog ? 'Wuff? (Wer war das?)' : 'Wo ist meine Hose?', 230, 238, 14, 300, 'l'); }
+  }
+  let lab = '';
+  function sync() { const l = S.scene === 'title' ? 'START' : S.scene === 'play' ? (S.hold ? 'BEIM ZIEL LOSLASSEN!' : 'HALTEN = SPANNEN') : 'WEITER'; if (l !== lab) { lab = l; go.textContent = l; go.classList.toggle('on', S.scene === 'play' && S.hold); } }
+
+  window.__ses = { S, SITTERS, THINGS, down, up, update, draw, newGame, sit, land, pop, landX, setScene };
+  let last = performance.now();
+  function frame(now) { const dt = clamp((now - last) / 1000, 0, 0.05); last = now; if (!window.__ses.manual) { update(dt); draw(); } requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

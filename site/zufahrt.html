@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die Zufahrt</title>
+  <meta name="description" content="Retro-Spiel: Bei Nacht mit dem Packerl zum Grundstück mit den vielen Kameras. Einfahrt verboten, also vorm Tor umdrehen, ohne aufzusitzen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/zufahrt">
+  <meta property="og:title" content="Die Zufahrt">
+  <meta property="og:description" content="Unterm Berg, bei Nacht, auf der Schattseite. Hast du eine Umkehrmöglichkeit bei dir zu Hause?">
+  <meta property="og:image" content="https://afc-spittal.at/zufahrt-og.jpg?v=5">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Die Zufahrt, ein kleines Pixelauto fährt nachts zu einem eingezäunten Grundstück voller Überwachungskameras am Fuß eines riesigen Berges">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    #pad { display: none; gap: 8px; width: 100%; max-width: 960px; user-select: none; -webkit-user-select: none; }
+    #pad button { flex: 1; min-width: 0; height: 84px; font: 11px 'Press Start 2P', monospace; color: #f6c453; background: #2a1c10; border: 3px solid #a8742f; padding: 0; touch-action: none; -webkit-touch-callout: none; }
+    #pad button[data-k=l], #pad button[data-k=r] { font-size: 22px; }
+    #pad button[data-k=b] { font-size: 9px; }
+    #pad button.on { background: #a8742f; color: #140d08; }
+    #thr { visibility: hidden; } body.throw #thr { visibility: visible; background: #1f6b34; color: #fff; border-color: #6fe08a; }
+    body.touch #pad { display: flex; }
+    @media (orientation: landscape) and (max-height: 560px) {
+      body.touch #pad { position: fixed; left: 0; right: 0; bottom: 34px; max-width: none; padding: 0 8px; pointer-events: none; }
+      body.touch #pad button { flex: 0 0 76px; height: 76px; opacity: .72; pointer-events: auto; }
+      body.touch #pad button[data-k=b] { margin-left: auto; }
+      body.touch #pad #thr { position: absolute; left: 8px; bottom: 84px; width: 160px; height: 60px; }
+      body.touch .bar { font-size: 7px; }
+      body.touch canvas { width: min(100%, calc((100dvh - 40px) * 16 / 9)); }
+    }
+    body.og .bar, body.og #pad { display: none !important; }
+    body.og { padding: 0; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Die Zufahrt, Retro-Spiel"></canvas>
+  <div id="pad">
+    <button type="button" data-k="l" aria-label="Links lenken">◀</button><button type="button" data-k="r" aria-label="Rechts lenken">▶</button>
+    <button type="button" data-k="t" id="thr" aria-label="Packerl werfen">WURF</button>
+    <button type="button" data-k="b" aria-label="Bremsen und rückwärts">RETOUR</button><button type="button" data-k="g" aria-label="Vorwärts">GAS</button>
+  </div>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Alles frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  const TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (TOUCH) document.body.classList.add('touch');
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const q = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const hash = (a, b) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+
+  // ---------- sound ----------
+  let ac = null, eng = null, soundOn = true;
+  try { soundOn = localStorage.getItem('zuf-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); sndBtn.blur(); try { localStorage.setItem('zuf-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+    if (ac && !eng) {
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 45; f.type = 'lowpass'; f.frequency.value = 380; g.gain.value = 0;
+      o.connect(f); f.connect(g); g.connect(ac.destination); o.start(); eng = { o, g };
+    }
+  }
+  function tone(f, d, type, vol, slide, wait) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime + (wait || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  function noise(d, vol) {
+    if (!soundOn || !ac) return;
+    const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = vol || 0.1; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start();
+  }
+  const sfx = {
+    ok: () => tone(660, 0.08, 'square', 0.04, 880),
+    bump: () => { tone(120, 0.12, 'triangle', 0.1, 60); noise(0.1, 0.08); },
+    grind: () => { noise(0.14, 0.1); tone(90, 0.12, 'sawtooth', 0.05, 60); },
+    stuck: () => { noise(0.9, 0.22); tone(180, 0.9, 'sawtooth', 0.09, 35); },
+    owl: () => { tone(420, 0.22, 'sine', 0.05, 380); tone(420, 0.5, 'sine', 0.05, 340, 0.35); },
+    gate: () => { noise(0.45, 0.2); tone(70, 0.5, 'square', 0.08, 40); },
+    beep: () => tone(1250, 0.1, 'square', 0.022),
+    throwit: () => tone(300, 0.18, 'square', 0.05, 700),
+    good: () => { tone(523, 0.1, 'square', 0.05); tone(659, 0.1, 'square', 0.05, 0, 0.11); tone(784, 0.25, 'square', 0.05, 0, 0.22); },
+    bad: () => { tone(330, 0.2, 'triangle', 0.07, 220); tone(220, 0.35, 'triangle', 0.07, 150, 0.2); },
+    step: () => tone(150, 0.05, 'triangle', 0.07, 90),
+    talk: () => tone(130 + Math.random() * 50, 0.06, 'square', 0.035),
+  };
+  function engineUpdate() {
+    if (!eng) return;
+    const t = ac.currentTime;
+    eng.g.gain.setTargetAtTime(soundOn && driving() ? 0.03 : 0, t, 0.1);
+    eng.o.frequency.setTargetAtTime(42 + Math.abs(car.v) * 0.55, t, 0.08);
+  }
+
+  // ---------- the hill ----------
+  // The drive lies at the foot of the mountain and climbs only a little. s runs up the drive, x to the right.
+  // Left is the foot of the mountain (bumps), right is a bank (car gets stuck on its edge).
+  const CW = 15, CL = 27, AX = 17, STUCK = 9;
+  const NIGHTS = [
+    { item: 'KAPPERL', hs: 900, hw0: 44, hw1: 40, amp: 34, vmax: 120, bw: 146, bh: 134, stones: 2 },
+    { item: 'HAUBE', hs: 1060, hw0: 42, hw1: 37, amp: 40, vmax: 128, bw: 134, bh: 126, stones: 3 },
+    { item: 'PULLOVER', hs: 1220, hw0: 40, hw1: 35, amp: 44, vmax: 134, bw: 124, bh: 118, stones: 4 },
+  ];
+  let hill = null;
+  function buildHill(i) {
+    const n = NIGHTS[i], gate = n.hs + 330;
+    hill = { ...n, i, gate, bay: gate + 34, top: gate + 34 + n.bh, stones: [], eyes: [] };
+    for (let k = 0; k < n.stones; k++) {
+      const s = 300 + (n.hs - 480) * (k + 0.5) / n.stones + (hash(k, i + 3) - 0.5) * 60, side = hash(k, i + 9) < 0.5 ? -1 : 1;
+      hill.stones.push({ s, x: cen(s) + side * (hwid(s) - 12), rad: 7 });
+    }
+    for (let k = 0; k < 16; k++) hill.eyes.push({ s: 150 + k * hill.top / 16 + hash(k, 5) * 60, side: hash(k, 6 + i) < 0.5 ? -1 : 1, off: 26 + hash(k, 8) * 60, ph: hash(k, 7) * 6 });
+  }
+  const flat = (s) => { const a = clamp((s - 60) / 200, 0, 1), b = clamp((hill.hs - 130 - s) / 160, 0, 1), c = clamp((s - hill.hs - 130) / 80, 0, 1) * clamp((hill.gate - 30 - s) / 80, 0, 1); return s < hill.hs ? Math.min(a, b) : c * 0.4; };
+  function cen(s) { return flat(s) * hill.amp * (0.65 * Math.sin(s / 118 + hill.i * 1.7) + 0.55 * Math.sin(s / 71 + hill.i)); }
+  function hwid(s) { return hill.hw0 + (hill.hw1 - hill.hw0) * clamp(s / hill.hs, 0, 1); }
+  const BL = 0.52;                                                     // share of the bay that lies left of the lane centre
+  function xl(s) { const l = cen(s) - hwid(s); if (s <= hill.bay) return l; return l + (-hill.bw * BL - l) * clamp((s - hill.bay) / 12, 0, 1); }
+  function xr(s) { const l = cen(s) + hwid(s); if (s <= hill.bay) return l; return l + (hill.bw * (1 - BL) - l) * clamp((s - hill.bay) / 12, 0, 1); }
+  const isDrop = (s) => s > 40 && Math.abs(s - hill.hs) > 116 && Math.abs(s - hill.gate) > 9;
+  function dropDepth(x, s) {
+    if (!isDrop(s)) return 0;
+    let d = x - xr(s);
+    if (d > 0 && s < hill.bay + 12 && s > hill.gate + 9) d = Math.max(x - hill.bw * (1 - BL), Math.min(d, hill.bay + 12 - s));
+    return Math.max(0, d);
+  }
+  const at = (c, lx, ly) => { const sn = Math.sin(c.a), cs = Math.cos(c.a); return [c.x + lx * cs + ly * sn, c.s - lx * sn + ly * cs]; };
+  const HULL = []; for (const y of [-CL, -CL / 2, 0, CL / 2, CL]) HULL.push([-CW, y], [CW, y]); HULL.push([0, CL], [0, -CL]);
+  const WHEELS = [[-13, AX], [13, AX], [-13, -AX], [13, -AX]];
+  // wall: how deep the body is in rock (signed push), drop: deepest wheel over the edge, stone: belly on a rock
+  function probe(c) {
+    let left = 0, right = 0, top = 0, gate = 0, drop = 0, stone = false;
+    for (const [lx, ly] of HULL) {
+      const [x, s] = at(c, lx, ly);
+      left = Math.max(left, xl(s) - x);
+      if (!isDrop(s)) right = Math.max(right, x - xr(s));
+      top = Math.max(top, s - hill.top);
+      if (S.gateShut) gate = Math.max(gate, hill.gate + 6 - s);
+    }
+    for (const [lx, ly] of WHEELS) { const [x, s] = at(c, lx, ly); drop = Math.max(drop, dropDepth(x, s)); }
+    const sn = Math.sin(c.a), cs = Math.cos(c.a);
+    for (const o of hill.stones) { const dx = o.x - c.x, ds = o.s - c.s; if (Math.abs(dx * cs - ds * sn) < CW + 2 && Math.abs(dx * sn + ds * cs) < CL + 2) stone = true; }
+    return { left, right, top, gate, drop, stone };
+  }
+  function roll(c, d) {                                                // move by d along the wheels, turning around the rear axle
+    let x = c.x - Math.sin(c.a) * AX, s = c.s - Math.cos(c.a) * AX;
+    const a = c.a + d / (2 * AX) * Math.tan(c.steer), m = (c.a + a) / 2;
+    x += Math.sin(m) * d; s += Math.cos(m) * d;
+    c.a = a; c.x = x + Math.sin(a) * AX; c.s = s + Math.cos(a) * AX;
+  }
+
+  // ---------- state ----------
+  let best = -1; try { const b = parseInt(localStorage.getItem('zuf2-best'), 10); if (b > 0) best = b; } catch (e) {}
+  let S, car, bits = [], shouts = [];
+  const cam = { x: 0, s: 0, a: 0, z: 1.8 };
+  function reset() { S = { phase: 'title', age: 0, time: 0, night: 0, total: 0, helped: 0, moves: 0, given: 0, shake: 0 }; buildHill(0); place(); }
+  function place() {
+    car = { x: cen(80), s: 80, a: 0, v: 0, steer: 0 };
+    cam.x = 0; cam.s = 146; cam.a = 0; cam.z = 1.8; bits = []; shouts = [];
+    Object.assign(S, { gateShut: false, turned: false, passed: false, stopped: false, parcel: true, fly: null, moves: 0, lastDir: 0, drop: 0, sndT: 0, owlT: 4 });
+  }
+  function setPhase(p) { S.phase = p; S.age = 0; document.body.classList.toggle('throw', p === 'down' && S.parcel); }
+  function newGame() { S.night = 0; S.total = 0; S.helped = 0; S.given = 0; S.newBest = false; startNight(0); }
+  function startNight(i) { S.night = i; buildHill(i); place(); setPhase('intro'); }
+  const driving = () => S.phase === 'up' || S.phase === 'turn' || S.phase === 'down';
+  function shout(t, col, small) { shouts = shouts.filter((q) => q.t !== t).slice(-1); const z = small || 16; shouts.push({ t, col: col || '#ffd34d', age: 0, size: TOUCH ? Math.round(z * 1.35) : z }); }
+
+  // ---------- input ----------
+  const keys = { l: false, r: false, g: false, b: false };
+  const KEYMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'g', w: 'g', W: 'g', ArrowDown: 'b', s: 'b', S: 'b' };
+  addEventListener('keydown', (e) => {
+    const k = KEYMAP[e.key], go = e.key === ' ' || e.key === 'Enter';
+    if (go && e.target && e.target.closest && e.target.closest('.bar')) return;
+    if (k || go) e.preventDefault();
+    unlock();
+    if (k) keys[k] = true;
+    if (go && !e.repeat) { if (driving()) toss(); else advance(); }
+  });
+  addEventListener('keyup', (e) => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
+  const letGo = () => { keys.l = keys.r = keys.g = keys.b = false; document.querySelectorAll('#pad .on').forEach((b) => b.classList.remove('on')); };
+  addEventListener('blur', letGo);
+  cv.addEventListener('pointerdown', (e) => { e.preventDefault(); unlock(); if (!driving()) advance(); else toss(); });
+  document.querySelectorAll('#pad button').forEach((b) => {
+    const k = b.dataset.k;
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); unlock(); try { b.setPointerCapture(e.pointerId); } catch (er) {}
+      if (!driving()) { advance(); return; }
+      b.classList.add('on'); if (k === 't') toss(); else keys[k] = true;
+    });
+    const off = () => { b.classList.remove('on'); if (k !== 't') keys[k] = false; };
+    b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+  function advance() {
+    const a = S.age;
+    if (S.phase === 'title') { sfx.ok(); newGame(); }
+    else if (S.phase === 'intro' && a > 0.3) { sfx.ok(); setPhase('up'); }
+    else if (S.phase === 'lost' && a > 4.4) { sfx.ok(); setPhase('help'); }
+    else if (S.phase === 'help' && a > 0.5) { if (a >= HELP) { sfx.ok(); freed(); }
+      else if (a < 6 || (a > 8 && a < 8.9) || (a > 11.4 && a < 12.8) || a > 16) S.age = [2, 3.7, 6, 8.9, 12.8, 16.6, WAIT + 3.6, HELP].find((t) => t > a + 0.01); }   // a tap goes on to the next moment; the look under the car, the mocking question and the neighbours always play }
+    else if (S.phase === 'home' && a > 0.8) { sfx.ok(); if (S.night < NIGHTS.length - 1) startNight(S.night + 1); else finish(); }
+    else if (S.phase === 'end' && a > 0.8) { sfx.ok(); newGame(); }
+  }
+  function toss() {
+    if (S.phase !== 'down' || !S.parcel || Math.abs(car.s - hill.hs) > 170) return;
+    S.parcel = false; setPhaseClass(); sfx.throwit();
+    S.fly = { x: car.x + 12, s: car.s, vs: Math.cos(car.a) * car.v * 0.35, age: 0, done: false };
+  }
+  function setPhaseClass() { document.body.classList.toggle('throw', S.phase === 'down' && S.parcel); }
+  function finish() {
+    S.final = Math.round(S.total);
+    if (best < 0 || S.final < best) { best = S.final; S.newBest = true; try { localStorage.setItem('zuf2-best', String(best)); } catch (e) {} }
+    setPhase('end'); sfx.good();
+  }
+  const WAIT = 15.8, HELP = 8.6 + WAIT, FEE = 60;                                          // rescue scene length, seconds it costs
+  function freed() {                                                   // back on the drive, near the spot where it happened
+    S.total += FEE; S.helped++; S.drop = 0; bits = []; shouts = []; car.v = 0; car.steer = 0;
+    if (S.gateShut) { car.x = 0; car.s = hill.gate + 40; car.a = 0; setPhase('turn'); S.lastDir = 1; }
+    else {
+      hill.stones = hill.stones.filter((o) => Math.abs(o.s - car.s) > 60);
+      const down = S.turned, slope = Math.atan2(cen(car.s + 8) - cen(car.s - 8), 16);
+      car.s = Math.min(car.s, hill.gate - 40); car.x = cen(car.s); car.a = down ? slope + Math.PI : slope; setPhase(down ? 'down' : 'up');
+    }
+    shout('Danke, liebe Nachbarn! +' + FEE + ' Sek', '#ffe14a');
+  }
+  function lose(why) { if (S.phase === 'lost') return; S.why = why; car.v = 0; S.shake = 12; sfx.stuck(); letGo(); setPhase('lost'); }
+
+  // ---------- update ----------
+  function update(dt) {
+    S.time += dt; const before = S.age; S.age += dt;
+    S.shake = Math.max(0, S.shake - dt * 25);
+    for (const b of bits) { b.life -= dt; b.x += b.vx * dt; b.s += b.vs * dt; }
+    bits = bits.filter((b) => b.life > 0);
+    for (const b of shouts) b.age += dt;
+    shouts = shouts.filter((b) => b.age < 2.4);
+    if (driving()) drive(dt);
+    if (S.phase === 'flip' && S.age > 1.5) { cam.a = Math.PI; setPhase('down'); }
+    if (S.phase === 'help') {
+      const tick = (t) => before < t && S.age >= t;
+      for (let k = 0; k < 10; k++) { if (tick(0.1 + k * 0.09) || tick(2 + k * 0.09) || (k < 9 && tick(6.6 + k * 0.1)) || tick(9.3 + k * 0.17) || tick(WAIT + 6.9 + k * 0.09)) sfx.talk(); if (k < 5 && tick(WAIT + 3.9 + k * 0.3)) sfx.beep(); }
+      if (tick(3.8)) sfx.bump(); for (let k = 0; k < 8; k++) if (tick(12.9 + k * 0.17)) sfx.step(); if (tick(14.3)) sfx.good();
+      for (let k = 0; k < 10; k++) if (tick(14.7 + k * 0.1) || tick(16.8 + k * 0.1)) tone(330 + (k % 3) * 60, 0.06, 'square', 0.03); if (tick(WAIT + 5.5)) { tone(260, 0.18, 'square', 0.05, 330); tone(390, 0.3, 'square', 0.05, 300, 0.25); } if (tick(11.3)) { tone(300, 0.25, 'triangle', 0.07, 420); tone(420, 0.45, 'triangle', 0.07, 210, 0.25); } for (let k = 0; k < 6; k++) if (tick(4.5 + k * 0.13)) tone(500 + k * 60, 0.09, 'sine', 0.04);
+      if (tick(WAIT + 5.6)) sfx.grind(); if (tick(WAIT + 6.7)) sfx.good();
+    }
+    if (S.phase === 'lost') {
+      const tick = (t) => before < t && S.age >= t;
+      for (let k = 0; k < 6; k++) if (tick(0.9 + k * 0.24)) sfx.step();
+      for (let k = 0; k < 22; k++) if (tick(2.5 + k * 0.09)) sfx.talk();
+    }
+    if (S.fly && !S.fly.done) {
+      const f = S.fly; f.age += dt; f.x += 150 * dt; f.s += f.vs * dt;
+      if (f.x > xr(f.s) + 2) {
+        f.done = true; f.hit = Math.abs(f.s - hill.hs) < 20;
+        if (f.hit) { S.given++; sfx.good(); shout('Zugestellt! Genau in die Paketbox.', '#6fe08a', 14); }
+        else { S.total += 15; sfx.bad(); shout('Daneben! Alarmanlage geht los. +15 Sek', '#ff8a5c', 14); }
+      }
+    }
+    camera(dt);
+  }
+  function drive(dt) {
+    S.total += dt;
+    const bay = car.s > hill.gate + 10, vmax = bay ? 46 : hill.vmax, back = 42;
+    const st = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    const lim = 0.5 - 0.28 * clamp((Math.abs(car.v) - 45) / 70, 0, 1);
+    car.steer += clamp(st * lim - car.steer, -3.2 * dt, 3.2 * dt);
+    if (keys.g && !keys.b) car.v = car.v < 0 ? Math.min(0, car.v + 260 * dt) : car.v > vmax ? Math.max(vmax, car.v - 160 * dt) : Math.min(vmax, car.v + 90 * dt);
+    else if (keys.b) car.v = car.v > 0 ? Math.max(0, car.v - 260 * dt) : Math.max(-back, car.v - 90 * dt);
+    else car.v = car.v > 0 ? Math.max(0, car.v - 130 * dt) : Math.min(0, car.v + 130 * dt);
+
+    if (S.drop > 0) { const cap = bay ? 13 : 45; if (Math.abs(car.v) > cap) car.v -= Math.sign(car.v) * Math.min(Math.abs(car.v) - cap, 420 * dt); }
+    const old = { ...car }, was = probe(car);
+    roll(car, car.v * dt);
+    if (!bay && !st && Math.abs(car.v) > 25) {                         // the car follows the lane a little when nobody steers
+      const slope = Math.atan2(cen(car.s + 8) - cen(car.s - 8), 16), dir = Math.cos(car.a) > 0 ? slope : slope + Math.PI, d = wrap(dir - car.a);
+      if (Math.abs(d) < 0.7) car.a += d * Math.min(1, 1.1 * dt);
+    }
+    const p = probe(car);
+    if (bay || p.gate > 0) {
+      if ((p.left > 0 && p.left >= was.left) || (p.right > 0 && p.right >= was.right) || (p.top > 0 && p.top >= was.top) || (p.gate > 0 && p.gate >= was.gate)) { const v = car.v; Object.assign(car, old); if (Math.abs(v) > 9) knock(Math.abs(v) / 14); car.v = 0; }
+    } else if (p.left > 0 || p.right > 0) {
+      const side = p.left > 0 ? 1 : -1, slope = Math.atan2(cen(car.s + 8) - cen(car.s - 8), 16), dir = Math.cos(car.a) > 0 ? slope : slope + Math.PI;
+      car.x += side * Math.max(p.left, p.right); car.a += wrap(dir - car.a) * Math.min(1, 7 * dt); car.v *= 1 - 1.5 * dt;
+      if (S.time - S.sndT > 0.14 && Math.abs(car.v) > 15) { S.sndT = S.time; sfx.grind(); const [bx, bs] = at(car, -side * CW * Math.sign(Math.cos(car.a) || 1), 10); sparks(bx, bs, side); }
+    }
+    if (car.s < 60 && S.phase !== 'down') { car.s = 60; car.v = Math.max(0, car.v); }
+
+    // the drop and the stones
+    const now = probe(car); S.drop = now.drop;
+    if (now.stone) { lose('stein'); return; }
+    if (now.drop > 0) {
+      if (S.time - S.sndT > 0.16 && Math.abs(car.v) > 6) { S.sndT = S.time; sfx.grind(); S.shake = Math.max(S.shake, 2.5); }
+      if (now.drop > 1.5) shout('KNIRSCH! WEG VON DER KANTE!', '#ff6b4a');
+      if (now.drop > STUCK) { lose('kante'); return; }
+    }
+    if (car.v < -6 && S.time - (S.beepT || 0) > 0.6) { S.beepT = S.time; sfx.beep(); }
+    S.owlT -= dt; if (S.owlT < 0) { S.owlT = 7 + Math.random() * 8; sfx.owl(); }
+
+    if (S.phase === 'up') {
+      if (!S.passed && car.s > hill.hs - 100) { S.passed = true; shout('Die Paketbox ist auf der falschen Seite!', '#ffd34d', 14); shout('Kein Platz zum Halten. Weiterfahren!', '#ffd34d', 14); }
+      if (!S.stopped && S.passed && Math.abs(car.s - hill.hs) < 90 && Math.abs(car.v) < 4) { S.stopped = true; shout('Hier kannst du nicht stehen bleiben!', '#ff6b4a', 14); }
+      if (car.s - CL > hill.gate + 10) { S.gateShut = true; S.shake = 7; sfx.gate(); S.lastDir = 1; S.moves = 1; setPhase('turn'); shout('PIEP! SCHRANKE ZU. EINFAHRT VERBOTEN!', '#ff8a5c'); }
+    } else if (S.phase === 'turn') {
+      const d = car.v > 4 ? 1 : car.v < -4 ? -1 : 0;
+      if (d && d !== S.lastDir) { S.lastDir = d; S.moves++; }
+      if (Math.abs(wrap(car.a - Math.PI)) < 0.32 && now.drop < 1) { S.gateShut = false; S.turned = true; car.v = 0; sfx.gate(); sfx.good(); shouts = []; letGo(); setPhase('flip'); }
+    } else if (S.phase === 'down') {
+      if (S.parcel && car.s < hill.hs - 60) { S.parcel = false; setPhaseClass(); S.total += 15; sfx.bad(); shout('PACKERL VERGESSEN! +15 SEK', '#ff8a5c'); }
+      if (car.s < 70) { car.v = 0; letGo(); sfx.good(); setPhase('home'); }
+    }
+  }
+  function knock(m) { sfx.bump(); S.shake = Math.min(6, 2 + m); for (let i = 0; i < 4; i++) bits.push({ x: car.x + (Math.random() - 0.5) * 30, s: car.s + (Math.random() - 0.5) * 40, vx: (Math.random() - 0.5) * 50, vs: (Math.random() - 0.5) * 50, life: 0.5, col: '#a9a39b' }); }
+  function sparks(x, s, side) { for (let i = 0; i < 4; i++) bits.push({ x, s, vx: side * (20 + Math.random() * 50), vs: (Math.random() - 0.5) * 90, life: 0.3, col: Math.random() < 0.5 ? '#ffe066' : '#ff9a3c' }); }
+  function camera(dt) {
+    const bay = S.phase === 'turn' || S.phase === 'flip', dir = S.phase === 'down' || S.phase === 'home' ? -1 : 1;
+    const tz = bay ? 2.1 : 1.8, tx = bay ? hill.bw * (0.5 - BL) : cen(car.s + dir * 60) * 0.6 + car.x * 0.4, ts = bay ? (hill.gate + hill.top) / 2 + 24 : car.s + dir * 68, k = Math.min(1, dt * (bay ? 3 : 5));
+    cam.z += (tz - cam.z) * Math.min(1, dt * 2.5); cam.x += (tx - cam.x) * k; cam.s += (ts - cam.s) * k;
+    if (S.phase === 'flip') { const t = clamp((S.age - 0.35) / 1.05, 0, 1); cam.a = Math.PI * t * t * (3 - 2 * t); }
+  }
+
+  // ---------- drawing the hill ----------
+  const dark = document.createElement('canvas'); dark.width = W / 4; dark.height = H / 4; const dx = dark.getContext('2d');
+  function view(c, k) { c.translate(W / 2 * k, H / 2 * k); c.rotate(cam.a); c.scale(cam.z * k, cam.z * k); c.translate(-cam.x, cam.s); }
+  function wtxt(s, x, sy, size, col) { ctx.save(); ctx.translate(x, -sy); ctx.rotate(-cam.a); txt(s, 0, size / 2, size, col); ctx.restore(); }
+  function wsign(lines, x, s) { ctx.save(); ctx.translate(x, -s); ctx.rotate(-cam.a); const w = Math.max(...lines.map((l) => l.length)) * 5 + 8, h = lines.length * 8 + 5; q(-w / 2 - 1, -h / 2 - 1, w + 2, h + 2, '#222'); q(-w / 2, -h / 2, w, h, '#f2f2f2'); lines.forEach((l, i) => txt(l, 0, -h / 2 + 9 + i * 8, 5, '#a01818')); ctx.restore(); }
+  function ground() {
+    const R = 330 / Math.min(cam.z, 1.8) * 1.8, st = 4, s0 = Math.floor((cam.s - R) / st) * st, s1 = cam.s + R, X = 360;
+    for (let s = s0; s < s1; s += st) {
+      const y = -s - st, hg = st + 0.7, k = Math.floor(s / st);
+      if (s < 24) { q(cam.x - X, y, 2 * X, hg, s > -6 || s < -100 ? '#4c5a3a' : '#54514e'); if (s > -52 && s < -46) for (let x = -400; x < 400; x += 50) q(x, y, 26, hg, '#d9d4c8'); continue; }
+      const a = xl(s + 2), b = xr(s + 2), house = Math.abs(s - hill.hs) < 116, m = hash(k, 1), up = s > hill.top;
+      q(cam.x - X, y, X * 2, hg, (k & 3) === 0 ? '#5d5a64' : '#66636e');           // rock
+      if (up && s < hill.top + 170) {
+        const L = -hill.bw * BL - 30, R = hill.bw * (1 - BL) + 60; q(L, y, R - L, hg, (k & 7) < 4 ? '#3f6b3a' : '#467540'); q(-34, y, 68, hg, '#8d8a84'); if (k % 6 === 0) q(-34, y, 68, 1, '#6f6c67');
+        if (s > hill.top + 78) q(-58, y, 116, hg, s < hill.top + 84 ? '#2b2f38' : '#555c69');
+        continue;
+      }
+      if (up) { q(-260 + m * 500, y, 16 + m * 20, 2, '#807c88'); continue; }
+      q(a - 5, y, 5, hg, '#8d8994'); q(a - 60 * m - 14, y, 14, 2, '#7b7783'); if (m > 0.6) q(a - 120 + m * 30, y, 22, 2, '#4d4a54');
+      q(a, y, b - a, hg, (k & 7) === 0 ? '#5f5850' : '#645d54');
+      q(a + hash(k, 2) * (b - a), y, 3, 2, '#7a7268'); q(a + hash(k, 4) * (b - a), y, 4, 2, '#4f4942');
+      if (hash(Math.floor(s / 34), 12) < 0.5) { const w = (8 + 13 * Math.abs(Math.sin(s / 34 * Math.PI))) * (0.7 + 0.3 * m); q(a, y, w, hg, '#b9c6da'); q(a, y, w * 0.5, hg, '#dbe4f2'); }
+      if (house) { q(b, y, 5, hg, (k % 5) ? '#8b929e' : '#5c626d'); q(b + 5, y, X, hg, (k & 7) < 4 ? '#3f6b3a' : '#467540'); q(b + 60, y, 46, hg, '#8d8a84'); }
+      else {
+        q(b, y, X * 2, hg, (k & 7) < 4 ? '#34452c' : '#384a2f'); q(b, y, 3, hg, '#c9b78a'); q(b + 3, y, 6, hg, '#6d5d43'); q(b + 9, y, 7, hg, '#473f2c'); q(b + 16, y, 5, hg, '#2a3322');
+        if (hash(k, 9) < 0.16) q(b + 40 + hash(k, 3) * 160, y - 6, 14, 14, '#22371f');
+        if (k % 14 === 0) { q(b + 1, y, 4, 4, '#f4f4f4'); q(b + 1, y + 2, 4, 1.6, '#e03030'); }
+      }
+    }
+  }
+  function property() {                                                // parcel box in the fence, sliding gate at the end of the lane
+    const s = hill.hs, b = xr(s), a = xl(s), y = -s;
+    if (Math.abs(s - cam.s) < 420) {
+      q(b - 2, y - 20, 12, 40, '#2b2f38'); q(b, y - 17, 8, 34, '#e0a020'); q(b + 1, y - 12, 4, 24, '#1a1410');
+      for (const k of [-48, -36, 36, 48]) { q(b - 7, y + k - 3, 6, 6, '#e8702a'); q(b - 6, y + k - 1, 4, 2, '#fff'); }   // cones and a chain
+      for (let i = -46; i < 48; i += 5) if (Math.abs(i) > 20) q(b - 4, y + i, 2, 3, '#c9ccd0');
+      wsign(['PAKETBOX'], b + 40, s); wsign(['HALTEN', 'VERBOTEN'], b + 48, s + 42); wsign(['Video-', 'überwacht'], b + 48, s - 44); wsign(['Bitte', 'lächeln'], a - 40, s + 52); wsign(['PRIVATGRUND'], a - 44, s - 50);
+      if (S.fly && S.fly.done && S.fly.hit) q(b, -S.fly.s - 4, 8, 8, '#c99a55');
+    }
+    const t = hill.top, l = -hill.bw * BL, rr = hill.bw * (1 - BL), ty = -t;
+    if (Math.abs(t - cam.s) < 420) {
+      q(l - 26, ty - 9, rr - l + 90, 9, '#5c626d'); for (let x = l - 26; x < rr + 60; x += 9) q(x, ty - 9, 7, 9, '#8b929e');
+      q(-42, ty - 12, 84, 12, '#2b2f38'); for (let x = -40; x < 40; x += 7) q(x, ty - 11, 3, 10, '#aab0bb'); q(-48, ty - 14, 7, 16, '#c9ccd0'); q(41, ty - 14, 7, 16, '#c9ccd0');
+      wsign(['EINFAHRT', 'VERBOTEN'], 0, t + 26);
+    }
+  }
+  function gate() {                                                    // automatic barrier behind the car
+    const s = hill.gate, a = xl(s), b = xr(s), y = -s;
+    q(a - 15, y - 8, 13, 16, '#c9ccd0'); q(a - 13, y - 6, 9, 5, S.gateShut ? '#ff3a2a' : '#6fe08a'); q(b + 2, y - 5, 6, 10, '#5c626d');
+    if (S.gateShut) for (let x = a - 2, i = 0; x < b + 2; x += 9, i++) q(x, y - 3, Math.min(9, b + 2 - x), 6, i & 1 ? '#e03030' : '#f4f4f4');
+  }
+  function cameras() {                                                 // drawn after the darkness: they always see you
+    const h = hill.hs, t = hill.top, l = -hill.bw * BL, rr = hill.bw * (1 - BL), g = hill.gate;
+    [[xr(h) + 12, h - 88], [xr(h) + 12, h + 88], [xl(h) - 9, h - 4], [xl(g) - 9, g + 18], [l + 4, t + 6], [rr - 4, t + 6], [52, t + 8]].forEach(([x, s], i) => {
+      if (Math.abs(s - cam.s) > 330) return;
+      const a = Math.atan2(car.x - x, car.s - s), near = Math.hypot(car.x - x, car.s - s) < 230;
+      ctx.save(); ctx.translate(x, -s); ctx.rotate(near ? a : Math.sin(S.time * 0.8 + i * 2));
+      if (near) { ctx.fillStyle = 'rgba(255,50,40,.13)'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(-24, -95); ctx.lineTo(24, -95); ctx.closePath(); ctx.fill(); }
+      q(-4, -7, 8, 13, '#d5d8de'); q(-3, -10, 6, 4, '#20242c'); if (Math.floor(S.time * 3 + i) & 1) q(-1.5, 1, 3, 3, '#ff3a2a');
+      ctx.restore();
+    });
+  }
+  function drawCar() {
+    ctx.save(); ctx.translate(car.x, -car.s); ctx.rotate(car.a);
+    q(-14, -25, 32, 56, 'rgba(0,0,0,.35)');
+    for (const [wx, wy] of WHEELS) { ctx.save(); ctx.translate(wx, -wy); if (wy > 0) ctx.rotate(car.steer); q(-3, -6, 6, 12, '#111'); ctx.restore(); }
+    q(-14, -26, 28, 53, '#6b707a'); q(-13, -27, 26, 53, '#565b64'); q(-9, -25, 1, 7, '#444952'); q(8, -25, 1, 7, '#444952');   // dark grey van: short bonnet, big windscreen, long roof
+    q(-12, -18, 24, 5, '#8fc0d8'); q(-11, -13, 22, 4, '#8fc0d8'); q(-8, -15, 6, 5, '#4a3020'); q(-8, -17, 6, 2, '#f0c49a');                  // the driver sits front left
+    q(-13, -8, 2, 29, '#7fa6b8'); q(11, -8, 2, 29, '#7fa6b8'); for (const y of [0, 11]) { q(-13, y, 2, 2, '#3f434b'); q(11, y, 2, 2, '#3f434b'); }
+    q(-11, -9, 22, 31, '#4a4f58'); q(-10, -7, 1, 28, '#a4a9b2'); q(9, -7, 1, 28, '#a4a9b2'); q(-10, 22, 20, 3, '#8fc0d8');
+    q(-13, -28, 7, 3, '#fff3b0'); q(6, -28, 7, 3, '#fff3b0'); q(-13, 25, 6, 3, keys.b ? '#ff3a2a' : '#a02018'); q(7, 25, 6, 3, keys.b ? '#ff3a2a' : '#a02018');
+    if (car.v < -2) q(-3, 25, 6, 3, '#fff');
+    q(-18, -13, 4, 4, '#565b64'); q(14, -13, 4, 4, '#565b64');
+    if (S.parcel) { q(-6, 0, 12, 11, '#c99a55'); q(-1, 0, 2, 11, '#7a5320'); }
+    ctx.restore();
+  }
+  function hole(x, y, rad, al) { const g = dx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, 'rgba(0,0,0,' + al + ')'); g.addColorStop(0.45, 'rgba(0,0,0,' + al * 0.75 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); dx.fillStyle = g; dx.beginPath(); dx.arc(x, y, rad, 0, 6.2832); dx.fill(); }
+  function beam(lx, ly, dir, len, spread, al) {
+    dx.save(); dx.translate(lx, ly); dx.rotate(dir);
+    const g = dx.createRadialGradient(0, 0, 4, 0, 0, len); g.addColorStop(0, 'rgba(0,0,0,' + al + ')'); g.addColorStop(0.55, 'rgba(0,0,0,' + al * 0.8 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    dx.fillStyle = g; dx.beginPath(); dx.moveTo(0, 0); dx.arc(0, 0, len, -Math.PI / 2 - spread, -Math.PI / 2 + spread); dx.closePath(); dx.fill(); dx.restore();
+  }
+  function night() {
+    dx.setTransform(1, 0, 0, 1, 0, 0); dx.globalCompositeOperation = 'source-over'; dx.clearRect(0, 0, dark.width, dark.height);
+    dx.fillStyle = 'rgba(3,5,14,.9)'; dx.fillRect(0, 0, dark.width, dark.height);
+    dx.globalCompositeOperation = 'destination-out'; dx.save(); view(dx, 0.25);
+    hole(car.x, -car.s, S.gateShut ? 84 : 58, 0.72);
+    dx.save(); dx.translate(car.x, -car.s); dx.rotate(car.a);
+    beam(-9, -26, -0.05, 235, 0.34, 0.95); beam(9, -26, 0.05, 235, 0.34, 0.95);
+    beam(0, 25, Math.PI, car.v < -2 || keys.b ? 95 : 55, 0.6, car.v < -2 || keys.b ? 0.75 : 0.35);
+    dx.restore();
+    const hb = xr(hill.hs), hy = -hill.hs; hole(hb + 8, hy, 62, 0.85); hole(hb + 16, hy - 62, 34, 0.45); hole(hb + 16, hy + 62, 34, 0.45);
+    if (S.gateShut || S.phase === 'flip') { const on = S.phase === 'flip' || S.age > 0.5 && !(S.age < 0.9 && Math.floor(S.age * 20) & 1); if (on) { hole(-42, -hill.top + 4, 105, 0.6); hole(42, -hill.top + 4, 105, 0.6); hole(0, -hill.top - 30, 70, 0.6); } }   // floodlights with a motion sensor
+    dx.restore();
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(dark, 0, 0, W, H);
+  }
+  function drawEyes() {
+    for (const e of hill.eyes) {
+      if (Math.abs(e.s - hill.hs) < 150 || Math.sin(S.time * 0.8 + e.ph) < -0.5 || Math.sin(S.time * 2.3 + e.ph * 3) > 0.97) continue;
+      const x = e.side < 0 ? xl(e.s) - e.off : xr(e.s) + e.off + 20, y = -e.s;
+      q(x, y, 3, 3, '#ffe066'); q(x + 7, y, 3, 3, '#ffe066'); q(x + 1, y + 1, 1, 1, '#000'); q(x + 8, y + 1, 1, 1, '#000');
+    }
+  }
+  function world() {
+    r(0, 0, W, H, '#34452c');
+    ctx.save(); view(ctx, 1);
+    ground(); property(); gate();
+    for (const o of hill.stones) { q(o.x - 8, -o.s - 5, 16, 12, '#2c2926'); q(o.x - 7, -o.s - 7, 13, 12, '#b9b2a6'); q(o.x - 5, -o.s - 6, 6, 4, '#ddd6c9'); }
+    drawCar();
+    for (const b of bits) q(b.x, -b.s, 2.5, 2.5, b.col);
+    ctx.restore();
+    night();
+    ctx.save(); view(ctx, 1); drawEyes(); cameras();
+    if (S.fly && !S.fly.done) { const f = S.fly, z = 8 + Math.sin(Math.min(1, f.age * 4) * 3.14) * 5; q(f.x - z / 2, -f.s - z / 2, z, z, '#e0b06a'); q(f.x - 1, -f.s - z / 2, 2, z, '#7a5320'); }
+    if (driving() && S.drop > 0) for (const [lx, ly] of WHEELS) { const [x, s] = at(car, lx, ly); if (dropDepth(x, s) > 0 && Math.floor(S.time * 10) & 1) q(x - 5, -s - 5, 10, 10, '#ff3a2a'); }
+    ctx.restore();
+  }
+
+  // ---------- side view scenes ----------
+  function mountains(t) {
+    r(0, 0, W, H, '#0b1022'); r(0, 180, W, 120, '#10162c'); r(0, 300, W, 240, '#151b33');
+    for (let i = 0; i < 60; i++) if (Math.sin(t * 1.5 + i) > -0.7) r(hash(i, 1) * W, hash(i, 2) * 250, 2, 2, '#8a93b8');
+    for (let y = 0; y < H; y += 6) { const k = y / H, w = 230 + k * 900 + hash(y, 4) * 22; for (let g = 3; g > 0; g--) r(720 - w * 0.62 - g * 9, y, g * 9, 6, ['', 'rgba(190,200,240,.35)', 'rgba(150,165,220,.18)', 'rgba(120,135,200,.1)'][g]); r(720 - w * 0.62, y, w * 1.6, 6, y % 24 ? '#080b18' : '#0b0f1f'); }   // the mountain hangs over everything
+  }
+  function titleScene(t) {
+    mountains(t);
+    for (let x = -10; x < W; x += 22) { const h = 26 + hash(x, 3) * 34; for (let i = 0; i < 5; i++) r(x + 11 - 3 - i * 3, 322 - h + i * h / 5, 6 + i * 6, h / 5 + 1, '#0a130f'); }   // spruces at the foot
+    r(0, 318, W, H - 318, '#151d1a'); for (let y = 330; y < H; y += 14) r(hash(y, 1) * 700, y, 120 + hash(y, 2) * 200, 3, '#1a2420');
+    for (let y = 290; y < 330; y += 4) { const w = 130 + (y - 290) * 5 + hash(y, 6) * 8; r(610 - w, y, w * 2, 4, '#1d2622'); }                      // the little rise
+    for (let i = 0; i < 9; i++) r(hash(i, 21) * W, 334 + hash(i, 22) * 190, 40 + hash(i, 23) * 60, 5, '#5d6a80');                                    // old snow
+    ctx.save(); ctx.translate(0, 38);
+    r(536, 186, 168, 68, '#39404d'); r(528, 178, 184, 10, '#4b5362'); r(640, 150, 64, 30, '#323844'); r(634, 144, 76, 8, '#4b5362');           // plain modern house
+    r(552, 200, 34, 24, '#7fb4ff'); r(554, 202, 14, 9, '#cfe4ff'); r(570, 202, 14, 9, '#a9ccff'); r(554, 213, 14, 9, '#a9ccff'); r(570, 213, 14, 9, '#cfe4ff'); r(654, 158, 16, 14, '#ffcf66');   // the wall of monitors
+    ctx.fillStyle = 'rgba(255,250,220,.2)'; ctx.beginPath(); ctx.moveTo(612, 190); ctx.lineTo(560, 262); ctx.lineTo(664, 262); ctx.closePath(); ctx.fill(); r(605, 184, 14, 7, '#fff8d8');
+    for (let x = 452; x < 770; x += 12) r(x, 228, 10, 28, '#5c6472'); r(452, 226, 318, 4, '#747d8d');
+    r(582, 224, 60, 32, '#20242c'); for (let x = 586; x < 640; x += 8) r(x, 226, 3, 30, '#aab0bb');
+    [[462, -1], [574, -1], [650, 1], [760, 1]].forEach(([x, d], i) => {
+      const a = Math.sin(t * 0.7 + i * 1.7) * 16; r(x - 2, 176, 4, 80, '#6a7280'); r(x - 9, 168, 18, 9, '#d5d8de'); r(x + d * 9 - 2, 170, 4, 5, '#20242c'); r(x - d * 6 - 1, 171, 3, 3, Math.floor(t * 3 + i) & 1 ? '#ff3a2a' : '#5a1010');
+      ctx.fillStyle = 'rgba(255,50,40,.16)'; ctx.beginPath(); ctx.moveTo(x + d * 10, 173); ctx.lineTo(x + d * 74, 214 + a); ctx.lineTo(x + d * 46, 252 + a * 0.3); ctx.closePath(); ctx.fill();
+    });
+    ctx.restore();
+    const road = [[-40, 430], [230, 412], [430, 362], [560, 326], [611, 293]], pos = (u) => { const f = clamp(u, 0, 0.999) * 4, i = Math.floor(f), k = f - i; return [road[i][0] + (road[i + 1][0] - road[i][0]) * k, road[i][1] + (road[i + 1][1] - road[i][1]) * k]; };
+    for (let k = 0; k < 300; k++) { const [x, y] = pos(k / 300), z = 1 - k / 420; r(x - 5, y - 2, 12, 16 * z, '#45454a'); }
+    const u = OG ? 0.4 : 0.02 + (t * 0.05) % 0.9, [x, y0] = pos(u), y = y0 + 4, dr = 1;
+    ctx.fillStyle = 'rgba(255,236,150,.28)'; ctx.beginPath(); ctx.moveTo(x + dr * 12, y - 8); ctx.lineTo(x + dr * 110, y - 52); ctx.lineTo(x + dr * 110, y - 6); ctx.closePath(); ctx.fill();
+    r(x - 15, y - 12, 30, 9, '#6b707a'); r(x - 15, y - 21, 19, 9, '#565b64'); r(x + 4, y - 18, 3, 6, '#565b64'); r(x + 7, y - 15, 3, 3, '#565b64'); r(x - 13, y - 22, 16, 1, '#a4a9b2');
+    r(x - 13, y - 19, 5, 6, '#8fc0d8'); r(x - 7, y - 19, 5, 6, '#8fc0d8'); r(x - 1, y - 19, 5, 6, '#8fc0d8'); r(x + 4, y - 16, 3, 3, '#8fc0d8'); r(x - 15, y - 12, 2, 4, '#ff4a3a'); r(x - 10, y - 4, 6, 6, '#000'); r(x + 4, y - 4, 6, 6, '#000'); r(x + 13, y - 10, 3, 3, '#fff3b0');
+  }
+  function bubble(lines, x, y, w, size, col, tail) {
+    const tx = tail || x + w - 90;
+    const h = lines.length * (size + 10) + 18; r(x - 4, y - 4, w + 8, h + 8, '#2a1c10'); r(x, y, w, h, '#fffdf4'); r(tx, y + h, 20, 14, '#fffdf4'); r(tx + 6, y + h + 14, 10, 10, '#fffdf4');
+    lines.forEach((l, i) => txt(l, x + w / 2, y + 16 + size + i * (size + 10), size, col || '#2a1c10'));
+  }
+  // a friendly neighbour, looking left; k: size, o: colours and what they carry
+  function neighbour(x, y, k, o, lean) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(lean); ctx.scale(k, k);
+    r(-18, -30, 14, 26, '#39424f'); r(4, -30, 14, 26, '#39424f'); r(-24, -7, 21, 7, '#5a3a20'); r(-1, -7, 21, 7, '#5a3a20');
+    r(-24, -92, 48, 64, o.coat); r(-24, -40, 48, 5, o.trim); r(-2, -90, 4, 50, o.trim);
+    r(-20, -134, 40, 42, '#f0c49a'); r(-26, -118, 7, 10, '#e2ae82'); r(-15, -120, 6, 7, '#2a1c10'); r(2, -120, 6, 7, '#2a1c10');
+    r(-19, -112, 7, 6, '#eb9a86'); r(8, -112, 7, 6, '#eb9a86'); r(-13, -106, 20, 6, '#fff'); r(-16, -109, 4, 4, '#a03030'); r(6, -109, 4, 4, '#a03030'); r(-13, -101, 20, 2, '#a03030');
+    if (o.beard) { r(-18, -99, 36, 9, o.hair); r(14, -122, 6, 26, o.hair); }
+    if (o.long) { r(14, -132, 10, 48, o.hair); r(-20, -134, 38, 6, o.hair); }
+    r(-23, -144, 46, 14, o.hat); r(-23, -134, 46, 5, o.trim); r(-6, -154, 12, 11, o.trim);
+    const push = lean < -0.05;
+    r(-48, -84, 28, 13, o.coat); r(-60, -87, 14, 18, '#f0c49a');
+    if (!push && o.item === 'lantern') { r(-57, -70, 6, 8, '#6a6f7c'); r(-64, -62, 20, 26, '#ffd76a'); r(-64, -62, 20, 4, '#6a6f7c'); r(-64, -38, 20, 4, '#6a6f7c'); }
+    if (!push && o.item === 'cake') { r(-80, -90, 36, 4, '#e8e8e8'); r(-76, -106, 28, 16, '#b9773a'); r(-73, -111, 22, 6, '#fff'); }
+    if (!push && o.item === 'tea') { r(-72, -98, 16, 16, '#e05050'); r(-76, -94, 4, 8, '#e05050'); for (let i = 0; i < 3; i++) r(-67 + Math.sin(S.time * 3 + i) * 3, -108 - i * 8, 4, 5, 'rgba(255,255,255,.45)'); }
+    ctx.restore();
+  }
+  const smooth = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+  function lostScene(t, h) {                                           // h: seconds since the call for help, -1 before
+    const g = h - WAIT, free = smooth((g - 5.5) / 1.1), pull = free * 34;   // g: clock of the tow truck
+    mountains(t);
+    ctx.save(); ctx.translate(Math.round(36 * smooth((g - 3.4) / 1)), 0);
+    const G = 400; r(-100, G, W + 100, H - G, '#1c1a22');
+    r(-100, G, 440, 10, '#5a5248'); r(516, G, W - 516, 10, '#5a5248'); r(326, G - 6, 34, 40, '#b9b2a6'); r(322, G - 2, 42, 8, '#ddd6c9');
+    for (let i = 0; i < 8; i++) { r(356 + i * 7, G + i * 6, 160 - i * 14, 7, '#0e1210'); r(352 + i * 7, G + i * 6, 5, 7, '#6d5d43'); r(514 - i * 7, G + i * 6, 5, 7, '#34452c'); }
+    const rock = Math.sin(t * 5) * Math.max(0.035, 0.12 - t * 0.03) * (1 - free);
+    const in_ = clamp((t - 0.9) / 1.45, 0, 1), mx = W + 60 - in_ * 290, step = in_ < 1 && Math.floor(t * 8) & 1;
+    const pose = h < 3.7 ? 'stand' : h > 6 && h < 8.9 ? 'under' : 'sit', chair = 842, ux = 600;
+    if (in_ > 0) {
+      const [bx, by, b1, b2] = pose === 'stand' ? [mx - 62, G - 86, -210, 60] : pose === 'under' ? [ux - 112, G - 22, -34, 14] : [chair - 116, G - 8, -120, 8], far = pose === 'under' ? ux - 400 : -100;
+      ctx.fillStyle = 'rgba(255,236,150,.22)'; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(far, G + b1); ctx.lineTo(far, G + b2); ctx.closePath(); ctx.fill();
+    }
+    ctx.save(); ctx.translate(345 - pull, G - 8 - free * 10); ctx.rotate(0.13 * (1 - free) + rock);                              // the car, stuck on its belly
+    const k = 4;
+    const B = '#565b64', D = '#3f434b', L = '#6b707a', GL = '#8fc0d8', u = (x, y, w, h, c) => r(x * k, y * k, w * k, h * k, c), nose = (y) => 6 + (y + 32) * 1.12;   // dark grey van; nose: slope of the windscreen
+    for (let y = -32; y < -15; y++) u(y < -30 ? -31 : -33, y, nose(y) + (y < -30 ? 31 : 33), 1.4, B);
+    u(-34, -16, 62, 14, B); u(28, -15, 4, 13, B); u(32, -13, 2, 11, B); u(-34, -16, 60, 1, L); u(-34, -7, 68, 1, D);
+    for (let y = -29; y < -18; y++) { u(-30, y, 11, 1.4, GL); u(-17, y, 14, 1.4, GL); u(-1, y, nose(y) - 2, 1.4, GL); u(nose(y) - 1.4, y, 1.4, 1.4, '#c4e2ee'); }
+    u(3, -25, 7, 7, '#f0c49a'); u(2, -27, 8, 3, '#4a3020'); u(2, -25, 2, 4, '#4a3020'); u(6, -23, 1, 1.4, '#000'); u(9, -23, 1, 1.4, '#000'); u(7, -20, 3, 1, '#7a2020');   // the driver, in front, at the wheel
+    u(1, -18, 10, 2, '#2f6f9f'); u(13, -22, 1.4, 5, '#20242c'); u(9, -19, 5, 1.4, '#f0c49a');
+    u(-18, -29, 1, 25, D); u(-2, -29, 1, 25, D); u(15, -16, 1, 11, D); u(-30, -13, 28, 0.6, D); u(-6, -12, 3, 1, L); u(10, -12, 3, 1, L); u(15, -19, 4, 3, D);   // doors, handles, mirror
+    u(-29, -34, 32, 1, '#a4a9b2'); u(-28, -33, 1, 1, '#a4a9b2'); u(-13, -33, 1, 1, '#a4a9b2'); u(1, -33, 1, 1, '#a4a9b2');   // roof rails
+    r(31 * k, -13 * k, 3 * k, 4 * k, '#fff3b0'); r(-34 * k, -21 * k, 2 * k, 9 * k, '#ff4a3a'); r(-34 * k, -5 * k, 68 * k, 2 * k, '#2b2b2b');
+    for (const wx of [-21, 20]) { r((wx - 5) * k, -6 * k, 10 * k, 10 * k, '#0c0c0c'); r((wx - 4) * k, -7 * k, 8 * k, 12 * k, '#0c0c0c'); const a = h < 0 ? t * 14 : 0; r((wx + Math.cos(a) * 2 - 1) * k, (-1 + Math.sin(a) * 2 - 1) * k, 2 * k, 2 * k, '#c9ccd0'); }
+    r(-22 * k, -39 * k, 10 * k, 5 * k, '#c99a55'); r(-18 * k, -39 * k, k, 5 * k, '#7a5320');
+    ctx.restore();
+    if (in_ > 0) {                                                                                 // the owner in his bathrobe
+      const sit = pose === 'sit', under = pose === 'under', y = sit ? G + 4 : G - (step ? 5 : 0), x = sit ? chair : mx;
+      if (h >= 3.7) {                                                                              // folding chair and thermos flask
+        const c = chair; ctx.strokeStyle = '#9aa0a8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(c - 32, G - 38); ctx.lineTo(c + 30, G); ctx.moveTo(c + 34, G - 38); ctx.lineTo(c - 28, G); ctx.moveTo(c + 32, G - 38); ctx.lineTo(c + 46, G - 104); ctx.stroke();
+        r(c - 36, G - 44, 72, 8, '#2f8a4a'); for (let i = 0; i < 4; i++) r(c + 34 + i * 3.4, G - 60 - i * 13, 8, 13, i & 1 ? '#fff' : '#2f8a4a');
+        r(c + 62, G - 40, 16, 40, '#b03030'); r(c + 62, G - 30, 16, 5, '#e8e8e8'); r(c + 64, G - 48, 12, 9, '#c9ccd0');
+        if (sit) { r(c - 116, G - 12, 20, 8, '#8a8d94'); r(c - 120, G - 14, 6, 12, '#ffe9a0'); }     // torch on the ground
+      }
+      ctx.save(); if (under) { const k = smooth((h - 6) / 0.4) * smooth((8.9 - h) / 0.3); ctx.translate(ux, G + 26 * k); ctx.rotate(-0.78 * k); ctx.translate(-mx, -G); }
+      if (!sit) { r(x - 22, y - 12, 18, 12, '#f0c49a'); r(x + 6, y - 12, 18, 12, '#f0c49a'); r(x - 32, y - 5, 28, 7, '#d060a0'); r(x - 2, y - 5, 28, 7, '#d060a0'); }
+      r(x - 30, y - 98, 60, sit ? 54 : 88, '#3c5fa8'); for (let i = 0; i < (sit ? 3 : 5); i++) r(x - 30, y - 92 + i * 18, 60, 5, '#5b80cc');
+      if (sit) { r(x - 62, G - 58, 60, 18, '#33528f'); r(x - 62, G - 42, 16, 34, '#f0c49a'); r(x - 40, G - 42, 16, 34, '#e2ae82'); r(x - 72, G - 8, 28, 8, '#d060a0'); r(x - 46, G - 8, 26, 8, '#d060a0'); } r(x - 30, y - 56, 60, 8, '#e8e0c8'); if (!sit) r(x - 16, y - 54, 7, 24, '#e8e0c8');
+      r(x - 22, y - 142, 44, 44, '#f0c49a'); r(x - 29, y - 126, 8, 13, '#e2ae82'); r(x - 15, y - 128, 7, 7, '#fff'); r(x + 3, y - 128, 7, 7, '#fff'); r(x - 15, y - 126, 4, 4, '#000'); r(x + 3, y - 126, 4, 4, '#000');
+      r(x - 18, y - 135, 12, 4, '#6a6a6a'); r(x + 2, y - 135, 12, 4, '#6a6a6a'); const talk = (h < 0 ? t > 2.4 && t < 4.6 : (h > 2 && h < 3.2) || (h > 6.6 && h < 7.7) || (h > 9.3 && h < 11)) && Math.floor(S.time * 11) & 1; r(x - 14, y - 110, 22, talk ? 8 : 4, '#7a2020'); r(x - 18, y - 117, 30, 5, '#8a8a8a');
+      if (h > 9 && h < 13.2) { r(x - 19, y - 111, 32, 10, '#f0c49a'); r(x - 14, y - 110, 24, talk ? 9 : 6, '#7a2020'); r(x - 12, y - 110, 20, 3, '#fff'); r(x - 18, y - 113, 5, 5, '#7a2020'); r(x - 18, y - 136, 14, 6, '#f0c49a'); r(x - 18, y - 139, 12, 4, '#6a6a6a'); }
+      r(x - 26, y - 154, 52, 14, '#5b80cc'); r(x - 18, y - 170, 40, 18, '#8fa4d8'); r(x + 14, y - 166, 26, 12, '#8fa4d8'); r(x + 34, y - 158, 12, 12, '#e8e8e8');
+      r(x - 50, y - 90, 26, 14, '#3c5fa8'); r(x - 60, y - 92, 14, 16, '#f0c49a'); if (sit) { r(x - 64, y - 104, 18, 16, '#e8e8e8'); r(x - 68, y - 100, 4, 8, '#e8e8e8'); for (let i = 0; i < 3; i++) r(x - 58 + Math.sin(S.time * 3 + i) * 4, y - 114 - i * 9 - (S.time * 12) % 9, 4, 5, 'rgba(255,255,255,.4)'); }   // coffee, no torch
+      else { r(x - 74, y - 90, 16, 12, '#8a8d94'); r(x - 78, y - 93, 6, 18, '#ffe9a0'); }
+      r(x + 24, y - 88, 14, 40, '#33528f'); r(x + 20, y - 52, 14, 12, '#f0c49a');
+      ctx.restore();
+    }
+    if (g > 3.6) {                                                                                 // yellow tow truck reverses in from the left
+      const x = -230 + smooth((g - 3.7) / 1.6) * 300, y = G, fl = Math.floor(S.time * 6) & 1;
+      ctx.strokeStyle = '#c9ccd0'; ctx.lineWidth = 3; if (g > 5.3) { ctx.beginPath(); ctx.moveTo(x + 128, y - 118); ctx.lineTo(214 - pull, y - 42 - free * 22); ctx.stroke(); }
+      r(x - 100, y - 46, 200, 28, '#ffd400'); r(x - 100, y - 24, 200, 6, '#2b2b2b'); r(x - 98, y - 104, 72, 60, '#ffd400'); r(x - 90, y - 96, 36, 28, '#8fc0d8'); r(x - 80, y - 90, 16, 22, '#f0c49a'); r(x - 82, y - 96, 20, 8, '#d8a800'); r(x - 77, y - 83, 3, 3, '#000'); r(x - 70, y - 83, 3, 3, '#000');
+      r(x - 20, y - 58, 116, 12, '#5a5f68'); for (let i = 0; i < 14; i++) r(x + 14 + i * 8, y - 60 - i * 4.5, 12, 9, '#5a5f68'); r(x - 104, y - 42, 6, 10, '#fff3b0');
+      txt('PANNENHILFE', x + 34, y - 28, 11, '#2b2b2b'); r(x - 74, y - 114, 26, 10, fl ? '#ffb020' : '#8a5a10'); if (fl) { ctx.fillStyle = 'rgba(255,176,32,.16)'; ctx.beginPath(); ctx.arc(x - 61, y - 110, 110, 0, 6.2832); ctx.fill(); }
+      for (const wx of [-66, 58]) { r(x + wx - 18, y - 26, 36, 28, '#0c0c0c'); r(x + wx - 13, y - 30, 26, 36, '#0c0c0c'); r(x + wx - 5, y - 17, 10, 10, '#c9ccd0'); }
+    }
+    if (h > 12.8) {
+      const come = smooth((h - 12.8) / 1.4), push = smooth((g - 5.2) / 0.3) * smooth((6.9 - g) / 0.3);
+      const glow = ctx.createRadialGradient(560, G - 60, 10, 560, G - 60, 170); glow.addColorStop(0, 'rgba(255,205,110,' + 0.34 * come + ')'); glow.addColorStop(1, 'rgba(255,205,110,0)'); ctx.fillStyle = glow; ctx.fillRect(380, G - 230, 360, 240);
+      [[528, 1.06, { coat: '#2f7d4f', trim: '#d8f0c8', hat: '#2f7d4f', hair: '#6a4a30', beard: true, item: 'lantern' }],
+        [618, 1, { coat: '#c23b4a', trim: '#ffe0d0', hat: '#c23b4a', hair: '#8a5a2a', long: true, item: 'tea' }],
+        [694, 0.72, { coat: '#e8b820', trim: '#fff4c0', hat: '#3f7fd0', hair: '#7a4a20', item: 'cake' }]].forEach(([tx, k, o], i) => {
+        const walk = come < 1 && Math.floor(S.time * 8 + i) & 1, x = tx + (1 - come) * (W + 80 - 528) - pull * push * 0.5;
+        neighbour(x, G - (walk ? 5 : 0) - (h > 14.3 && h < 16.6 && Math.floor(S.time * 5 + i) % 3 === 0 ? 4 : 0), k, o, -0.2 * push);
+      });
+    }
+    ctx.restore();
+    if (h >= 0) {
+      if (h < 1.9) bubble(['Kannst du mir helfen?'], 150, 150, 540, 22, null, 385);
+      else if (h < 3.7) bubble(['I? Na.', 'Ruf den OEAMTC.'], 330, 100, 440, 24);
+      else if (h > 6.4 && h < 8.7) bubble(['Des schaut schlimm aus.'], 300, 150, 590, 23, null, 470);
+      else if (h > 9.2 && h < 12.8) bubble(['Hast du eine', 'Umkehrmöglichkeit', 'bei dir zu Hause?'], 410, 96, 500, 23, null, 812);
+      else if (h > 14.3 && h < 16.6) bubble(['Griaß di! Wir sind die Nachbarn.', 'Wart, wir helfen dir!'], 190, 110, 710, 20, null, 575);
+      else if (h > 16.7 && h < 18.7) bubble(['Magst einen Tee? Und einen Kuchen?'], 170, 140, 740, 20, null, 575);
+      else if (h > 18.8 && g < 3.9) bubble(['...'], 780, 150, 110, 22, null, 822);
+      else if (g > 5.4 && g < 6.7) bubble(['HAU RUCK!'], 450, 140, 270, 24, null, 600);
+      else if (g > 6.8) bubble(['Da umdrehen?', 'Das probiert jeder nur einmal.'], 24, 132, 660, 20, null, 50);
+      if (h > HELP) { r(0, H - 66, W, 66, 'rgba(8,8,14,.88)'); txt('OEAMTC und Nachbarn haben dich rausgezogen. +' + FEE + ' Sekunden', W / 2, H - 38, TOUCH ? 16 : 11, '#ffe14a'); txt('▶ WEITERFAHREN', W / 2, H - 13, TOUCH ? 16 : 11, Math.floor(S.time * 2) & 1 ? '#6fe08a' : '#b9e8c4'); }
+      return;
+    }
+    if (t < 1.1) { txt('AUFGESESSEN!', W / 2 + 4, 154, 44, '#000'); txt('AUFGESESSEN!', W / 2, 150, 44, '#ff6b4a'); }
+    if (t > 2.4) bubble(['Was ist passiert?!', 'Warum hast du dich nicht', 'telefonisch bei mir gemeldet?'], 170, 74, 640, 21);
+    if (t > 4.4) {
+      r(0, H - 66, W, 66, 'rgba(8,8,14,.88)'); txt('Du sitzt auf. Allein kommst du da nicht mehr weg.', W / 2, H - 38, TOUCH ? 16 : 11, '#ff8a5c');
+      txt('▶ UM HILFE FRAGEN', W / 2, H - 13, TOUCH ? 16 : 10, Math.floor(S.time * 2) & 1 ? '#6fe08a' : '#b9e8c4');
+    }
+  }
+
+  // ---------- panels ----------
+  function panel(lines, y0) {
+    const w = TOUCH ? 920 : 780; if (TOUCH) lines = lines.map((l) => [l[0], Math.max(l[1], Math.min(Math.floor(l[1] * 1.7), Math.floor((w - 30) / l[0].length))), l[2]]);   // small screens: as big as fits
+    let h = 30; for (const l of lines) h += l[1] + 13;
+    const x = (W - w) / 2, y = y0 === undefined ? (H - h) / 2 : Math.min(y0, H - h - 14);
+    r(x - 4, y - 4, w + 8, h + 8, '#3a2614'); r(x, y, w, h, 'rgba(12,10,14,.95)'); r(x, y, w, 3, '#a8742f');
+    let yy = y + 20; for (const l of lines) { yy += l[1]; txt(l[0], W / 2, yy, l[1], l[2] || '#e8d8bf'); yy += 13; }
+  }
+  function hud() {
+    const f = TOUCH ? 14 : 10, g = TOUCH ? 15 : 9; r(0, 0, W, 32, 'rgba(12,10,14,.9)');
+    txt('NACHT ' + (S.night + 1) + '/3 · ' + hill.item, 12, 23, f, '#f6c453', 'left'); txt('ZEIT ' + clock(S.total), W - 12, 23, f, '#e8d8bf', 'right');
+    let h = '', c = '#b9a78c';
+    if (S.phase === 'up') h = S.passed ? 'WEITER, VORM TOR UMDREHEN' : 'Ein Stückl rauf';
+    else if (S.phase === 'turn') { h = 'UMDREHEN! ZUG ' + S.moves; c = '#ffd34d'; }
+    else if (S.phase === 'down') { h = S.parcel ? 'Raus! Paketbox links' : 'NUR NOCH RAUS'; c = '#6fe08a'; }
+    txt(h, W / 2, 23, f, c);
+    if (S.phase === 'turn' || (S.passed && Math.abs(car.s - hill.hs) < 130)) { if (Math.floor(S.time * 2) & 1) r(W - 150, 48, 12, 12, '#ff3a2a'); txt('REC ' + (S.phase === 'turn' ? 'K7' : 'K3'), W - 130, 61, 13, '#ff6b5a', 'left'); }
+    if (S.phase === 'turn') {
+      r(0, H - 32, W, 32, 'rgba(12,10,14,.9)');
+      txt(TOUCH ? 'Gas und Retour abwechseln. Rechts ist die Böschung!' : 'Pfeil rauf = vor, Pfeil runter = retour. Rechts ist die Böschung!', W / 2, H - 9, g, '#ffd34d');
+    } else if (S.phase === 'down' && S.parcel && car.s < hill.hs + 260) {
+      const d = car.s - hill.hs, now = Math.abs(d) < 24; r(0, H - 40, W, 40, 'rgba(12,10,14,.9)');
+      txt(now ? 'JETZT WERFEN!' : 'Bei der Paketbox: ' + (TOUCH ? 'WURF drücken' : 'Leertaste = werfen'), W / 2, H - 14, now ? 22 : TOUCH ? 17 : 11, now ? '#6fe08a' : '#ffd34d');
+    }
+  }
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    if (S.phase === 'title') {
+      titleScene(S.time); const y = OG ? 92 : 74;
+      if (OG) { r(0, 24, W, 128, 'rgba(6,8,18,.72)'); r(0, 452, W, 60, 'rgba(6,8,18,.8)'); } else r(0, 18, W, 104, 'rgba(6,8,18,.72)');
+      txt('DIE ZUFAHRT', W / 2 + 5, y + 5, 54, '#3a1d08'); txt('DIE ZUFAHRT', W / 2, y, 54, '#f6c453');
+      txt('Unterm Berg, bei Nacht, auf der Schattseite.', W / 2, y + 38, 12, '#e8d8bf');
+      if (OG) { txt('Hast du eine Umkehrmöglichkeit bei dir zu Hause?', W / 2, 489, 14, '#ffd34d'); return; }
+      const go = ['▶ LEERTASTE ODER TIPPEN ZUM START', 11, Math.floor(S.time * 2) & 1 ? '#6fe08a' : '#b9e8c4'];
+      if (TOUCH) panel([['Einfahrt verboten! Vorm Tor umdrehen.', 11], ['Beim Rausfahren ab in die Paketbox.', 11], ['Links Fels. Rechts Böschung: nicht aufsitzen!', 11, '#ffd34d'], ['▶ TIPPEN ZUM START', 14, go[2]]], 336);
+      else panel([['Bring das Packerl zum Grundstück unterm Berg. Einfahren ist verboten.', 9], ['Also vorm Tor umdrehen und beim Rausfahren ab in die Paketbox.', 9],
+        ['Links ist Fels, da scheppert es nur. Rechts ist die Böschung: nicht aufsitzen!', 9, '#ffd34d'],
+        ['Pfeiltasten: lenken, rauf = Gas, runter = Bremse und retour.', 9, '#b9a78c'], go], 336);
+      if (best > 0) txt('REKORD ' + clock(best), W - 14, 142, 9, '#ffd34d', 'right');
+      return;
+    }
+    if (S.phase === 'lost' || S.phase === 'help') { ctx.save(); if (S.shake) ctx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake); lostScene(S.phase === 'help' ? 4 + S.age : S.age, S.phase === 'help' ? S.age : -1); ctx.restore(); return; }
+    if (S.phase === 'end') {
+      titleScene(S.time);
+      panel([['WIEDER DRAUSSEN. DREI MAL.', 20, '#6fe08a'], ['Zugestellt: ' + S.given + ' von 3    Zeit: ' + clock(S.final) + '    OEAMTC: ' + S.helped + '-mal', 10],
+        [S.given === 3 ? 'Der Hausherr schreibt: „Ich hab dich auf sieben Kameras gesehen.“' : 'Der Hausherr schreibt: „Da liegt was im Garten. Ich hab es auf Video.“', 10, '#ffd34d'],
+        [S.newBest ? 'NEUER REKORD!' : 'Rekord: ' + clock(best), 10, S.newBest ? '#6fe08a' : '#b9a78c'], ['▶ TIPPEN ODER LEERTASTE: NOCHMAL', 10, '#6fe08a']]);
+      return;
+    }
+    ctx.save(); if (S.shake) ctx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake); world(); ctx.restore();
+    hud();
+    shouts.forEach((b, i) => { ctx.globalAlpha = clamp((2.4 - b.age) * 2, 0, 1); const w = b.t.length * b.size + 24, y = S.phase === 'turn' ? H - 76 - (shouts.length - 1 - i) * (b.size + 20) : 58 + i * (b.size + 20); r(W / 2 - w / 2, y - 4, w, b.size + 14, 'rgba(8,8,14,.85)'); txt(b.t, W / 2, y + b.size + 4, b.size, b.col); ctx.globalAlpha = 1; });
+    if (S.phase === 'intro') {
+      const say = ['Schattseite. Hier war die Sonne zuletzt im September.', '„Das Kapperl passt nicht. Aber eine Haube hätt ich gern.“', '„Und einen Pullover. Ich hab jetzt mehr Steine hingelegt.“'][S.night];
+      panel([['NACHT ' + (S.night + 1) + ': ' + hill.item, 20, '#f6c453'], [S.night ? 'Der Hausherr schreibt:' : 'Du willst nur schnell was abgeben.', 9, '#b9a78c'], [say, 10], [['Vorm Tor ist ein bissl Platz. Ein bissl.', 'Vorm Tor ist weniger Platz als gestern.', 'Vorm Tor ist fast kein Platz mehr.'][S.night], 9, '#ffd34d'], ['▶ TIPPEN ODER LEERTASTE', 10, '#6fe08a']], 90);
+    } else if (S.phase === 'flip') panel([['Umgedreht in ' + S.moves + (S.moves === 1 ? ' Zug!' : ' Zügen!'), 20, '#6fe08a'], ['Die Schranke geht auf. Jetzt ist die Paketbox auf deiner Seite.', 9]], 60);
+    else if (S.phase === 'home') panel([['WIEDER DRAUSSEN!', 22, '#6fe08a'], [S.fly && S.fly.hit ? hill.item + ' zugestellt, ohne stehen zu bleiben.' : 'Das Packerl hat die Paketbox leider nicht getroffen.', 10], ['Zeit bisher: ' + clock(S.total), 10, '#ffd34d'], [S.night < 2 ? '▶ Nächste Nacht' : '▶ FEIERABEND', 10, '#6fe08a']]);
+  }
+
+  // ---------- loop ----------
+  reset();
+  let last = performance.now();
+  function frame(now) {
+    const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    if (!window.__zuf.manual) { update(dt); engineUpdate(); draw(); }
+    requestAnimationFrame(frame);
+  }
+  window.__zuf = { get S() { return S; }, get car() { return car; }, get hill() { return hill; }, keys, cam, probe, roll, cen, hwid, update, draw, startNight, newGame, setPhase, lose, toss, letGo };
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

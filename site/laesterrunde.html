@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die Lästerrunde</title>
+  <meta name="description" content="Retro-Spiel: Mit wenig Leistung auf der Ortsfrequenz lästern, während der andere sendet. Aber irgendwo läuft immer ein SDR mit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afc-spittal.at/laesterrunde">
+  <meta property="og:title" content="Die Lästerrunde">
+  <meta property="og:description" content="Wenig Leistung, viel Meinung. Ein Retro-Spiel über das Nicht-erwischt-Werden.">
+  <meta property="og:image" content="https://afc-spittal.at/laesterrunde-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Titelbild: Die Lästerrunde, nächtliches Tal mit Funkern, Reichweitenkreis und lauschenden SDRs">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Press Start 2P'; font-display: swap; src: url(press-start-2p-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #140d08; color: #e8d8bf; font-family: 'Press Start 2P', ui-monospace, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 8px; gap: 8px; }
+    canvas { display: block; width: min(100%, calc((100dvh - 70px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; border: 4px solid #a8742f; box-shadow: 0 0 0 4px #3a2614; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+    #pad { display: none; width: 100%; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #pad button { font: inherit; font-size: 18px; color: #fff; background: #3a2614; border: 4px solid #a8742f; min-height: 110px; flex: 1; padding: 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #pad #ptt { flex: 2.4; font-size: 15px; line-height: 1.7; background: #1f6b34; border-color: #dfffe6; }
+    #pad #ptt.stop { background: #8a2222; border-color: #ffb3b3; }
+    @media (pointer: coarse) and (orientation: portrait) { #pad { display: flex; } }
+    .bar { font-size: 9px; line-height: 1.8; text-align: center; color: #b9a78c; }
+    .bar a, .bar button { color: #f6c453; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    body.og .bar, body.og #pad { display: none; }
+    body.og { padding: 0; overflow: hidden; }
+    body.og canvas { border: 0; box-shadow: none; width: 100vw; flex: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="960" height="540" aria-label="Die Lästerrunde, Retro-Spiel"></canvas>
+  <div id="pad">
+    <button type="button" id="pdn" aria-label="Weniger Leistung">− W</button>
+    <button type="button" id="ptt">START</button>
+    <button type="button" id="pup" aria-label="Mehr Leistung">+ W</button>
+  </div>
+  <div class="bar">
+    <a href="/">← Alle Spiele</a> · <button type="button" id="snd">TON: AN</button> · Private Spielesammlung, kein Angebot eines Vereins. Figuren frei erfunden. · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const TITLE = 'DIE LÄSTERRUNDE';
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const W = 960, H = 540, FONT = "'Press Start 2P', monospace";
+  const OG = new URLSearchParams(location.search).has('og');
+  if (OG) document.body.classList.add('og');
+  let g2 = ctx;                                  // current target, so the map can be drawn off screen
+  const r = (x, y, w, h, c) => { g2.fillStyle = c; g2.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const txt = (s, x, y, size, c, align) => { ctx.font = size + 'px ' + FONT; ctx.fillStyle = c; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+  // ---------- sound ----------
+  let ac = null, soundOn = true, hiss = null;
+  try { soundOn = localStorage.getItem('lr-sound') !== '0'; } catch (e) {}
+  const sndBtn = document.getElementById('snd');
+  const setSndLabel = () => { sndBtn.textContent = 'TON: ' + (soundOn ? 'AN' : 'AUS'); };
+  setSndLabel();
+  sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); sndBtn.blur(); try { localStorage.setItem('lr-sound', soundOn ? '1' : '0'); } catch (e) {} });
+  function unlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+    if (ac && !hiss) {
+      const n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1800; g.gain.value = 0;
+      s.connect(f); f.connect(g); g.connect(ac.destination); s.start(); hiss = g;
+    }
+  }
+  function tone(f, d, type, vol, slide) {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  const seq = (notes, gap, d, vol) => notes.forEach((f, i) => setTimeout(() => tone(f, d, 'square', vol), i * gap));
+  const sfx = {
+    key: () => tone(700, 0.04, 'square', 0.03, 500), unkey: () => tone(400, 0.05, 'square', 0.03, 250),
+    step: () => tone(300 + S.power * 90, 0.05, 'square', 0.04),
+    talk: () => tone(rnd(130, 190) * (S.v ? S.v.pitch : 1), 0.05, 'triangle', 0.05),
+    gossip: () => tone(rnd(300, 420), 0.045, 'square', 0.02),
+    roger: () => { tone(1000, 0.09, 'sine', 0.07); setTimeout(() => tone(1400, 0.12, 'sine', 0.07), 90); },
+    laugh: () => seq([620, 520, 620, 500], 60, 0.05, 0.018),
+    sdr: () => seq([880, 880], 130, 0.07, 0.035),
+    alarm: () => tone(210, 0.12, 'sawtooth', 0.035, 160),
+    busted: () => seq([440, 330, 220, 110], 150, 0.2, 0.06),
+    good: () => seq([523, 659, 784], 110, 0.14, 0.05),
+    win: () => seq([523, 659, 784, 1047, 784, 1047], 110, 0.15, 0.05),
+  };
+
+  // ---------- data ----------
+  const ME = { x: 310, y: 222 }, MAPW = 620, MAPH = 440;
+  const POWER = [{ w: '0,1 W', R: 78 }, { w: '0,5 W', R: 116 }, { w: '1 W', R: 160 }, { w: '5 W', R: 208 }, { w: '25 W', R: 262 }];
+  const EAR = 2;                                 // a listening victim hears this much further than the locals
+  const at = (deg, d) => ({ x: ME.x + Math.cos(deg * Math.PI / 180) * d, y: ME.y + Math.sin(deg * Math.PI / 180) * d, d });
+  const BUDDIES = [
+    { name: 'SEPP', shirt: '#2f6fbf', hair: '#3b2a1e', ...at(205, 62) },
+    { name: 'GERTI', shirt: '#b0436a', hair: '#8a4b2a', ...at(318, 102) },
+    { name: 'KURT', shirt: '#b98a3a', hair: '#8b8b8b', ...at(118, 146) },
+    { name: 'HANNELORE', shirt: '#8a62b8', hair: '#e8e0cf', ...at(14, 196) },
+  ];
+  const SDRS = [
+    { name: 'BALKON', ...at(262, 136) }, { name: 'GARTENHAUS', ...at(165, 122) }, { name: 'GARAGE', ...at(62, 132) },
+    { name: 'DACHBODEN', ...at(222, 188) }, { name: 'HÜHNERSTALL', ...at(348, 146) },
+  ];
+  const VPOS = [{ x: 566, y: 66 }, { x: 54, y: 74 }, { x: 566, y: 372 }, { x: 54, y: 372 }];
+  const CLOSE = ['So, bitte kommen!', 'Mikro zurück, kommen!', 'Und wieder zu euch, kommen!'];
+  const FAKE = ['Kommen … ah, eins noch:', 'So, bitte k… Moment!', 'Übergabe … nein, wartet:'];
+  const DAYS = [
+    { day: 'MONTAG', name: 'WETTER-WILLI', pos: 0, pitch: 1, shirt: '#4f7f9f', hair: '#d9d9d9', goal: 90, time: 60, sdr: 0,
+      tip: ['Sendet er, hört er nichts: PTT halten und lästern.', 'Horcht er wieder: loslassen!'],
+      overs: ['Bei mir hat es jetzt vier Komma drei Grad. Vorher waren es vier Komma vier.', 'Der Luftdruck ist stabil. Gestern war er auch stabil. Ich habe das aufgeschrieben.', 'Am Balkon ist es kälter als in der Küche. Das beobachte ich seit dreißig Jahren.'],
+      jokes: ['Der liest das Thermometer vor!', 'Im Bad hat er auch eins!', 'Morgen kommt die Kommastelle!', 'Bei mir hat es 20 Grad. Und Bier.'] },
+    { day: 'DIENSTAG', name: 'RAPPORT-RESI', pos: 1, pitch: 1.6, shirt: '#a04f6f', hair: '#c9772b', goal: 125, time: 60, sdr: 1,
+      tip: ['Jemand hat ein SDR aufgestellt. Das hört IMMER mit.', 'Kreis kleiner drehen, bis es draußen ist.'],
+      overs: ['Du kommst hier mit fünf neun, ich wiederhole, fünf neun. Nein, doch fünf acht.', 'Jetzt bist du fünf neun plus. Dreh dich einmal. Jetzt wieder fünf neun.', 'Ich gebe allen fünf neun, dann ist keiner beleidigt. Dir gebe ich fünf sieben.'],
+      jokes: ['Mein Toaster kriegt auch 59!', 'Die gibt sogar dem Rauschen 59!', 'Rapport für den Rapport, bitte!', 'Sie verteilt die wie Kekse!'] },
+    { day: 'MITTWOCH', name: 'KABEL-KARL', pos: 2, pitch: 0.8, shirt: '#8a6a2f', hair: '#3b2a1e', goal: 150, time: 60, sdr: 2,
+      tip: ['Zwei SDRs, und Karl findet kein Ende:', '„Kommen“ heißt bei ihm noch lange nicht kommen.'], fake: 0.45,
+      overs: ['Ich habe das Koaxkabel getauscht. Vom alten auf das ganz alte. Jetzt ist es besser.', 'Der Stecker war nicht gelötet, nur gesteckt. Seit 1994. Das erklärt einiges.', 'Die Antenne hängt jetzt am Zwetschkenbaum. Im Herbst muss ich neu abstimmen.'],
+      jokes: ['Sein SWR ist eine Hausnummer!', 'Der Baum strahlt besser als er!', 'Klebeband ist auch ein Stecker!', 'Und das hat er selbst gebaut!'] },
+    { day: 'DONNERSTAG', name: 'GIPFEL-GUSTL', pos: 0, pitch: 1.15, shirt: '#b0402f', hair: '#6b4a2a', goal: 145, time: 62, sdr: 2, fake: 0.2, trop: true,
+      tip: ['Inversion! Bei ÜBERREICHWEITE wächst dein Kreis.', 'Dann schnell Leistung runter.'],
+      overs: ['Ich bin jetzt … hhh … am Gipfel. Also fast … hhh … den sieht man schon.', 'Die Aussicht wäre herrlich, aber der Nebel … hhh … ist heute auch schön.', 'Akku zwölf Prozent … hhh … die Jause ist noch bei hundert Prozent.'],
+      jokes: ['Der schnauft auf zwei Kanälen!', 'Er ist am Parkplatz, wetten?', 'Der Rucksack hat mehr Watt!', 'Gipfel? Das ist die Hütte!'] },
+    { day: 'FREITAG', name: 'TECHNIK-THEO', pos: 3, pitch: 1.3, shirt: '#3f8a6a', hair: '#1e1e1e', goal: 155, time: 64, sdr: 2, fake: 0.25, car: true,
+      tip: ['Peiler Poldi ist unterwegs. Solange du sendest,', 'fährt er auf dich zu. Schweig, und er verfährt sich.'],
+      overs: ['Ich habe die neue Firmware drauf. Seither geht nichts mehr, aber viel schneller.', 'Das Menü hat jetzt 214 Punkte. Lautstärke ist unter Punkt 187, ganz logisch.', 'Man braucht nur drei Programme, zwei Kabel und dann hört man fast etwas.'],
+      jokes: ['Hat er schon neu gestartet?', 'Update für sein Update!', 'Meins hat einen Knopf. Einen!', 'Er funkt mit dem Handbuch!'] },
+    { day: 'SAMSTAG', name: 'CONTEST-CONNY', pos: 1, pitch: 1.9, shirt: '#d07a2a', hair: '#e8c25a', goal: 125, time: 66, sdr: 3, fake: 0.25, fast: true, trop: true,
+      tip: ['Conny ist schnell: kurze Durchgänge, kurze Pausen.', 'Und jetzt laufen drei SDRs mit.'],
+      overs: ['Fünf neun, null null sieben! Danke! Fünf neun, null null acht! Danke!', 'Ich habe seit gestern nicht geschlafen! Wie spät ist es? Welcher Tag?', 'Noch zwei Punkte, dann bin ich Vorletzte! Letztes Jahr war ich Letzte!'],
+      jokes: ['Sie loggt sogar den Postler!', 'Beim Einkaufen gibt sie 59!', 'Wer hat ihr Kaffee gegeben?', 'Platz zwei von zwei!'] },
+    { day: 'SONNTAG', name: 'RUNDSPRUCH-ROLAND', pos: 0, pitch: 0.7, shirt: '#4a4f6a', hair: '#9a9a9a', goal: 180, time: 72, sdr: 3, fake: 0.4, trop: true, car: true,
+      tip: ['Der große Rundspruch. Alle hören zu.', 'SDRs, Poldi, Überreichweite: alles auf einmal.'],
+      overs: ['Punkt eins: Begrüßung. Punkt zwei: Verlesung der Punkte. Punkt drei: Punkt vier.', 'Ich verlese nun das Protokoll der letzten Verlesung. Es umfasst elf Seiten.', 'Die Weihnachtsfeier findet im Februar statt. Der Februar wird noch bekanntgegeben.'],
+      jokes: ['Seite zwei von elf, gute Nacht!', 'Ich bin schon bei Bier vier!', 'Punkt sieben: Punkt sechs!', 'Der liest sogar das Datum vor!'] },
+  ];
+  const EXCUSES = ['„Das war mein Enkel am Gerät.“', '„Da muss wer mein Rufzeichen missbrauchen.“', '„Das war eine künstliche Intelligenz.“'];
+
+  // ---------- state ----------
+  let best = 0; try { best = parseInt(localStorage.getItem('lr-best') || '0', 10) || 0; } catch (e) {}
+  const S = { scene: 'title', t: 0, sceneT: 0, power: 1, hold: false, armed: false, score: 0 };
+  const setScene = (s) => { S.scene = s; S.sceneT = 0; S.armed = false; };
+  function newGame() { S.day = 0; S.score = 0; S.lives = 4; intro(); }
+  function intro() { S.v = null; setScene('intro'); }
+  function startDay() {
+    const d = DAYS[S.day];
+    S.v = { ...d, ...VPOS[d.pos] }; S.v.d = Math.hypot(S.v.x - ME.x, S.v.y - ME.y);
+    S.power = 1; S.laughs = 0; S.sus = 0; S.mood = 1; S.left = d.time; S.tx = false; S.txT = 0; S.why = '';
+    S.order = [0, 1, 2].sort(() => Math.random() - 0.5); S.overN = 0; S.jokeN = 0; S.pops = []; S.popT = 0; S.talkT = 0;
+    S.sdrs = SDRS.slice().sort(() => Math.random() - 0.5).slice(0, d.sdr).map((s, i) => ({ ...s, st: 'off', left: 3 + i * 3.5 + rnd(0, 2), rec: 0 }));
+    S.trop = { st: 'off', left: rnd(9, 13) }; S.range = 1;
+    S.car = d.car ? { x: MAPW - 20, y: MAPH - 16, hx: MAPW - 20, hy: MAPH - 16, near: false } : null;
+    S.heard = 0; S.alarmT = 0;
+    setScene('play'); listen(2.2, 'Hallo in die Runde! Ist da wer?');
+  }
+  function listen(len, say) { S.vt = 'listen'; S.vLeft = len; S.say = say || ''; S.shown = 1e9; }
+  function speak() {
+    const d = DAYS[S.day], body = d.overs[S.order[S.overN++ % 3]];
+    let s = body; if (Math.random() < (d.fake || 0)) { const cut = body.indexOf('. ') > 0 ? body.indexOf('. ') + 1 : body.length; s = body.slice(0, cut) + ' ' + pick(FAKE) + body.slice(cut); }
+    S.say = s + ' ' + pick(CLOSE); S.shown = 0; S.vt = 'talk'; S.cps = d.fast ? 23 : 16;
+    S.joke = d.jokes[S.jokeN++ % d.jokes.length]; S.jokeAt = 0;
+  }
+  const reach = () => POWER[S.power].R * S.range;
+  function bust(why, sub) {
+    S.why = why; S.sub = sub; S.lives--; S.tx = false; setScene(S.lives > 0 ? 'busted' : 'over'); sfx.busted(); if (S.lives <= 0) saveBest();
+  }
+  function saveBest() { S.total = Math.round(S.score); if (S.total > best) { best = S.total; try { localStorage.setItem('lr-best', String(best)); } catch (e) {} } }
+
+  // ---------- input ----------
+  const holders = new Set();
+  function press(id) {
+    unlock(); if (S.scene === 'play') { holders.add(id); S.armed = true; return; }
+    if (S.sceneT < 0.7 && S.scene !== 'title') return;
+    if (S.scene === 'intro') startDay();
+    else if (S.scene === 'busted') intro();
+    else if (S.scene === 'done') { S.day++; intro(); }
+    else newGame();
+  }
+  const release = (id) => holders.delete(id);
+  function step(n) { unlock(); const p = clamp(S.power + n, 0, POWER.length - 1); if (S.scene === 'play' && p !== S.power) { S.power = p; sfx.step(); } }
+  window.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('a, .bar button')) return;
+    const k = e.key;
+    if (k === ' ' || k === 'Enter') { e.preventDefault(); if (!e.repeat) press('key'); }
+    else if (k === 'ArrowUp' || k === 'ArrowRight' || k === '+' || k === 'w') { e.preventDefault(); step(1); }
+    else if (k === 'ArrowDown' || k === 'ArrowLeft' || k === '-' || k === 's') { e.preventDefault(); step(-1); }
+    else if (k >= '1' && k <= '5') step(+k - 1 - S.power);
+  });
+  window.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') release('key'); });
+  const drop = () => holders.clear();
+  window.addEventListener('blur', drop); document.addEventListener('visibilitychange', drop);
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
+  const BTN = { dn: { x: 650, y: 354, w: 92, h: 76 }, up: { x: 846, y: 354, w: 92, h: 76 } };
+  const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+  cv.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); const b = cv.getBoundingClientRect(), x = (e.clientX - b.left - cv.clientLeft) * W / cv.clientWidth, y = (e.clientY - b.top - cv.clientTop) * H / cv.clientHeight;
+    if (S.scene === 'play' && inside(BTN.dn, x, y)) return step(-1);
+    if (S.scene === 'play' && inside(BTN.up, x, y)) return step(1);
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    press(e.pointerId);
+  });
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY && Date.now() - (S.wheel || 0) > 90) { S.wheel = Date.now(); step(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
+  const ptt = document.getElementById('ptt');
+  ptt.addEventListener('pointerdown', (e) => { e.preventDefault(); try { ptt.setPointerCapture(e.pointerId); } catch (er) {} press(e.pointerId); });
+  for (const el of [cv, ptt]) for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, (e) => release(e.pointerId));
+  document.getElementById('pdn').addEventListener('pointerdown', (e) => { e.preventDefault(); step(-1); });
+  document.getElementById('pup').addEventListener('pointerdown', (e) => { e.preventDefault(); step(1); });
+  document.getElementById('pad').addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // ---------- update ----------
+  function update(dt) {
+    S.t += dt; S.sceneT += dt;
+    if (S.scene !== 'play') { if (hiss) hiss.gain.value = 0; return; }
+    const d = DAYS[S.day], was = S.tx;
+    S.tx = S.armed && holders.size > 0;
+    if (S.tx !== was) { S.tx ? sfx.key() : sfx.unkey(); }
+    S.txT = S.tx ? S.txT + dt : 0;
+    if (hiss) hiss.gain.value = soundOn ? (S.tx ? 0 : S.vt === 'talk' ? 0.006 : 0.016) : 0;
+
+    // the victim: talks, then listens
+    if (S.vt === 'talk') {
+      const a = Math.floor(S.shown); S.shown += S.cps * dt;
+      if (Math.floor(S.shown) !== a && a % 2 === 0) sfx.talk();
+      if (S.shown >= S.say.length + 4) { sfx.roger(); listen(d.fast ? rnd(1.6, 2.4) : rnd(2.2, 3.6)); }
+    } else { S.vLeft -= dt; if (S.vLeft <= 0) speak(); }
+
+    // tropo
+    if (d.trop) {
+      const q = S.trop; q.left -= dt;
+      if (q.left <= 0) { if (q.st === 'off') { q.st = 'warn'; q.left = 1.6; sfx.sdr(); } else if (q.st === 'warn') { q.st = 'on'; q.left = rnd(5, 7); } else { q.st = 'off'; q.left = rnd(10, 15); } }
+      S.range += ((q.st === 'on' ? 1.45 : 1) - S.range) * Math.min(1, dt * 3);
+    }
+    // SDRs: put up (warning), record, taken down again
+    let sus = 0;
+    for (const s of S.sdrs) {
+      s.left -= dt; s.rec = 0;
+      if (s.left <= 0) { if (s.st === 'off') { s.st = 'warn'; s.left = 1.5; sfx.sdr(); } else if (s.st === 'warn') { s.st = 'on'; s.left = rnd(6, 10); } else { s.st = 'off'; s.left = rnd(4, 7); } }
+      if (s.st === 'on' && S.tx && s.d <= reach()) { s.rec = 1; sus += 24; S.why = 'Das SDR „' + s.name + '“ hat alles aufgenommen!'; S.sub = 'Die Datei macht bereits die Runde.'; }
+    }
+    // the victim's ears
+    S.heard = 0;
+    if (S.vt === 'listen' && S.tx && S.v.d <= reach() * EAR) {
+      S.heard = 1; sus += 42; S.vLeft = Math.max(S.vLeft, 0.8); S.say = 'Hallo? Ist da wer drauf? Ich höre euch!';
+      S.why = d.name + ' hat dich selbst gehört!'; S.sub = 'Und zwar jedes Wort.';
+    }
+    // the direction finder
+    if (S.car) {
+      const c = S.car, dx = ME.x - c.x, dy = ME.y - c.y, dist = Math.hypot(dx, dy);
+      if (S.tx && dist <= reach() * EAR) { c.x += dx / dist * 27 * dt; c.y += dy / dist * 27 * dt; }
+      else { const bx = c.hx - c.x, by = c.hy - c.y, b = Math.hypot(bx, by); if (b > 2) { c.x += bx / b * 20 * dt; c.y += by / b * 20 * dt; } }
+      c.near = dist < 110;
+      if (dist < 34) { bust('Peiler Poldi steht vor deiner Tür!', 'Mit der Yagi in der Hand und Hausschuhen an.'); return; }
+    }
+    if (sus) { S.sus += sus * dt; S.alarmT -= dt; if (S.alarmT <= 0) { S.alarmT = 0.22; sfx.alarm(); } }
+    else S.sus = Math.max(0, S.sus - (S.tx ? 0 : 3) * dt);
+    if (S.sus >= 100) { S.sus = 100; bust(S.why, S.sub); return; }
+
+    // laughs: only while there is something to gossip about
+    if (S.tx && S.vt === 'talk') {
+      const n = BUDDIES.filter((b) => b.d <= reach()).length;
+      S.mood = Math.min(3, S.mood + dt * 0.5); S.laughs += n * S.mood * dt * 0.95; S.jokeAt += dt;
+      if (S.jokeAt > 3.2) { S.jokeAt = 0; S.joke = d.jokes[S.jokeN++ % d.jokes.length]; }
+      S.talkT -= dt; if (S.talkT <= 0) { S.talkT = 0.09; sfx.gossip(); }
+      S.popT -= dt; if (S.popT <= 0 && n) { S.popT = 0.75 / n; const b = BUDDIES[Math.floor(Math.random() * n)]; S.pops.push({ x: b.x + rnd(-14, 14), y: b.y - 26, t: 0, s: pick(['HA!', 'HAHA!', 'HIHI!', 'HOHO!']) }); if (Math.random() < 0.4) sfx.laugh(); }
+    } else S.mood = Math.max(1, S.mood - dt * 0.9);
+    for (const p of S.pops) p.t += dt; S.pops = S.pops.filter((p) => p.t < 0.9);
+
+    if (S.laughs >= d.goal) {
+      S.gain = Math.round(d.goal + S.left * 2 + (100 - S.sus)); S.score += S.gain; S.tx = false;
+      if (S.day === DAYS.length - 1) { S.score += (S.lives - 1) * 100; saveBest(); setScene('won'); sfx.win(); } else { setScene('done'); sfx.good(); }
+      return;
+    }
+    S.left -= dt;
+    if (S.left <= 0) bust('Zu brav! Die Runde ist eingeschlafen.', 'Mehr Leistung erreicht mehr Lacher.');
+  }
+
+  // ---------- drawing ----------
+  const map = document.createElement('canvas'); map.width = MAPW; map.height = MAPH;
+  (function paintMap() {
+    g2 = map.getContext('2d'); let sd = 77; const q = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const B = 10;
+    for (let y = 0; y < MAPH; y += B) for (let x = 0; x < MAPW; x += B) {
+      const e = Math.hypot((x - ME.x) / 1.25, y - ME.y) + Math.sin(x / 47) * 16 + Math.cos(y / 31 + x / 90) * 14;
+      const c = e > 262 ? ['#39424a', '#414b53'] : e > 222 ? ['#2a3a34', '#2f4038'] : e > 165 ? ['#1c3a26', '#20402a'] : ['#264a2a', '#2a5030'];
+      r(x, y, B, B, c[q() < 0.5 ? 0 : 1]);
+      if (e > 282 && q() < 0.35) r(x, y, B, B, '#8d9aa3');
+      if (e > 165 && e < 225 && q() < 0.3) { r(x + 2, y, 6, 8, '#122a1a'); r(x + 4, y + 8, 2, 2, '#3a2614'); }
+    }
+    for (let y = 0; y < MAPH; y += 5) { const x = 372 + Math.sin(y / 52) * 40; r(x, y, 15, 5, '#1d3f66'); if (q() < 0.3) r(x + 3, y, 6, 2, '#3f6f9f'); }
+    for (let x = 0; x < MAPW; x += 5) { const y = 292 + Math.sin(x / 80) * 18; r(x, y, 5, 9, '#4b4238'); if (x % 20 === 0) r(x, y + 4, 5, 2, '#8a7a5a'); }
+    for (let i = 0; i < 34; i++) { const a = q() * 7, d = 40 + q() * 160, x = ME.x + Math.cos(a) * d, y = ME.y + Math.sin(a) * d; r(x, y, 10, 8, '#3f342c'); r(x - 1, y - 3, 12, 4, '#5a2f22'); if (q() < 0.6) r(x + 4, y + 3, 3, 3, '#f6d98a'); }
+    r(0, 0, MAPW, MAPH, 'rgba(8,12,34,.28)'); g2 = ctx;
+  })();
+  function ring(x, y, R, c, w, dash, fill) {
+    ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function label(s, x, y, bg, c, size) {
+    size = size || 8; ctx.font = size + 'px ' + FONT; const w = ctx.measureText(s).width + 8; x = clamp(x, w / 2 + 2, MAPW - w / 2 - 2);
+    r(x - w / 2, y - size - 3, w, size + 6, bg); txt(s, x, y, size, c);
+  }
+  function house(x, y, wall, roof, ant) {
+    r(x - 14, y - 6, 28, 20, wall); r(x - 18, y - 12, 36, 8, roof); r(x - 12, y - 18, 24, 6, roof); r(x - 8, y, 7, 7, '#f6d98a'); r(x + 3, y + 1, 7, 13, '#3a2414');
+    if (ant) { r(x + 8, y - 36, 2, 20, '#ccc'); r(x + 2, y - 36, 14, 2, '#ccc'); r(x + 4, y - 31, 10, 2, '#ccc'); }
+  }
+  function head(x, y, p, laugh, k) {
+    k = k || 1; const R = (a, b, w, h, c) => r(x + a * k, y + b * k, w * k, h * k, c);
+    R(-10, 8, 20, 12, p.shirt); R(-8, -8, 16, 17, '#f0c4a0'); R(-9, -11, 18, 5, p.hair);
+    R(-5, -2, 3, laugh ? 1 : 3, '#222'); R(2, -2, 3, laugh ? 1 : 3, '#222');
+    if (laugh) R(-4, 3, 8, 4, '#7a2a22'); else R(-3, 5, 6, 1, '#8a4a3a');
+  }
+  function sdr(s) {
+    const x = s.x, y = s.y, on = s.st === 'on', blink = Math.sin(S.t * 14) > 0;
+    if (s.st === 'off') { r(x - 9, y + 2, 18, 8, '#3a3f4a'); return; }
+    if (on) ring(x, y, 24 + (S.t * 20) % 14, s.rec ? '#ff5964' : 'rgba(232,72,85,.55)', 2);
+    r(x - 12, y, 24, 13, '#20242e'); r(x - 10, y + 2, 14, 9, on ? '#0b2a5a' : '#111');
+    if (on) for (let i = 0; i < 7; i++) r(x - 10 + i * 2, y + 10 - (3 + 5 * Math.abs(Math.sin(S.t * 9 + i))), 2, 3, i === 3 ? '#f6c453' : '#4fa3ff');
+    r(x + 7, y + 4, 3, 3, on || blink ? '#ff3b4a' : '#555'); r(x - 1, y - 18, 2, 18, '#ddd'); r(x - 5, y - 18, 10, 2, '#ddd');
+    label(s.rec ? '● REC' : on ? 'SDR' : 'SDR WIRD AUFGEBAUT', x, y + 27, s.rec ? '#e84855' : on ? '#7a1f2a' : '#f6a23a', on ? '#fff' : '#22160d');
+  }
+  function drawMap(v) {
+    ctx.drawImage(map, 0, 0);
+    const play = S.scene === 'play' || S.scene === 'title', R = reach();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, MAPW, MAPH); ctx.clip();
+    if (play) {
+      if (v && S.vt === 'listen') ring(ME.x, ME.y, R * EAR, S.heard ? '#ff5964' : 'rgba(255,110,110,.75)', S.heard ? 5 : 3, [10, 10]);
+      ring(ME.x, ME.y, R, S.tx ? '#ffe066' : 'rgba(246,196,83,.7)', S.tx ? 4 : 2, S.tx ? null : [6, 6], S.tx ? 'rgba(246,196,83,.14)' : null);
+      if (S.tx) for (let i = 0; i < 3; i++) ring(ME.x, ME.y, ((S.t * 0.9 + i / 3) % 1) * R, 'rgba(255,224,102,.35)', 2);
+    }
+    for (const b of BUDDIES) {
+      const inR = play && b.d <= R, l = inR && S.tx && S.vt === 'talk';
+      house(b.x - 20, b.y, '#8a7a62', '#6b2f22'); head(b.x + 10, b.y + (l ? Math.sin(S.t * 22) * 2 : 0), b, l); label(b.name, b.x, b.y + 33, inR ? '#1f6b34' : 'rgba(20,13,8,.8)', inR ? '#dfffe6' : '#b9a78c');
+    }
+    for (const s of S.sdrs || []) sdr(s);
+    if (v) {
+      const talk = S.vt === 'talk';
+      if (talk) for (let i = 0; i < 3; i++) ring(v.x, v.y, 20 + ((S.t * 0.8 + i / 3) % 1) * 60, 'rgba(111,224,138,.6)', 2);
+      house(v.x - 14, v.y, '#a89a80', '#3f3f55', true); head(v.x + 18, v.y, v, false);
+      label(talk ? 'SENDET' : 'HORCHT!', v.x, v.y + 36, talk ? '#1f6b34' : '#c02a3a', '#fff', 10);
+    }
+    if (S.car) {
+      const c = S.car, f = Math.sin(S.t * 10) > 0;
+      r(c.x - 15, c.y - 6, 30, 13, '#d8d8e0'); r(c.x - 8, c.y - 13, 18, 8, '#a8b8c8'); r(c.x - 11, c.y + 6, 7, 5, '#111'); r(c.x + 5, c.y + 6, 7, 5, '#111');
+      r(c.x, c.y - 26, 2, 13, '#ddd'); r(c.x - 9, c.y - 26, 20, 2, '#ddd'); r(c.x - 6, c.y - 30, 2, 10, '#ddd'); r(c.x + 6, c.y - 29, 2, 8, '#ddd');
+      label('POLDI', c.x, c.y + 25, c.near && f ? '#e84855' : '#22160d', '#fff');
+    }
+    house(ME.x, ME.y, '#c8912f', '#8a3322', true); label('DU', ME.x, ME.y + 29, '#f6c453', '#3a2414', 10);
+    for (const p of S.pops || []) { ctx.globalAlpha = 1 - p.t / 0.9; txt(p.s, clamp(p.x, 30, MAPW - 40), p.y - p.t * 26, 10, '#ffe066'); ctx.globalAlpha = 1; }
+    if (S.scene === 'play' && S.tx && S.vt === 'talk') bubble(S.joke, ME.x + 6, ME.y - 48);
+    if (S.scene === 'play' && S.trop.st !== 'off' && (S.trop.st === 'on' || Math.sin(S.t * 14) > 0)) label(S.trop.st === 'on' ? 'ÜBERREICHWEITE!' : 'INVERSION ZIEHT AUF …', MAPW / 2, 24, '#5a2f8a', '#fff', 12);
+    ctx.restore();
+  }
+  function wrap(s, size, max) {
+    ctx.font = size + 'px ' + FONT; const out = []; let cur = '';
+    for (const w of s.split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && ctx.measureText(t).width > max) { out.push(cur); cur = w; } else cur = t; }
+    if (cur) out.push(cur); return out;
+  }
+  function bubble(s, x, y) {
+    const l = wrap(s, 10, 210), w = Math.max(...l.map((a) => ctx.measureText(a).width)) + 20, h = l.length * 16 + 12;
+    r(x - w / 2 - 3, y - h - 3, w + 6, h + 6, '#3a2414'); r(x - w / 2, y - h, w, h, '#fffdf5'); r(x - 5, y, 10, 8, '#fffdf5');
+    l.forEach((a, i) => txt(a, x, y - h + 18 + i * 16, 10, '#2b1d12'));
+  }
+  function button(b, s, off) { r(b.x, b.y, b.w, b.h, '#a8742f'); r(b.x + 4, b.y + 4, b.w - 8, b.h - 8, off ? '#241a12' : '#4a2e1a'); txt(s, b.x + b.w / 2, b.y + 52, 28, off ? '#5a4632' : '#ffe066'); }
+  function panelRight(v) {
+    r(MAPW, 0, W - MAPW, H, '#24170e'); r(MAPW, 0, 6, H, '#a8742f');
+    const talk = S.vt === 'talk', x = 640;
+    // what comes out of the speaker
+    r(x, 12, 306, 252, '#0f1a12'); r(x, 12, 306, 40, talk ? '#1f6b34' : '#a02233');
+    txt(talk ? 'SENDET: LÄSTERN!' : 'HORCHT: STILL!', x + 153, 39, 13, '#fff');
+    r(x + 10, 62, 60, 60, '#2c3f34'); head(x + 40, 84, v, false, 1.9);
+    wrap(v.name.replace('-', '- '), 11, 210).forEach((l, i) => txt(l.replace('- ', '-'), x + 82, 84 + i * 18, 11, '#f6c453', 'left'));
+    const lines = wrap(S.say, 10, 290), n = talk ? Math.floor(S.shown) : 1e9; let c = 0;
+    lines.slice(0, 8).forEach((l, i) => { const left = n - c; if (left > 0) txt(l.slice(0, left), x + 10, 148 + i * 16, 10, '#b8f0c4', 'left'); c += l.length + 1; });
+    if (!talk && !S.say) txt('… rausch …', x + 153, 180, 12, '#5f8a6a');
+    // my handheld
+    r(x, 276, 306, 66, '#1a1a1e'); r(x + 6, 282, 294, 54, S.tx ? '#7a2a1a' : '#c8a24a');
+    txt(S.tx ? 'TX' : 'RX', x + 18, 304, 12, S.tx ? '#ffd0c0' : '#2b1d12', 'left'); txt('ORTSFREQUENZ', x + 290, 304, 11, S.tx ? '#ffd0c0' : '#2b1d12', 'right');
+    for (let i = 0; i < 24; i++) r(x + 18 + i * 11.4, 314, 8, 12, i < (S.tx ? (S.power + 1) * 4.8 : talk ? 9 + Math.sin(S.t * 13) * 3 : 2) ? (S.tx ? '#ffe066' : '#2b1d12') : 'rgba(0,0,0,.15)');
+    button(BTN.dn, '−', S.power === 0); button(BTN.up, '+', S.power === 4);
+    txt('LEISTUNG', 794, 378, 8, '#b9a78c'); txt(POWER[S.power].w, 794, 406, 13, '#ffe066');
+    for (let i = 0; i < 5; i++) r(756 + i * 16, 428 - (i + 1) * 3, 11, (i + 1) * 3, i <= S.power ? '#f6a23a' : '#4a3422');
+  }
+  function hud() {
+    const d = DAYS[S.day], y = MAPH; r(0, y, W, H - y, '#140d08'); r(0, y, W, 4, '#a8742f');
+    const meter = (s, yy, f, c, t) => { txt(s, 14, yy + 14, 10, '#e8d8bf', 'left'); r(118, yy, 380, 18, '#3a2414'); r(118, yy, 380 * clamp(f, 0, 1), 18, c); txt(t, 508, yy + 14, 10, c, 'left'); };
+    meter('LACHER', y + 14, S.laughs / d.goal, '#6fe08a', Math.floor(S.laughs) + '/' + d.goal);
+    meter('VERDACHT', y + 40, S.sus / 100, S.sus > 60 ? '#e84855' : '#f6a23a', Math.floor(S.sus) + ' %');
+    txt(d.day + ' ' + (S.day + 1) + '/7', 14, y + 86, 10, '#f6c453', 'left');
+    txt('STIMMUNG x' + S.mood.toFixed(1).replace('.', ','), 190, y + 86, 10, S.mood > 2 ? '#ffe066' : '#b9a78c', 'left');
+    txt('AUSREDEN ' + (S.lives - 1), 420, y + 86, 10, '#e8d8bf', 'left');
+    txt('ZEIT ' + Math.ceil(S.left), 946, y + 30, 14, S.left < 12 ? '#e84855' : '#f6c453', 'right');
+    txt('HALTEN = LÄSTERN', 946, y + 60, 9, '#b9a78c', 'right'); txt('PFEILE / − + = LEISTUNG', 946, y + 84, 9, '#b9a78c', 'right');
+    if (S.sus > 0 && (S.heard || S.sdrs.some((s) => s.rec))) { ctx.strokeStyle = 'rgba(232,72,85,' + (0.6 + 0.35 * Math.sin(S.t * 20)) + ')'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10); }
+  }
+  function card(lines) {
+    const h = lines.reduce((a, l) => a + l[1] + 15, 0) + 44, y0 = (H - h) / 2; r(0, 0, W, H, 'rgba(10,8,14,.55)');
+    r(90, y0, 780, h, 'rgba(26,18,12,.97)'); ctx.strokeStyle = '#f6c453'; ctx.lineWidth = 4; ctx.strokeRect(90, y0, 780, h);
+    let y = y0 + 24; for (const l of lines) { y += l[1] + 15; let z = l[1]; ctx.font = z + 'px ' + FONT; while (z > 7 && ctx.measureText(l[0]).width > 750) { z--; ctx.font = z + 'px ' + FONT; } txt(l[0], W / 2, y - 8, z, l[2] || '#e8d8bf'); }
+  }
+  const GO = (s) => ['▶ ' + s + ': LEERTASTE ODER TIPPEN', 11, '#6fe08a'];
+  function backdrop() { ctx.save(); ctx.scale(W / MAPW, W / MAPW); ctx.translate(0, -40); drawMap(null); ctx.restore(); }
+  function drawTitle() {
+    S.power = 2; S.range = 1; S.tx = true; S.vt = 'talk'; S.car = null; S.pops = [];
+    S.sdrs = [{ ...SDRS[4], ...at(345, 205), st: 'on', rec: 0 }, { ...SDRS[3], ...at(196, 205), st: 'on', rec: 0 }];
+    backdrop();
+    r(0, 0, W, 150, 'rgba(10,8,14,.72)'); r(0, 410, W, 130, 'rgba(10,8,14,.8)');
+    txt(TITLE, W / 2 + 4, 88, 50, '#3a1f08'); txt(TITLE, W / 2, 84, 50, '#f6c453');
+    txt('Wenig Leistung. Viel Meinung. Irgendwo läuft ein SDR.', W / 2, 124, 13, '#e8d8bf');
+    if (OG) { txt('Ein Retro-Spiel über das Nicht-erwischt-Werden', W / 2, 470, 16, '#6fe08a'); return; }
+    txt('Lästere, solange der andere sendet. Horcht er: PTT los!', W / 2, 440, 12, '#e8d8bf');
+    txt('Mehr Leistung = mehr Lacher, aber auch mehr Lauscher.', W / 2, 464, 12, '#e8d8bf');
+    txt('▶ LEERTASTE ODER TIPPEN ZUM START', W / 2, 498, 14, '#6fe08a');
+    if (best) txt('Rekord: ' + best + ' Punkte', W / 2, 524, 10, '#b9a78c');
+  }
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    if (S.scene === 'title') { drawTitle(); syncPad(); return; }
+    const d = DAYS[S.day];
+    if (S.scene === 'play') { drawMap(S.v); panelRight(S.v); hud(); syncPad(); return; }
+    S.tx = false; S.sdrs = []; S.pops = []; S.car = null; backdrop();
+    if (S.scene === 'intro') card([[d.day, 24, '#f6c453'], ['Heute auf der Ortsfrequenz:', 11, '#b9a78c'], [d.name, 20, '#fff'], ['', 4], [d.tip[0], 13], [d.tip[1], 13], ['', 4],
+      ['Ziel: ' + d.goal + ' Lacher in ' + d.time + ' Sekunden', 12, '#f6c453'], ['', 2], GO('AUF SENDUNG')]);
+    if (S.scene === 'busted') card([['ERWISCHT!', 28, '#e84855'], [S.why, 13], [S.sub, 11, '#b9a78c'], ['', 4], ['Deine Ausrede:', 11, '#b9a78c'], [EXCUSES[3 - S.lives], 14, '#f6c453'],
+      [S.lives === 1 ? 'Glaubt man dir. Das war aber die letzte.' : 'Glaubt man dir. Vorerst.', 11], ['', 4], GO('ABEND WIEDERHOLEN')]);
+    if (S.scene === 'done') card([['UNERKANNT GEBLIEBEN!', 24, '#6fe08a'], [d.name + ' wünscht noch 73 in die Runde.', 13], ['', 4], ['+' + S.gain + ' Punkte', 18, '#f6c453'], ['Gesamt: ' + Math.round(S.score), 12], ['', 4], GO('NÄCHSTER ABEND')]);
+    if (S.scene === 'over') card([['AUFGEFLOGEN!', 28, '#e84855'], [S.why, 13], ['Keine Ausrede mehr übrig.', 12, '#b9a78c'], ['', 4], ['Die Aufnahme läuft beim nächsten Stammtisch.', 13], ['Auf der großen Leinwand. Mit Untertiteln.', 13], ['', 4],
+      [S.total + ' Punkte · Rekord: ' + best, 14, '#f6c453'], ['', 2], GO('NOCHMAL')]);
+    if (S.scene === 'won') card([['NIE ERWISCHT!', 28, '#6fe08a'], ['Eine ganze Woche gelästert, kein Beweis.', 13], ['', 4], ['Zufrieden schaltest du das SDR im Nachbartal ein.', 12], ['Dort lästern sie gerade. Über dich.', 14, '#f6c453'], ['', 4],
+      [S.total + ' Punkte · Rekord: ' + best, 14, '#f6c453'], ['', 2], GO('NOCHMAL')]);
+    syncPad();
+  }
+  let padState = '';
+  function syncPad() {
+    const st = S.scene !== 'play' ? 'WEITER' : S.vt === 'talk' ? 'HALTEN: LÄSTERN' : 'STILL SEIN!'; if (st === padState) return;
+    padState = st; ptt.textContent = S.scene === 'title' ? 'START' : st; ptt.classList.toggle('stop', st[0] === 'S');
+  }
+
+  window.__lr = { S, DAYS, POWER, BUDDIES, EAR, holders, press, release, step, update, draw, reach };
+  let last = performance.now();
+  function frame(now) { const dt = clamp((now - last) / 1000, 0, 0.05); last = now; if (!window.__lr.manual) { update(dt); draw(); } requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Press Start 2P"').finally(() => requestAnimationFrame(frame));
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
